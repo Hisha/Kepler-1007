@@ -1,3 +1,13 @@
 add_executable(kepler1007 main.cpp)
 target_compile_features(kepler1007 PRIVATE cxx_std_20)
 target_link_libraries(kepler1007 PRIVATE HishaFramework::Core)
+
+# K1007-002: Host-configured database connectivity application. It is the
+# read-only acceptance vehicle for the opt-in live test; it never runs as
+# part of the default CTest suite. Threads and MariaDB Connector/C come from
+# the HishaFramework::MariaDB documented dependency closure.
+add_executable(kepler1007-db-connect db_connect.cpp)
+target_compile_features(kepler1007-db-connect PRIVATE cxx_std_20)
+target_link_libraries(kepler1007-db-connect PRIVATE
+  HishaFramework::DatabaseHost
+  HishaFramework::MariaDB)

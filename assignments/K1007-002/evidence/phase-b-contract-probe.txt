@@ -1,0 +1,37 @@
+# Contract probe output - K1007-002 Phase B - installed HishaFramework 0.2.1-mariadb static library.
+# Basis for T4 assertions, recorded BEFORE test assertions were written; no error codes guessed.
+# Real CA from env for the valid control; dummy CA under /tmp for self-contained cases.
+# No network I/O: validation/rejection paths only.
+
+compiled_connector_version=3.4.11
+runtime_connector_version=3.4.11
+minimum_connector_version=3.4.11
+[raw-factory] create_factory non-null=1
+[raw-factory] connect() rejected code=InvalidState class=Configuration operation=connect message=Connection factory is not configured
+[case] empty-host: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Invalid endpoint or session configuration factory_service=absent
+[case] empty-host: shutdown ok
+[case] empty-database: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Invalid endpoint or session configuration factory_service=absent
+[case] empty-database: shutdown ok
+[case] empty-user: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Invalid endpoint or session configuration factory_service=absent
+[case] empty-user: shutdown ok
+[case] empty-credential-reference: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Invalid endpoint or session configuration factory_service=absent
+[case] empty-credential-reference: shutdown ok
+[case] null-credentials: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Credential source is required factory_service=absent
+[case] null-credentials: shutdown ok
+[case] verify-identity-no-ca: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Verified TLS requires a CA source factory_service=absent
+[case] verify-identity-no-ca: shutdown ok
+[case] verify-ca-no-ca: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Verified TLS requires a CA source factory_service=absent
+[case] verify-ca-no-ca: shutdown ok
+[case] verify-identity-nonexistent-ca-path: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Configured CA file is not readable factory_service=absent
+[case] verify-identity-nonexistent-ca-path: shutdown ok
+[case] port-zero: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Invalid endpoint or session configuration factory_service=absent
+[case] port-zero: shutdown ok
+[case] control-valid-config: initialize SUCCEEDED; factory_service=published
+[case] control-valid-config: shutdown ok
+[case] control-valid-config-dummy-ca: initialize SUCCEEDED; factory_service=published
+[case] control-valid-config-dummy-ca: shutdown ok
+[case] empty-host-dummy-ca: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Invalid endpoint or session configuration factory_service=absent
+[case] empty-host-dummy-ca: shutdown ok
+[case] null-credentials-dummy-ca: initialize FAILED code=InvalidLifecycleOperation moduleId=database msg=Credential source is required factory_service=absent
+[case] null-credentials-dummy-ca: shutdown ok
+probe exit: 0
