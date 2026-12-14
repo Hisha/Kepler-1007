@@ -26,6 +26,17 @@ option(KEPLER_ENABLE_LIVE_DB_TESTS
   "Register the opt-in live MariaDB acceptance test (requires an authorized read-only database)"
   OFF)
 
+# Opt-in live schema integration test (K1007-003). Default OFF: the test is
+# never registered or run by an unrestricted CTest. It is enabled only in a
+# dedicated build directory deliberately configured with
+# -DKEPLER_ENABLE_SCHEMA_TESTS=ON, and even then requires the owner-authorized
+# development-database environment at runtime (KEPLER_DB_* variables; owner
+# correction 2026-12-14 — `kepler1007` IS the development database; see
+# tests/CMakeLists.txt).
+option(KEPLER_ENABLE_SCHEMA_TESTS
+  "Register the opt-in live schema integration test (requires the authorized development database kepler1007)"
+  OFF)
+
 enable_testing()
 
 add_subdirectory(src)

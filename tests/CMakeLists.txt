@@ -1,5 +1,6 @@
 # Kepler-1007 tests (approved K1007-002 Phase A proposal: T1–T4 always,
-# T6 opt-in live acceptance).
+# T6 opt-in live acceptance; K1007-003 Phase B: deterministic validation
+# test always registered, live schema test opt-in).
 #
 # T1 (kepler_positive_sdk_integration) runs the application binary itself.
 # T2 (kepler_negative_host_failure) exercises a meaningful SDK failure path.
@@ -10,6 +11,15 @@
 # T6 (kepler_live_db_acceptance) is registered ONLY when the project is
 # deliberately configured with -DKEPLER_ENABLE_LIVE_DB_TESTS=ON (default
 # OFF); routine Debug/Release suites never contain it.
+# kepler_validation_orbit_rules (K1007-003) is ALWAYS registered: deterministic
+# orbit-rule/migration-runner semantics with NO database, NO network (it links
+# HishaFramework::DatabaseHost for result-cell value types only — no connection
+# is ever created).
+# kepler_schema_live_integration (K1007-003) is registered ONLY when the
+# project is deliberately configured with -DKEPLER_ENABLE_SCHEMA_TESTS=ON
+# (default OFF) and labeled "schema-live"; actual execution additionally
+# requires the owner-authorized development-database environment (KEPLER_DB_*,
+# owner correction 2026-12-14: kepler1007 IS the development database).
 #
 # All checks are explicit result inspections (no assert) and remain active
 # in Release. Every test carries an explicit timeout.
@@ -74,4 +84,62 @@ if(KEPLER_ENABLE_LIVE_DB_TESTS)
   set_tests_properties(kepler_live_db_acceptance PROPERTIES
     TIMEOUT 60
     PASS_REGULAR_EXPRESSION "database=kepler1007")
+endif()
+
+# ── K1007-003: deterministic validation test (always registered) ──────────
+# Orbit-rule validator + migration-runner semantics against an in-memory fake
+# connection and the repository's own migration files. No database, no
+# network, no environment dependency; the migration/tool path strings are
+# supplied at compile time.
+add_executable(kepler_validation_orbit_rules
+  test_orbit_rules.cpp
+  ${CMAKE_SOURCE_DIR}/src/db/migration_runner.cpp
+  ${CMAKE_SOURCE_DIR}/src/db/orbit_rules.cpp)
+target_compile_features(kepler_validation_orbit_rules PRIVATE cxx_std_20)
+target_include_directories(kepler_validation_orbit_rules PRIVATE
+  ${CMAKE_SOURCE_DIR}/src)
+# HishaFramework::DatabaseHost is linked for the result-cell value types
+# (Cell/Bytes/Null) used by the deterministic cell-text regression checks.
+# The link is header/type-only: no connection is ever created, so the test
+# stays database-free and network-free (same pattern as T4).
+target_link_libraries(kepler_validation_orbit_rules PRIVATE
+  HishaFramework::DatabaseHost)
+target_compile_definitions(kepler_validation_orbit_rules PRIVATE
+  KEPLER_MIGRATIONS_DIR="${CMAKE_SOURCE_DIR}/migrations"
+  KEPLER_SRC_DIR="${CMAKE_SOURCE_DIR}/src")
+
+add_test(NAME kepler_validation_orbit_rules
+  COMMAND kepler_validation_orbit_rules)
+set_tests_properties(kepler_validation_orbit_rules PROPERTIES TIMEOUT 60)
+
+# ── K1007-003: opt-in live schema integration test (never registered by default) ──
+# Applies V001–V003 (idempotent: skips when already applied with verified
+# checksums) and exercises the full schema/store surface against the
+# owner-authorized development database `kepler1007`. Requires deliberate
+# configuration (-DKEPLER_ENABLE_SCHEMA_TESTS=ON, dedicated build directory),
+# labeled "schema-live", and the KEPLER_DB_* environment at runtime; the
+# binary refuses to run (non-zero exit, before any I/O) when any required
+# variable is missing or when the configured/connected database is anything
+# other than `kepler1007` (hard guards; owner correction 2026-12-14).
+if(KEPLER_ENABLE_SCHEMA_TESTS)
+  add_executable(kepler_schema_live_integration
+    test_schema_live.cpp
+    ${CMAKE_SOURCE_DIR}/src/db/migration_runner.cpp
+    ${CMAKE_SOURCE_DIR}/src/db/orbit_rules.cpp
+    ${CMAKE_SOURCE_DIR}/src/db/universe_store.cpp)
+  target_compile_features(kepler_schema_live_integration PRIVATE cxx_std_20)
+  target_include_directories(kepler_schema_live_integration PRIVATE
+    ${CMAKE_SOURCE_DIR}/src)
+  target_compile_definitions(kepler_schema_live_integration PRIVATE
+    KEPLER_MIGRATIONS_DIR="${CMAKE_SOURCE_DIR}/migrations"
+    KEPLER_SRC_DIR="${CMAKE_SOURCE_DIR}/src")
+  target_link_libraries(kepler_schema_live_integration PRIVATE
+    HishaFramework::DatabaseHost
+    HishaFramework::MariaDB)
+
+  add_test(NAME kepler_schema_live_integration
+    COMMAND kepler_schema_live_integration)
+  set_tests_properties(kepler_schema_live_integration PROPERTIES
+    TIMEOUT 300
+    LABELS "schema-live")
 endif()

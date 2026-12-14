@@ -1,0 +1,18 @@
+connected to development database 'kepler1007'
+[migrations] applying V001–V003
+[systems] uniqueness and position-quality checks
+[fixtures] single-star and binary fixtures via UniverseStore
+[binary] P15 convention verification, 7 epochs, 5 checks
+[clock] init/advance/persist/reload and concurrency
+[observations] unit/uncertainty/quality and NULL states
+[provenance] generation runs and provenance shapes
+[sql-negatives] constraint and FK enforcement
+[app-validation-live] N11–N15 via UniverseStore
+[concurrency] N25 serialized writers + sweep + P17
+[N25 phase 1] B result: success=0 rolled_back=1 attempts=0 violations=1 error='pending hierarchy change violates orbital rules'
+[N25 phase 2] B result: success=1 rolled_back=0 error=''
+[P17 A] apply: success=1
+[P17 B] apply: success=1
+[cleanup] removing test residue
+kepler_schema_live_integration: 190 checks, 0 failures
+KEPLER-1007: live schema integration verified
