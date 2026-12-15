@@ -1,0 +1,287 @@
+// K1007-005 Phase 3: universe loader implementation.
+// See universe_loader.hpp for the contract.
+
+#include "server/universe_loader.hpp"
+
+#include <algorithm>
+#include <string>
+#include <unordered_set>
+
+namespace kepler::server {
+namespace {
+
+// The five seeded body types (V002). A body whose type_key is not among
+// them fails closed (the schema FK makes this impossible in a valid
+// database; the check protects against loader/schema drift).
+bool known_type_key(const std::string& type_key) {
+    static const std::unordered_set<std::string> kKnown = {
+        "star", "planet", "moon", "barycenter", "asteroid_field"};
+    return kKnown.contains(type_key);
+}
+
+bool known_position_quality(const std::string& quality) {
+    static const std::unordered_set<std::string> kKnown = {
+        "exact", "measured", "estimated", "generated", "unknown"};
+    return kKnown.contains(quality);
+}
+
+bool known_body_quality(const std::string& quality) {
+    static const std::unordered_set<std::string> kKnown = {
+        "measured", "estimated", "generated", "unknown"};
+    return kKnown.contains(quality);
+}
+
+// Reads an optional DOUBLE column: SQL NULL stays absent; any non-NULL value
+// must be a readable finite number (fail closed otherwise).
+bool optional_double(const QueryValue& value, double& out, std::string& error) {
+    if (value.is_null()) {
+        return true; // out remains unset: caller keeps std::nullopt
+    }
+    if (!query_value_as_double(value, out)) {
+        error = "value is not a readable number";
+        return false;
+    }
+    return true;
+}
+
+bool optional_text(const QueryValue& value, std::string& out, std::string& error) {
+    if (value.is_null()) {
+        return true;
+    }
+    if (!query_value_as_text(value, out)) {
+        error = "value is not readable text";
+        return false;
+    }
+    return true;
+}
+
+} // namespace
+
+UniverseLoadReport load_universe(IQuerySource& source,
+                                 sim::Universe& universe) noexcept {
+    UniverseLoadReport report;
+
+    // Body types first: validates type_keys of every body row below.
+    std::vector<QueryRow> type_rows;
+    if (!source.query("SELECT type_key FROM body_types ORDER BY type_key",
+                      type_rows, report.error)) {
+        report.error = "universe load: body_types query failed: " + report.error;
+        return report;
+    }
+    if (type_rows.empty()) {
+        report.error = "universe load: body_types is empty; seeds are missing";
+        return report;
+    }
+    for (const QueryRow& row : type_rows) {
+        if (row.size() != 1) {
+            report.error = "universe load: body_types row has an unexpected shape";
+            return report;
+        }
+        std::string type_key;
+        if (!query_value_as_text(row[0], type_key) || type_key.empty()) {
+            report.error = "universe load: body_types row is not readable";
+            return report;
+        }
+    }
+
+    // Systems (ordered by primary key: deterministic load order).
+    {
+        std::vector<QueryRow> rows;
+        if (!source.query("SELECT system_id, internal_designation, display_name, "
+                          "is_origin, position_quality, position_x_m, "
+                          "position_y_m, position_z_m "
+                          "FROM systems ORDER BY system_id",
+                          rows, report.error)) {
+            report.error = "universe load: systems query failed: " + report.error;
+            return report;
+        }
+        for (std::size_t i = 0; i < rows.size(); ++i) {
+            const QueryRow& row = rows[i];
+            if (row.size() != 8) {
+                report.error = "universe load: systems row " + std::to_string(i) +
+                               " has an unexpected shape";
+                return report;
+            }
+            sim::SystemInfo system;
+            std::int64_t system_id = 0;
+            if (!query_value_as_int64(row[0], system_id) || system_id <= 0) {
+                report.error = "universe load: systems row " + std::to_string(i) +
+                               " has an unreadable or non-positive system_id";
+                return report;
+            }
+            system.system_id = static_cast<std::uint64_t>(system_id);
+            if (!query_value_as_text(row[1], system.internal_designation) ||
+                system.internal_designation.empty()) {
+                report.error = "universe load: system " + std::to_string(system_id) +
+                               " has an unreadable or empty internal_designation";
+                return report;
+            }
+            std::string display_name;
+            if (!optional_text(row[2], display_name, report.error)) {
+                report.error = "universe load: system " +
+                               std::to_string(system_id) + " display_name: " +
+                               report.error;
+                return report;
+            }
+            if (!display_name.empty()) {
+                system.display_name = std::move(display_name);
+            }
+            std::int64_t is_origin = 0;
+            if (!query_value_as_int64(row[3], is_origin) ||
+                (is_origin != 0 && is_origin != 1)) {
+                report.error = "universe load: system " + std::to_string(system_id) +
+                               " has an unreadable is_origin";
+                return report;
+            }
+            system.is_origin = is_origin == 1;
+            if (!query_value_as_text(row[4], system.position_quality) ||
+                !known_position_quality(system.position_quality)) {
+                report.error = "universe load: system " + std::to_string(system_id) +
+                               " has an unreadable or unknown position_quality";
+                return report;
+            }
+            double coordinate = 0.0;
+            const QueryValue* coordinates[3] = {&row[5], &row[6], &row[7]};
+            std::optional<double>* slots[3] = {&system.position_x_m,
+                                               &system.position_y_m,
+                                               &system.position_z_m};
+            for (std::size_t axis = 0; axis < 3; ++axis) {
+                coordinate = 0.0;
+                if (!optional_double(*coordinates[axis], coordinate, report.error)) {
+                    report.error = "universe load: system " +
+                                   std::to_string(system_id) + " position: " +
+                                   report.error;
+                    return report;
+                }
+                if (!coordinates[axis]->is_null()) {
+                    *slots[axis] = coordinate;
+                }
+            }
+            if (!universe.add_system(system)) {
+                report.error = "universe load: duplicate system id or designation " +
+                               system.internal_designation + " (system_id " +
+                               std::to_string(system_id) + ")";
+                return report;
+            }
+        }
+        if (rows.empty()) {
+            report.error = "universe load: systems table is empty; the catalog "
+                           "is not initialized (run kepler1007-catalog import "
+                           "under owner authorization)";
+            return report;
+        }
+    }
+
+    // Celestial bodies (ordered by primary key).
+    {
+        std::vector<QueryRow> rows;
+        if (!source.query("SELECT body_id, system_id, type_key, "
+                          "local_designation, display_name, mass_kg, "
+                          "mass_quality, radius_m, radius_quality "
+                          "FROM celestial_bodies ORDER BY body_id",
+                          rows, report.error)) {
+            report.error =
+                "universe load: celestial_bodies query failed: " + report.error;
+            return report;
+        }
+        for (std::size_t i = 0; i < rows.size(); ++i) {
+            const QueryRow& row = rows[i];
+            if (row.size() != 9) {
+                report.error = "universe load: celestial_bodies row " +
+                               std::to_string(i) + " has an unexpected shape";
+                return report;
+            }
+            sim::BodyInfo body;
+            std::int64_t body_id = 0;
+            std::int64_t system_id = 0;
+            if (!query_value_as_int64(row[0], body_id) || body_id <= 0) {
+                report.error = "universe load: celestial_bodies row " +
+                               std::to_string(i) +
+                               " has an unreadable or non-positive body_id";
+                return report;
+            }
+            body.body_id = static_cast<std::uint64_t>(body_id);
+            if (!query_value_as_int64(row[1], system_id) || system_id <= 0) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " has an unreadable or non-positive system_id";
+                return report;
+            }
+            body.system_id = static_cast<std::uint64_t>(system_id);
+            if (!query_value_as_text(row[2], body.type_key) ||
+                body.type_key.empty() || !known_type_key(body.type_key)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " has an unreadable or unknown type_key";
+                return report;
+            }
+            std::string local_designation;
+            if (!optional_text(row[3], local_designation, report.error)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " local_designation: " + report.error;
+                return report;
+            }
+            if (!local_designation.empty()) {
+                body.local_designation = std::move(local_designation);
+            }
+            std::string display_name;
+            if (!optional_text(row[4], display_name, report.error)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " display_name: " + report.error;
+                return report;
+            }
+            if (!display_name.empty()) {
+                body.display_name = std::move(display_name);
+            }
+            double number = 0.0;
+            if (!optional_double(row[5], number, report.error)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " mass_kg: " + report.error;
+                return report;
+            }
+            if (!row[5].is_null()) {
+                body.mass_kg = number;
+            }
+            if (!query_value_as_text(row[6], body.mass_quality) ||
+                !known_body_quality(body.mass_quality)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " has an unreadable or unknown mass_quality";
+                return report;
+            }
+            number = 0.0;
+            if (!optional_double(row[7], number, report.error)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " radius_m: " + report.error;
+                return report;
+            }
+            if (!row[7].is_null()) {
+                body.radius_m = number;
+            }
+            if (!query_value_as_text(row[8], body.radius_quality) ||
+                !known_body_quality(body.radius_quality)) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " has an unreadable or unknown radius_quality";
+                return report;
+            }
+            // Required relationship (R-005-08): every body must belong to a
+            // loaded system, named actionably.
+            if (universe.find_system(body.system_id) == nullptr) {
+                report.error = "universe load: body " + std::to_string(body_id) +
+                               " references unknown system " +
+                               std::to_string(body.system_id) +
+                               "; required relationships must be valid";
+                return report;
+            }
+            if (!universe.add_body(body)) {
+                report.error =
+                    "universe load: duplicate body_id " + std::to_string(body_id);
+                return report;
+            }
+        }
+    }
+
+    universe.finalize();
+    report.counts = universe.counts();
+    report.success = true;
+    return report;
+}
+
+} // namespace kepler::server

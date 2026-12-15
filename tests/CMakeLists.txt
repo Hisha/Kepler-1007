@@ -145,6 +145,48 @@ add_test(NAME kepler_validation_catalog
   COMMAND kepler_validation_catalog)
 set_tests_properties(kepler_validation_catalog PROPERTIES TIMEOUT 60)
 
+# ── K1007-005: deterministic server-core validation test (always registered) ──
+# Fixed-step runtime semantics (ManualClock), universe loader + startup
+# validation over a fake read-only query source, and typed configuration
+# (defaults, required keys, constraints, cross-validator, overrides,
+# provenance). No database, no network, no environment dependency: the fake
+# query source replaces the SDK path entirely, and sdk_query_source.cpp is
+# NOT compiled here (the production adapter is exercised only by the live
+# acceptance runs).
+add_executable(kepler_validation_server
+  test_server_core.cpp
+  ${CMAKE_SOURCE_DIR}/src/server/server_config.cpp
+  ${CMAKE_SOURCE_DIR}/src/server/db_startup.cpp
+  ${CMAKE_SOURCE_DIR}/src/server/universe_loader.cpp
+  ${CMAKE_SOURCE_DIR}/src/sim/fixed_step_runtime.cpp)
+target_compile_features(kepler_validation_server PRIVATE cxx_std_20)
+target_include_directories(kepler_validation_server PRIVATE
+  ${CMAKE_SOURCE_DIR}/src)
+# HishaFramework::RuntimeConfig provides load_and_validate/Schema for the
+# deterministic configuration checks (header/library only: no Runtime, no
+# signals, no database — same header-only-link pattern as the tests above).
+target_link_libraries(kepler_validation_server PRIVATE
+  HishaFramework::RuntimeConfig)
+
+add_test(NAME kepler_validation_server
+  COMMAND kepler_validation_server)
+set_tests_properties(kepler_validation_server PROPERTIES TIMEOUT 60)
+
+# ── K1007-005: deterministic server startup negative checks (always registered) ──
+# Runs the kepler1007-server binary itself and asserts BOTH exit status and
+# safe diagnostics for every configuration failure path (R-005-04/18). All
+# cases are rejected during configuration loading, before any module
+# registration or I/O: no database, no network, no environment dependency.
+add_executable(kepler_server_negative_startup
+  test_server_negative_startup.cpp)
+target_compile_features(kepler_server_negative_startup PRIVATE cxx_std_20)
+target_compile_definitions(kepler_server_negative_startup PRIVATE
+  KEPLER_SERVER_BINARY="$<TARGET_FILE:kepler1007-server>")
+
+add_test(NAME kepler_server_negative_startup
+  COMMAND kepler_server_negative_startup)
+set_tests_properties(kepler_server_negative_startup PROPERTIES TIMEOUT 120)
+
 # ── K1007-003: opt-in live schema integration test (never registered by default) ──
 # Applies V001–V003 (idempotent: skips when already applied with verified
 # checksums) and exercises the full schema/store surface against the

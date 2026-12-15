@@ -14,8 +14,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # >= 3.4.11, whose prefix is likewise supplied externally via
 # -DMariaDBConnectorC_ROOT=... and never hardcoded here. Threads and the
 # connector come from the SDK's documented dependency closure.
+# K1007-005: the Runtime component provides StandaloneRuntime (process
+# lifecycle, signal management, exit-status mapping) and its RuntimeConfig
+# dependency provides typed configuration for kepler1007-server.
 find_package(HishaFramework 0.2 CONFIG REQUIRED
-  COMPONENTS Core DatabaseHost MariaDB)
+  COMPONENTS Core DatabaseHost MariaDB Runtime)
 
 # K1007-004: libcurl is the HTTPS client for NASA Exoplanet Archive
 # acquisition only (decision D-DEP). Database access remains

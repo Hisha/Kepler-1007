@@ -53,3 +53,25 @@ target_link_libraries(kepler1007-catalog PRIVATE
   HishaFramework::DatabaseHost
   HishaFramework::MariaDB
   CURL::libcurl)
+
+# K1007-005: dedicated server foundation. StandaloneRuntime owns the process
+# lifecycle (configuration validation, SIGINT/SIGTERM handling, bounded
+# graceful shutdown, exit-status mapping); DatabaseModule/MariaDB provide the
+# single read-only database connection (credentials via the KEPLER_DB_*
+# environment contract, never a config or CLI value). The simulation layer is
+# pure C++ with no SDK dependency.
+add_executable(kepler1007-server
+  server/server_main.cpp
+  server/server_application.cpp
+  server/server_config.cpp
+  server/sdk_query_source.cpp
+  server/db_startup.cpp
+  server/universe_loader.cpp
+  sim/fixed_step_runtime.cpp)
+target_compile_features(kepler1007-server PRIVATE cxx_std_20)
+target_include_directories(kepler1007-server PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(kepler1007-server PRIVATE
+  HishaFramework::Runtime
+  HishaFramework::DatabaseHost
+  HishaFramework::MariaDB)
