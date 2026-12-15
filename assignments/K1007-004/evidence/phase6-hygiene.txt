@@ -1,0 +1,79 @@
+=== K1007-004 Phase 6 (INIT6): integrity / hygiene checks ===
+date_utc: 20261215T003420Z
+
+--- git status --short ---
+ M CMakeLists.txt
+ M src/CMakeLists.txt
+ M tests/CMakeLists.txt
+ M tests/test_schema_live.cpp
+?? assignments/K1007-004/
+?? src/catalog/
+?? tests/test_catalog.cpp
+
+--- git diff --check ---
+diff-check exit=0
+
+--- tracked-file changes (diff --stat) ---
+ CMakeLists.txt             |  7 ++++++
+ src/CMakeLists.txt         | 26 +++++++++++++++++++++
+ tests/CMakeLists.txt       | 33 +++++++++++++++++++++++++++
+ tests/test_schema_live.cpp | 57 ++++++++++++++++++++++++++++++++++++++--------
+ 4 files changed, 113 insertions(+), 10 deletions(-)
+
+--- HEAD / branch ---
+96e65445572a11edc1e471cc38d5769f6bba16e1
+master
+
+--- secret scans ---
+[1] .local/ tracked or ignored?
+.gitignore:30:/.local/	.local/database.env
+0
+
+[2] credential-pattern scan in src/ tests/ assignments/ (expect no hits):
+assignments/K1007-004/evidence/phase-d-hygiene.txt:20:generic patterns (private keys, AKIA, hardcoded password=): no matches
+scan exit=0 (1 = no matches)
+
+[3] env-var name-only references (allowed; no values):
+src/catalog/catalog_tool.cpp
+src/db_connect.cpp
+src/db/db_config.hpp
+tests/negative_database_configuration.cpp
+
+[4] backup checksum re-verification:
+45bacb141e4a479ee2148e004b0038135dc131e29a44662c476caee7f9cbba29  assignments/K1007-004/evidence/backup-kepler1007-preinit-20261215T001942Z.sql
+
+[5] orphan test/db processes (expect none):
+ 305147       00:02 ctest           ctest --test-dir build/full -R ^(database_mariadb_integration_tests|database_pool_mariadb_integration_tests|database_host_integration_tests|persistent_server_integration_tests)$ --output-on-failure --timeout 300
+ 305159       00:00 hisha-persisten /home/smithkt/git/HishaFramework/build/full/applications/persistent-server/hisha-persistent-server --set network.bind=127.0.0.1:0 --set database.host=127.0.0.1 --set database.port=3306 --set database.name=hisha_framework_test --set database.user=hisha_test --set database.ca_file=/home/smithkt/.local/mariadb-tls/ca-cert.pem --set database.table=hisha_d006_8645 --set application.handoff_slots=1 --set application.completions_per_cycle=1
+orphan check done
+
+--- hygiene determinations ---
+
+[1] .local/ is Git-ignored (.gitignore line 30) and has 0 tracked files;
+    database.env is never copied, printed or committed.
+[2] Credential-pattern scan over src/, tests/, assignments/: the single
+    hit is a self-referential mention of the pattern text inside the
+    PREVIOUS phase's evidence file (phase-d-hygiene.txt), not a secret.
+    No password values, connection strings with credentials, or
+    KEPLER_DB_PASSWORD assignments anywhere in the tracked/untracked
+    assignment content. Environment variables are referenced by NAME
+    only in source (catalog_tool.cpp, db_connect.cpp, db_config.hpp,
+    negative_database_configuration.cpp).
+[3] Backup checksum re-verified unchanged: 45bacb14... (matches Phase 4).
+[4] Orphan-process check: no Kepler-1004 test/import processes remain.
+    Two processes matched the grep but BELONG TO THE HISHAFRAMEWORK
+    REPO (/home/smithkt/git/HishaFramework/build/full — SDK integration
+    tests); they are unrelated to this assignment and were left untouched.
+[5] git diff --check clean; nothing staged or committed; HEAD 96e6544
+    on master; the 4 modified tracked files + 3 untracked paths are the
+    complete, expected change surface (CMake wiring, schema-live test
+    updates, catalog sources/tests, assignment folder).
+
+--- close-out addendum (INIT8, after final-report.md) ---
+
+git diff --check: clean.
+Secret-pattern rescan over final-report.md + assignment-progress.md:
+0 matches in both files.
+Orphan-process check: no kepler/ctest processes remain.
+git status: unchanged surface (4 modified tracked files + 3 untracked
+paths); nothing staged or committed.

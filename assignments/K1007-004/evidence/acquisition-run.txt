@@ -1,0 +1,28 @@
+# K1007-004 acquisition run — 2026-12-14T21:15:39Z
+# binary: build/release/src/kepler1007-catalog (Release)
+# request budget: 2 serial requests (pre-count + snapshot) per provider-access-and-scaling.md §5
+
+kepler1007-catalog acquire: request 1/2 (pre-count)
+pre-count: 6477 rows
+kepler1007-catalog acquire: request 2/2 (snapshot)
+kepler1007-catalog acquire: snapshot cached at build/catalog-cache/pscomppars-k1007-004.csv
+retrieved=20261214T211546Z rows=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+exit=0
+
+# verify (offline: checksum, CSV contract, selection) — 2026-12-14T21:15:52Z
+kepler1007-catalog verify: snapshot checksum, CSV contract and selection verified (offline)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=241
+slot 0 (reserved): Kepler-1007
+verify_exit=0
+
+# plan (manifest + rejection ledger) — 2026-12-14T21:15:57Z
+kepler1007-catalog plan: manifest written to assignments/K1007-004/selection-manifest.csv (101 systems)
+rejection ledger written to assignments/K1007-004/evidence/selection-rejections.csv (241 rejections)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=241
+slot 0 (reserved): Kepler-1007
+plan_exit=0

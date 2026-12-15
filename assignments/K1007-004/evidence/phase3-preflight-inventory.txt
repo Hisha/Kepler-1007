@@ -1,0 +1,303 @@
+=== K1007-004 Phase 3 (INIT3): read-only DB preflight inventory ===
+date_utc: 20261215T001508Z
+host: 127.0.0.1 port: 3306 (credentials never printed)
++------------------+
+| section          |
++------------------+
+| --- identity --- |
++------------------+
++------------+---------------------------------------+
+| db         | version                               |
++------------+---------------------------------------+
+| kepler1007 | 11.8.6-MariaDB-5ubuntu0.1 from Ubuntu |
++------------+---------------------------------------+
++----------------------------+
+| section                    |
++----------------------------+
+| --- tables (expect 13) --- |
++----------------------------+
++---------------------------+------------+
+| table_name                | table_rows |
++---------------------------+------------+
+| asteroid_field_properties |          0 |
+| body_provenance           |        315 |
+| body_types                |          5 |
+| catalog_observations      |       7549 |
+| catalog_sources           |          1 |
+| celestial_bodies          |        315 |
+| game_constants            |         12 |
+| generation_runs           |          0 |
+| orbits                    |          0 |
+| schema_migrations         |          3 |
+| simulation_clock          |          0 |
+| systems                   |        101 |
+| system_catalog_ids        |        101 |
++---------------------------+------------+
++---------------------------+
+| section                   |
++---------------------------+
+| --- migration history --- |
++---------------------------+
++---------+------------------------+------------------------------------------------------------------+
+| version | name                   | checksum_hex                                                     |
++---------+------------------------+------------------------------------------------------------------+
+|       1 | foundation             | 1fd74db2dac48eac7bf61143e37dcf2d2b73b1af54321c907848416ef4b2af2f |
+|       2 | bodies_and_orbits_core | 94994b67d6670ff2e9a03a243d1af26dc92fed26c9bf4a1a854c204da062da62 |
+|       3 | provenance_and_clock   | 3994a8174924740913a9e069424f412cd6fdc4cf3b02e7c8c5b09ec29aa1340d |
++---------+------------------------+------------------------------------------------------------------+
++---------------+
+| section       |
++---------------+
+| --- seeds --- |
++---------------+
++-----------+------------+
+| constants | body_types |
++-----------+------------+
+|        12 |          5 |
++-----------+------------+
++----------------+
+| type_key       |
++----------------+
+| asteroid_field |
+| barycenter     |
+| moon           |
+| planet         |
+| star           |
++----------------+
++------------------------------+
+| section                      |
++------------------------------+
+| --- catalog table counts --- |
++------------------------------+
++---------------------------+------+
+| t                         | n    |
++---------------------------+------+
+| catalog_sources           |    1 |
+| systems                   |  101 |
+| system_catalog_ids        |  101 |
+| celestial_bodies          |  315 |
+| catalog_observations      | 7556 |
+| body_provenance           |  315 |
+| orbits                    |    0 |
+| asteroid_field_properties |    0 |
+| generation_runs           |    0 |
+| simulation_clock          |    0 |
++---------------------------+------+
++------------------------------------+
+| section                            |
++------------------------------------+
+| --- catalog_sources (all rows) --- |
++------------------------------------+
++-----------+------------------------+----------------------------------------------------------------+------------------+
+| source_id | source_key             | display_name                                                   | catalog_version  |
++-----------+------------------------+----------------------------------------------------------------+------------------+
+|        14 | nasa-nexsci-pscomppars | NASA Exoplanet Archive: Planetary Systems Composite Parameters | 20261214T211546Z |
++-----------+------------------------+----------------------------------------------------------------+------------------+
++---------------------------------------------+
+| section                                     |
++---------------------------------------------+
+| --- observations: source/batch identity --- |
++---------------------------------------------+
++-----------+----------------------------+------+
+| source_id | ingest_batch               | n    |
++-----------+----------------------------+------+
+|        14 | k1007-004-20261214T211546Z | 7556 |
++-----------+----------------------------+------+
++------------------------------------------------+
+| section                                        |
++------------------------------------------------+
+| --- provenance: source/notes/ingest window --- |
++------------------------------------------------+
++-----------+---------------------------------+-----+----------------------------+----------------------------+
+| source_id | notes                           | n   | min_at                     | max_at                     |
++-----------+---------------------------------+-----+----------------------------+----------------------------+
+|        14 | pscomppars composite; K1007-004 | 315 | 2026-12-14 21:15:46.000000 | 2026-12-14 21:15:46.000000 |
++-----------+---------------------------------+-----+----------------------------+----------------------------+
++---------------------------------------------+
+| section                                     |
++---------------------------------------------+
+| --- systems: membership/origin/position --- |
++---------------------------------------------+
++-------------------+-----------+------------------+-----+
+| membership_status | is_origin | position_quality | n   |
++-------------------+-----------+------------------+-----+
+| candidate         |         0 | unknown          | 101 |
++-------------------+-----------+------------------+-----+
++------------------------+
+| section                |
++------------------------+
+| --- bodies by type --- |
++------------------------+
++----------+-----+
+| type_key | n   |
++----------+-----+
+| planet   | 214 |
+| star     | 101 |
++----------+-----+
++------------------------------------------------+
+| section                                        |
++------------------------------------------------+
+| --- FK graph (all referential constraints) --- |
++------------------------------------------------+
++-----------------------+---------------------------+-----------------------+-------------+-------------+
+| constraint_name       | table_name                | referenced_table_name | update_rule | delete_rule |
++-----------------------+---------------------------+-----------------------+-------------+-------------+
+| fk_fieldprops_body    | asteroid_field_properties | celestial_bodies      | RESTRICT    | CASCADE     |
+| fk_prov_body          | body_provenance           | celestial_bodies      | RESTRICT    | CASCADE     |
+| fk_prov_run           | body_provenance           | generation_runs       | RESTRICT    | RESTRICT    |
+| fk_prov_source        | body_provenance           | catalog_sources       | RESTRICT    | RESTRICT    |
+| fk_obs_body           | catalog_observations      | celestial_bodies      | RESTRICT    | SET NULL    |
+| fk_obs_source         | catalog_observations      | catalog_sources       | RESTRICT    | RESTRICT    |
+| fk_obs_system         | catalog_observations      | systems               | RESTRICT    | SET NULL    |
+| fk_bodies_system      | celestial_bodies          | systems               | RESTRICT    | CASCADE     |
+| fk_bodies_type        | celestial_bodies          | body_types            | RESTRICT    | RESTRICT    |
+| fk_orbits_body        | orbits                    | celestial_bodies      | RESTRICT    | CASCADE     |
+| fk_orbits_observation | orbits                    | catalog_observations  | RESTRICT    | SET NULL    |
+| fk_orbits_parent      | orbits                    | celestial_bodies      | RESTRICT    | RESTRICT    |
+| fk_syscatids_source   | system_catalog_ids        | catalog_sources       | RESTRICT    | RESTRICT    |
+| fk_syscatids_system   | system_catalog_ids        | systems               | RESTRICT    | CASCADE     |
++-----------------------+---------------------------+-----------------------+-------------+-------------+
++-----------------------------------------------------------+
+| section                                                   |
++-----------------------------------------------------------+
+| --- catalog_sources row (identity of the only source) --- |
++-----------------------------------------------------------+
++-----------+------------------------+------------------+
+| source_id | source_key             | catalog_version  |
++-----------+------------------------+------------------+
+|        14 | nasa-nexsci-pscomppars | 20261214T211546Z |
++-----------+------------------------+------------------+
++----------------------------------------------------------------------+
+| section                                                              |
++----------------------------------------------------------------------+
+| --- ownership: systems without a source-14 catalog id (expect 0) --- |
++----------------------------------------------------------------------+
++----------------+
+| orphan_systems |
++----------------+
+|              0 |
++----------------+
++--------------------------------------------------------------------+
+| section                                                            |
++--------------------------------------------------------------------+
+| --- ownership: catalog ids not pointing at a system (expect 0) --- |
++--------------------------------------------------------------------+
++------------+
+| orphan_ids |
++------------+
+|          0 |
++------------+
++-------------------------------------------------------+
+| section                                               |
++-------------------------------------------------------+
+| --- ownership: bodies without a system (expect 0) --- |
++-------------------------------------------------------+
++---------------+
+| orphan_bodies |
++---------------+
+|             0 |
++---------------+
++---------------------------------------------------------+
+| section                                                 |
++---------------------------------------------------------+
+| --- ownership: provenance without a body (expect 0) --- |
++---------------------------------------------------------+
++-------------+
+| orphan_prov |
++-------------+
+|           0 |
++-------------+
++------------------------------------------------------------------------+
+| section                                                                |
++------------------------------------------------------------------------+
+| --- ownership: observations pointing outside the import (expect 0) --- |
++------------------------------------------------------------------------+
++---------+
+| bad_obs |
++---------+
+|       0 |
++---------+
++------------------------------------------------+
+| section                                        |
++------------------------------------------------+
+| --- Kepler-1007 identity in the old import --- |
++------------------------------------------------+
++-----------+----------------------+--------------+
+| system_id | internal_designation | display_name |
++-----------+----------------------+--------------+
+|        86 | Kepler-1007          | Kepler-1007  |
++-----------+----------------------+--------------+
++---------+----------+-------------------+---------------+--------------+--------------------+
+| body_id | type_key | local_designation | display_name  | luminosity_w | luminosity_quality |
++---------+----------+-------------------+---------------+--------------+--------------------+
+|     261 | star     | NULL              | Kepler-1007   |         NULL | unknown            |
+|     262 | planet   | Kepler-1007 b     | Kepler-1007 b |         NULL | unknown            |
++---------+----------+-------------------+---------------+--------------+--------------------+
++----------------------------------------------------------+
+| section                                                  |
++----------------------------------------------------------+
+| --- Kepler-1007 observation sample (luminosity rows) --- |
++----------------------------------------------------------+
+
+=== Phase 3 (INIT3) analysis and determination ===
+
+1. Identity: connected database `kepler1007`, MariaDB 11.8.6 (Ubuntu).
+   13 tables present (information_schema.table_rows is an estimate; the
+   exact COUNT(*) values below are authoritative).
+2. Migration history: V001 foundation 1fd74db2..., V002
+   bodies_and_orbits_core 94994b67..., V003 provenance_and_clock
+   3994a817... — all three match `sha256sum migrations/V00*.sql` exactly
+   (verified against the repo files; the importer's own migration-validity
+   check passed live against the same history).
+3. Seeds intact: game_constants = 12, body_types = 5 (asteroid_field,
+   barycenter, moon, planet, star).
+4. Exact catalog counts: catalog_sources 1, systems 101,
+   system_catalog_ids 101, celestial_bodies 315 (101 star + 214 planet),
+   catalog_observations 7556, body_provenance 315, orbits 0,
+   asteroid_field_properties 0, generation_runs 0, simulation_clock 0.
+5. Ownership — unambiguous, single import:
+   - catalog_sources: exactly one row, source_id 14, source_key
+     nasa-nexsci-pscomppars, catalog_version 20261214T211546Z.
+   - catalog_observations: ALL 7556 rows carry source_id 14 AND
+     ingest_batch k1007-004-20261214T211546Z (single group).
+   - body_provenance: ALL 315 rows source_id 14, notes
+     'pscomppars composite; K1007-004', ingested_at exactly
+     2026-12-14 21:15:46.000000 (single group).
+   - systems: ALL 101 rows membership_status 'candidate', is_origin 0,
+     position_quality 'unknown' (the importer's pinned literals); every
+     system has exactly one system_catalog_ids row pointing at source 14;
+     zero orphans in either direction.
+   - celestial_bodies: every body belongs to one of the 101 systems;
+     zero orphans. Types: 101 star + 214 planet only.
+   - generation_runs / simulation_clock / asteroid_field_properties:
+     empty — no unrelated or non-catalog records exist anywhere.
+   => NO record in the catalog belongs to anything other than the
+   K1007-004 import. No ownership ambiguity; no owner STOP required.
+6. FK/dependents (enforcement ON, never disabled):
+   - catalog_observations -> catalog_sources RESTRICT, -> systems SET
+     NULL, -> celestial_bodies SET NULL; depended on by orbits (SET
+     NULL; orbits empty).
+   - body_provenance -> celestial_bodies CASCADE, -> catalog_sources
+     RESTRICT, -> generation_runs RESTRICT (empty).
+   - system_catalog_ids -> systems CASCADE, -> catalog_sources RESTRICT.
+   - celestial_bodies -> systems CASCADE, -> body_types RESTRICT
+     (body_types is a seed table: NOT touched).
+   - orbits -> bodies/observations (empty). asteroid_field_properties ->
+     bodies CASCADE (empty).
+   FK-safe cleanup order (no DROP, no FK disabling):
+     (1) catalog_observations WHERE source_id = 14
+     (2) body_provenance       WHERE source_id = 14
+     (3) system_catalog_ids    WHERE source_id = 14
+     (4) celestial_bodies      WHERE system_id IN (SELECT system_id FROM
+                               systems)   [all 101 systems are source-14]
+     (5) systems               (all 101 rows; proven source-14-linked)
+     (6) catalog_sources       WHERE source_id = 14
+   game_constants, body_types, schema_migrations and the 3 migration
+   files are NOT modified.
+7. Known old-import defect (context for Phase 5, will be removed with
+   the rest): the old import stored NO st_lum observation for
+   Kepler-1007 (snapshot: st_lum -0.56838, err1 +0.10292, err2
+   -0.13515) and only 45 star bodies carry a (wrongly scaled) linear
+   luminosity. The corrected initializer must produce the st_lum
+   observation rows and luminosity_w = 10^-0.56838 x 3.828e26 W
+   (~1.034e26) on the Kepler-1007 star.

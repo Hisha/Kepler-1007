@@ -2546,17 +2546,54 @@ bool section_cleanup(IConnection& connection) {
                   std::string("cleanup: ") + statement + " — " + error);
     }
 
-    // Residue verification: only seeds and migration history remain.
+    // Residue verification (K1007-004 LIVE6 update): this test creates
+    // ONLY K1007-TEST fixtures, so residue must be zero WITHIN that scope.
+    // The database may legitimately contain rows owned by other assignments
+    // (e.g. the K1007-004 catalog import: systems, bodies, observations,
+    // sources, provenance), which are never test residue. The predicates
+    // mirror the cleanup scope above; every fixture survives cleanup only
+    // as a failed CHECK_MSG above or a non-zero scoped count here (bodies
+    // cascade-delete with their system, so no fixture can outlive its
+    // anchor). Seeds and migration history are global: this test never
+    // writes them.
     const std::pair<const char*, std::uint64_t> expected[] = {
-        {"SELECT COUNT(*) FROM systems", 0},
-        {"SELECT COUNT(*) FROM celestial_bodies", 0},
-        {"SELECT COUNT(*) FROM orbits", 0},
-        {"SELECT COUNT(*) FROM catalog_observations", 0},
-        {"SELECT COUNT(*) FROM catalog_sources", 0},
-        {"SELECT COUNT(*) FROM generation_runs", 0},
-        {"SELECT COUNT(*) FROM body_provenance", 0},
-        {"SELECT COUNT(*) FROM asteroid_field_properties", 0},
-        {"SELECT COUNT(*) FROM simulation_clock", 0},
+        {"SELECT COUNT(*) FROM systems WHERE internal_designation LIKE "
+         "'K1007-TEST-%'", 0},
+        {"SELECT COUNT(*) FROM celestial_bodies WHERE system_id IN "
+         "(SELECT system_id FROM systems WHERE internal_designation LIKE "
+         "'K1007-TEST-%')", 0},
+        {"SELECT COUNT(*) FROM orbits WHERE body_id IN "
+         "(SELECT body_id FROM celestial_bodies WHERE system_id IN "
+         "(SELECT system_id FROM systems WHERE internal_designation LIKE "
+         "'K1007-TEST-%')) OR parent_body_id IN "
+         "(SELECT body_id FROM celestial_bodies WHERE system_id IN "
+         "(SELECT system_id FROM systems WHERE internal_designation LIKE "
+         "'K1007-TEST-%'))", 0},
+        {"SELECT COUNT(*) FROM asteroid_field_properties WHERE body_id IN "
+         "(SELECT body_id FROM celestial_bodies WHERE system_id IN "
+         "(SELECT system_id FROM systems WHERE internal_designation LIKE "
+         "'K1007-TEST-%'))", 0},
+        {"SELECT COUNT(*) FROM body_provenance WHERE body_id IN "
+         "(SELECT body_id FROM celestial_bodies WHERE system_id IN "
+         "(SELECT system_id FROM systems WHERE internal_designation LIKE "
+         "'K1007-TEST-%'))", 0},
+        {"SELECT COUNT(*) FROM catalog_observations WHERE ingest_batch = "
+         "'K1007-TEST-BATCH' OR source_id IN (SELECT source_id FROM "
+         "catalog_sources WHERE source_key LIKE 'K1007-TEST-%') OR "
+         "subject_body_id IN (SELECT body_id FROM celestial_bodies WHERE "
+         "system_id IN (SELECT system_id FROM systems WHERE "
+         "internal_designation LIKE 'K1007-TEST-%')) OR subject_system_id "
+         "IN (SELECT system_id FROM systems WHERE internal_designation "
+         "LIKE 'K1007-TEST-%')", 0},
+        {"SELECT COUNT(*) FROM system_catalog_ids WHERE source_id IN "
+         "(SELECT source_id FROM catalog_sources WHERE source_key LIKE "
+         "'K1007-TEST-%') OR system_id IN (SELECT system_id FROM systems "
+         "WHERE internal_designation LIKE 'K1007-TEST-%')", 0},
+        {"SELECT COUNT(*) FROM generation_runs WHERE generator_key LIKE "
+         "'K1007-TEST-%'", 0},
+        {"SELECT COUNT(*) FROM catalog_sources WHERE source_key LIKE "
+         "'K1007-TEST-%'", 0},
+        {"SELECT COUNT(*) FROM simulation_clock WHERE clock_id = 1", 0},
         {"SELECT COUNT(*) FROM game_constants", 12},
         {"SELECT COUNT(*) FROM body_types", 5},
         {"SELECT COUNT(*) FROM schema_migrations", 3},

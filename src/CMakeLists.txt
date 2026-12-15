@@ -27,3 +27,29 @@ target_include_directories(kepler1007-schema-migrate PRIVATE
 target_link_libraries(kepler1007-schema-migrate PRIVATE
   HishaFramework::DatabaseHost
   HishaFramework::MariaDB)
+
+# K1007-004: astronomical catalog acquisition/import CLI
+# (`kepler1007-catalog acquire|verify|plan|import`). Live acquisition uses
+# libcurl (decision D-DEP); every database path goes through the installed
+# HishaFramework SDK (DatabaseHost + MariaDB closure), never a raw client.
+# The `--import` write authorization and the verified DB identity guard live
+# in catalog_tool.cpp / importer.cpp (mapping §7).
+add_executable(kepler1007-catalog
+  catalog/catalog_tool.cpp
+  catalog/csv_parser.cpp
+  catalog/http_fetch.cpp
+  catalog/importer.cpp
+  catalog/manifest.cpp
+  catalog/normalize.cpp
+  catalog/sdk_connection.cpp
+  catalog/selection.cpp
+  catalog/snapshot.cpp
+  catalog/tap_query.cpp
+  db/migration_runner.cpp)
+target_compile_features(kepler1007-catalog PRIVATE cxx_std_20)
+target_include_directories(kepler1007-catalog PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(kepler1007-catalog PRIVATE
+  HishaFramework::DatabaseHost
+  HishaFramework::MariaDB
+  CURL::libcurl)

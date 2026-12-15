@@ -1,0 +1,26 @@
+# Machine-checkable line (sha256sum -c compatible; covers the compressed
+# artifact only — the uncompressed snapshot is verified after extraction):
+6a049dd74ae6960d09fa600e136e36c4535367da4ec396662d77d4ede3ea49e3  pscomppars-k1007-004.csv.gz
+#
+# K1007-004 installation artifact — compressed NASA Exoplanet Archive
+# pscomppars snapshot (owner-approved Option B, 2026-12-15).
+#
+# Compressed artifact (this file's subject):
+#   file:     pscomppars-k1007-004.csv.gz
+#   bytes:    1085150
+#   sha256:   6a049dd74ae6960d09fa600e136e36c4535367da4ec396662d77d4ede3ea49e3
+#
+# Uncompressed snapshot (verify AFTER decompression; pins the source
+# identity recorded in pscomppars-k1007-004.meta):
+#   file:     pscomppars-k1007-004.csv
+#   bytes:    15296268
+#   rows:     6477 data rows (+1 header)
+#   sha256:   0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+#
+# Provenance: NASA Exoplanet Archive TAP (pscomppars), retrieved
+# 20261214T211546Z; full metadata in
+# assignments/K1007-004/evidence/pscomppars-k1007-004.meta.
+# Compression: gzip -9 -n (deterministic; no embedded name/timestamp),
+# reproducible byte-for-byte from the uncompressed snapshot.
+#
+# Verification procedure: see assignments/K1007-004/installation-artifacts.md

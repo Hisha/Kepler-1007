@@ -1,0 +1,219 @@
+reason,hostname,pl_name,detail
+inconsistent_host_parameters,55 Cnc,,st_teff differs across 5 rows
+inconsistent_host_parameters,AU Mic,,st_teff differs across 4 rows
+inconsistent_host_parameters,BD-08 2823,,st_teff differs across 2 rows
+inconsistent_host_parameters,BD-210397,,st_mass differs across 2 rows
+inconsistent_host_parameters,CoRoT-7,,st_teff differs across 3 rows
+inconsistent_host_parameters,EPIC 206024342,,st_rad differs across 3 rows
+inconsistent_host_parameters,EPIC 206317286,,st_mass differs across 2 rows
+inconsistent_host_parameters,GJ 1132,,st_teff differs across 2 rows
+inconsistent_host_parameters,GJ 367,,st_teff differs across 3 rows
+inconsistent_host_parameters,HAT-P-17,,st_teff differs across 2 rows
+inconsistent_host_parameters,HAT-P-2,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 102329,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 107148,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 108874,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 114386,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 114783,,st_mass differs across 2 rows
+inconsistent_host_parameters,HD 116029,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 12661,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 134987,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 140901,,st_mass differs across 2 rows
+inconsistent_host_parameters,HD 154857,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 155358,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 156668,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 164922,,st_teff differs across 4 rows
+inconsistent_host_parameters,HD 169830,,st_spectype differs across 2 rows
+inconsistent_host_parameters,HD 177830,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 207832,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 20794,,st_teff differs across 4 rows
+inconsistent_host_parameters,HD 215497,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 219134,,st_teff differs across 6 rows
+inconsistent_host_parameters,HD 24040,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 27894,,st_mass differs across 3 rows
+inconsistent_host_parameters,HD 33844,,st_mass differs across 2 rows
+inconsistent_host_parameters,HD 34445,,st_teff differs across 6 rows
+inconsistent_host_parameters,HD 4203,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 48265,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 50499,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 50554,,st_teff differs across 3 rows
+inconsistent_host_parameters,HD 62364,,st_mass differs across 2 rows
+inconsistent_host_parameters,HD 63433,,st_teff differs across 3 rows
+inconsistent_host_parameters,HD 68988,,st_teff differs across 2 rows
+inconsistent_host_parameters,HD 73344,,st_teff differs across 3 rows
+inconsistent_host_parameters,HD 73526,,st_mass differs across 2 rows
+inconsistent_host_parameters,HD 7924,,st_teff differs across 3 rows
+inconsistent_host_parameters,HD 99706,,st_teff differs across 2 rows
+inconsistent_host_parameters,HIP 5158,,st_teff differs across 2 rows
+inconsistent_host_parameters,HIP 57274,,st_teff differs across 3 rows
+inconsistent_host_parameters,HR 8799,,st_teff differs across 4 rows
+inconsistent_host_parameters,K2-136,,st_spectype differs across 3 rows
+inconsistent_host_parameters,K2-16,,st_teff differs across 3 rows
+inconsistent_host_parameters,K2-166,,st_mass differs across 2 rows
+inconsistent_host_parameters,K2-19,,st_teff differs across 3 rows
+inconsistent_host_parameters,K2-195,,st_teff differs across 2 rows
+inconsistent_host_parameters,K2-389,,st_teff differs across 2 rows
+inconsistent_host_parameters,K2-50,,st_rad differs across 2 rows
+inconsistent_host_parameters,K2-80,,st_teff differs across 3 rows
+inconsistent_host_parameters,K2-90,,st_teff differs across 2 rows
+inconsistent_host_parameters,KELT-6,,st_teff differs across 2 rows
+inconsistent_host_parameters,KIC 5437945,,st_teff differs across 2 rows
+inconsistent_host_parameters,KIC 9663113,,st_teff differs across 2 rows
+inconsistent_host_parameters,KOI-351,,st_teff differs across 8 rows
+inconsistent_host_parameters,KOI-7892,,st_mass differs across 3 rows
+inconsistent_host_parameters,Kepler-100,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-1001,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1038,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1052,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1067,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1073,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1085,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1090,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-111,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1126,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1130,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-114,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1162,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1165,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1181,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-122,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-1266,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-130,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1311,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1312,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1315,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-132,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-1321,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1322,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-139,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-1468,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1471,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-148,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1487,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1488,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1489,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1491,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-150,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-1518,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1530,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-154,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-157,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-158,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1600,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-1610,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-164,,st_mass differs across 4 rows
+inconsistent_host_parameters,Kepler-166,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1669,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-1693,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-176,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-186,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-19,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-191,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-192,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-196,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-198,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-20,,st_mass differs across 6 rows
+inconsistent_host_parameters,Kepler-217,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-218,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-238,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-24,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-245,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-247,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-255,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-26,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-27,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-276,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-279,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-281,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-282,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-289,,st_mass differs across 4 rows
+inconsistent_host_parameters,Kepler-290,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-297,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-304,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-305,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-311,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-324,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-338,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-342,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-347,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-350,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-351,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-352,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-37,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-381,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-385,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-394,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-398,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-401,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-403,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-407,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-416,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-418,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-436,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-46,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-48,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-487,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-49,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-495,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-501,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-51,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-511,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-52,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-529,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-53,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-534,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-54,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-549,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-55,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-56,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-58,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-589,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-598,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-607,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-616,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-619,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-633,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-647,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-65,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-656,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-716,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-763,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-783,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-784,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-799,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-80,,st_mass differs across 6 rows
+inconsistent_host_parameters,Kepler-81,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-82,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-83,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-84,,st_teff differs across 5 rows
+inconsistent_host_parameters,Kepler-85,,st_teff differs across 4 rows
+inconsistent_host_parameters,Kepler-864,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-865,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-879,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-880,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-896,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-9,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-913,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-92,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-93,,st_mass differs across 2 rows
+inconsistent_host_parameters,Kepler-949,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-963,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-968,,st_teff differs across 3 rows
+inconsistent_host_parameters,Kepler-974,,st_teff differs across 2 rows
+inconsistent_host_parameters,Kepler-975,,st_teff differs across 2 rows
+inconsistent_host_parameters,LTT 1445 A,,st_teff differs across 2 rows
+inconsistent_host_parameters,PDS 70,,st_mass differs across 3 rows
+inconsistent_host_parameters,TOI-1246,,st_teff differs across 4 rows
+inconsistent_host_parameters,TOI-1269,,st_teff differs across 2 rows
+inconsistent_host_parameters,TOI-1634,,st_teff differs across 2 rows
+inconsistent_host_parameters,TOI-1806,,st_mass differs across 3 rows
+inconsistent_host_parameters,TOI-1836,,st_teff differs across 2 rows
+inconsistent_host_parameters,TOI-2202,,st_teff differs across 2 rows
+inconsistent_host_parameters,TOI-237,,st_teff differs across 2 rows
+inconsistent_host_parameters,TOI-238,,st_mass differs across 2 rows
+inconsistent_host_parameters,TOI-261,,st_mass differs across 2 rows
+inconsistent_host_parameters,TOI-270,,st_spectype differs across 3 rows
+inconsistent_host_parameters,TOI-4443,,st_mass differs across 2 rows
+inconsistent_host_parameters,WASP-41,,st_mass differs across 2 rows
+inconsistent_host_parameters,WASP-8,,st_teff differs across 2 rows
+inconsistent_host_parameters,WISPIT 2,,st_teff differs across 2 rows

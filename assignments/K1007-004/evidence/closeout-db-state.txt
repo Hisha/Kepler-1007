@@ -1,0 +1,42 @@
+=== K1007-004 final closeout: current database state (read-only) ===
+date_utc: 20261215T012706Z
+target: kepler1007 (MariaDB 11.8.6); credentials never printed
+
+--- catalog counts ---
+catalog_sources	systems	system_catalog_ids	host_stars	confirmed_planets	bodies_total	observations	provenance	orbits
+1	101	101	101	215	316	7679	316	0
+--- source identity ---
+source_id	source_key	catalog_version
+100001	nasa-nexsci-pscomppars	20261214T211546Z
+--- observation status breakdown ---
+value_status	n
+reported	6867
+not_reported	812
+--- FK/orphan + invariant checks (all must be 0; missing-luminosity stars must be 5 = st_lum not_reported) ---
+chk	n
+orphan_system_catalog_ids	0
+orphan_bodies	0
+orphan_provenance	0
+orphan_prov_source	0
+orphan_obs_source	0
+orphan_obs_subject_sys	0
+orphan_obs_subject_body	0
+duplicate_system_designations	0
+systems_without_exactly_one_star	0
+stars_missing_luminosity	5
+stars_missing_luminosity_with_reported_st_lum	0
+bodies_with_positions	0
+orbits_rows	0
+--- Kepler-1007 identity + luminosity cross-check ---
+system_id	body_id	local_designation	type_key	luminosity_w	expected_star_lum	lum_ok
+295	988	NULL	star	1.0341699853192744e26	1.0341699853192744e26	1
+295	989	Kepler-1007 b	planet	NULL	1.0341699853192744e26	0
+--- seeds/migrations ---
+constants	body_types	migrations
+12	5	3
+version	name
+1	foundation
+2	bodies_and_orbits_core
+3	provenance_and_clock
+--- test fixture residue (must be 0) ---
+0

@@ -1,0 +1,28 @@
+
+# LIVE4a interrupted import (KEPLER_CATALOG_IMPORT_FAULT_AFTER=100) — 2026-12-14T21:16:30Z
+kepler1007-catalog import: LIVE WRITE MODE (--import)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=241
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+fault injection: abort after 100 write statement(s)
+kepler1007-catalog import: import failed: fault injection: import aborted after 100 write statement(s)
+fault_run_exit=1
+
+# LIVE4b post-interruption DB state (expect all 0) — 2026-12-14T21:16:36Z
+catalog_sources 0
+generation_runs 0
+systems 0
+system_catalog_ids 0
+celestial_bodies 0
+asteroid_field_properties 0
+catalog_observations 0
+orbits 0
+body_provenance 0
+simulation_clock 0
+
+# seeds/migrations unchanged:
+game_constants	12
+body_types	5
+schema_migrations	3

@@ -1,0 +1,33 @@
+
+# LIVE3 retry after SDK DATETIME cell fix (CAST ingested_at AS CHAR) — 2026-12-14T21:27:21Z
+kepler1007-catalog import: LIVE WRITE MODE (--import)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=241
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+source_id: 14
+systems: created=0 unchanged=101 skipped_conflict=0
+catalog_ids: created=0 unchanged=101
+bodies: created=0 unchanged=315
+provenance: created=0 unchanged=315
+observations: created=0 unchanged=7556
+conflicts: 0
+property rejections: 151
+committed: yes dry_run: no
+reimport_exit=0
+
+# LIVE3 post-reimport counts (must equal LIVE2: 1/101/101/315/7556/315) — 2026-12-14T21:27:30Z
+catalog_sources	1
+systems	101
+system_catalog_ids	101
+celestial_bodies	315
+catalog_observations	7556
+body_provenance	315
+
+# duplicate-content checks (all must be 0)
+dup_observations	0
+dup_provenance	0
+dup_bodies_designation	0
+dup_catalog_ids	0
+dup_systems	0

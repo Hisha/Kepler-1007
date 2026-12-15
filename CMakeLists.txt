@@ -17,6 +17,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(HishaFramework 0.2 CONFIG REQUIRED
   COMPONENTS Core DatabaseHost MariaDB)
 
+# K1007-004: libcurl is the HTTPS client for NASA Exoplanet Archive
+# acquisition only (decision D-DEP). Database access remains
+# HishaFramework-only. Discovery is REQUIRED: the catalog tool cannot be
+# built without it. The prefix/toolchain is supplied externally, as for the
+# SDK.
+find_package(CURL REQUIRED)
+
 # Opt-in live database acceptance test. Default OFF: the live test is never
 # registered or run by an unrestricted CTest. It is enabled only in a
 # dedicated build directory deliberately configured with

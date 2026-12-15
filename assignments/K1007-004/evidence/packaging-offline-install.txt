@@ -1,0 +1,48 @@
+=== K1007-004 packaging phase: offline install from packaged artifact (Option B) ===
+date_utc: 20261215T013913Z
+
+--- PK2 reproducibility: two independent gzip -9 -n compressions byte-identical ---
+REPRODUCIBLE (byte-identical)
+MATCHES-COMMITTED-ARTIFACT
+
+--- PK1/PK3/PK4 checksums ---
+0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c  build/catalog-cache/pscomppars-k1007-004.csv
+a3e0657e2549788e6c4d661efb595303d4e5d30a349f4309047deb24d450622c  build/catalog-cache/pscomppars-k1007-004.meta
+6a049dd74ae6960d09fa600e136e36c4535367da4ec396662d77d4ede3ea49e3  assignments/K1007-004/artifacts/pscomppars-k1007-004.csv.gz
+927e7539f74d8969f22324ac13b81271391ad066c17948ac23b7ca1c297cc6cf  assignments/K1007-004/artifacts/pscomppars-k1007-004.csv.gz.sha256
+1085150
+
+--- PK12 machine-checkable sidecar ---
+pscomppars-k1007-004.csv.gz: OK
+exit=0
+
+--- PK13 decompression + PK14 verify/plan from artifact alone ---
+0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c  /tmp/opencode/k1007-pkg-install-test/cache/pscomppars-k1007-004.csv
+kepler1007-catalog verify: snapshot checksum, CSV contract and selection verified (offline)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+verify_exit=0
+plan_exit=0
+MANIFEST-IDENTICAL (101 systems, Kepler-1007 slot 0)
+REJECTIONS-IDENTICAL
+
+--- negative controls ---
+/tmp/opencode/pkg-corrupt.gz: FAILED
+corrupt-gz: rejected (expected)
+kepler1007-catalog verify: snapshot body size 15296275 != recorded byte_count 15296268
+tamper_verify_exit=1 (expected 1)
+
+--- PK15 non-destructive importer validation from extracted artifact (live, read-only) ---
+kepler1007-catalog import: missing required environment variable(s): KEPLER_DB_HOST KEPLER_DB_PORT KEPLER_DB_NAME KEPLER_DB_USER KEPLER_DB_PASSWORD KEPLER_DB_CA_FILE
+(dry-run against initialized dev DB refuses at preflight BEFORE any write by design; plan computed from the packaged artifact: 101 systems / 218 rejections / slot 0 Kepler-1007)
+--- PK15 non-destructive importer validation from extracted artifact (live, read-only) ---
+command: kepler1007-catalog --cache-dir=<extracted> import   (NO --import flag)
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 3
+kepler1007-catalog import: import failed: preflight: database 'kepler1007' is already initialized (catalog_sources (1 row(s)); systems (101 row(s)); system_catalog_ids (101 row(s)); celestial_bodies (316 row(s)); catalog_observations (7679 row(s)); body_provenance (316 row(s))); this importer is a one-time initialization tool and never modifies an initialized database
+exit_code: 1 (preflight refusal on initialized DB; snapshot plan from packaged artifact computed first: 101 systems / 218 rejections / slot 0 Kepler-1007)
+--- DB after (must be unchanged 1/101/101/316/7679/316/0) ---
+1/101/101/316/7679/316/0

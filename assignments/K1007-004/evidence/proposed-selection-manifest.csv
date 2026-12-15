@@ -1,0 +1,110 @@
+# selection_utc=20261214T211546Z
+# endpoint=https://exoplanetarchive.ipac.caltech.edu/TAP/sync
+# query=select hostname,pl_name,disc_year,discoverymethod,disc_facility,sy_snum,sy_pnum,ra,dec,sy_dist,sy_disterr1,sy_disterr2,sy_plx,sy_plxerr1,sy_plxerr2,st_teff,st_tefferr1,st_tefferr2,st_mass,st_masserr1,st_masserr2,st_rad,st_raderr1,st_raderr2,st_spectype,st_lum,st_lumerr1,st_lumerr2,st_met,st_meterr1,st_meterr2,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbsmax,pl_orbsmaxerr1,pl_orbsmaxerr2,pl_orbeccen,pl_orbeccenerr1,pl_orbeccenerr2,pl_orbtper,pl_orbtpererr1,pl_orbtpererr2,pl_orbincl,pl_orbinclerr1,pl_orbinclerr2,pl_rade,pl_radeerr1,pl_radeerr2,pl_bmasse,pl_bmasseerr1,pl_bmasseerr2,pl_eqt,pl_eqterr1,pl_eqterr2,pl_controv_flag,ra_reflink,sy_dist_reflink,sy_plx_reflink,st_teff_reflink,st_mass_reflink,st_rad_reflink,st_spectype_reflink,st_lum_reflink,st_met_reflink,pl_orbper_reflink,pl_orbsmax_reflink,pl_orbeccen_reflink,pl_orbtper_reflink,pl_orbincl_reflink,pl_rade_reflink,pl_bmasse_reflink,pl_eqt_reflink from pscomppars order by pl_name asc
+# snapshot_retrieved_utc=20261214T211546Z
+# sha256=0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+# row_count=6477
+# precount=6477
+# algorithm_version=catalog-mapping-and-selection.md section 4 (K1007-004 Phase B)
+slot,hostname,tier,sy_snum,sy_pnum,planet_count,planets,notes
+0,Kepler-1007,reserved,1,1,1,Kepler-1007 b,
+1,11 Com,A,2,1,1,11 Com b,multi_star(sy_snum=2)
+2,11 UMi,D,1,1,1,11 UMi b,
+3,14 And,D,1,1,1,14 And b,
+4,14 Her,D,1,2,2,14 Her b;HD 145675 c,
+5,16 Cyg B,A,3,1,1,16 Cyg B b,multi_star(sy_snum=3)
+6,17 Sco,D,1,1,1,17 Sco b,
+7,18 Del,A,2,1,1,18 Del b,multi_star(sy_snum=2)
+8,1RXS J160929.1-210524,D,1,1,1,1RXS J160929.1-210524 b,cross_identification:1RXS J160929.1-210524 b
+9,24 Boo,D,1,1,1,24 Boo b,
+10,24 Sex,D,1,2,2,24 Sex b;24 Sex c,
+11,2MASS J01033563-5515561 A,A,2,1,1,2MASS J01033563-5515561 AB b,multi_star(sy_snum=2)
+12,2MASS J01225093-2439505,D,1,1,1,2MASS J01225093-2439505 b,
+13,2MASS J02192210-3925225,D,1,1,1,2MASS J02192210-3925225 b,
+14,2MASS J0249-0557 A,A,2,1,1,2MASS J0249-0557 c,multi_star(sy_snum=2)
+15,2MASS J03590986+2009361,D,1,1,1,2MASS J03590986+2009361 b,
+16,2MASS J04372171+2651014,D,1,1,1,2M0437 b,
+17,2MASS J04414489+2301513,D,1,1,1,2MASS J04414489+2301513 b,
+18,2MASS J11011926-7732383,D,1,1,1,2MASS J11011926-7732383 b,
+19,2MASS J11550485-7919108,D,1,1,1,2MASS J11550485-7919108 b,
+20,2MASS J12073346-3932539,D,1,1,1,2MASS J12073346-3932539 b,
+21,2MASS J16262785-2625152,D,1,1,1,KOINTREAU-4 b,
+22,2MASS J19383260+4603591,A,2,3,3,2MASS J19383260+4603591 b;Kepler-451 c;Kepler-451 d,multi_star(sy_snum=2)
+23,2MASS J21252752-8138278,D,1,1,1,2MASS J21252752-8138278 b,
+24,2MASS J22362452+4751425,D,1,1,1,2MASS J22362452+4751425 b,
+25,2MASS J22501512+2325342,D,1,1,1,2MASS J22501512+2325342 b,
+26,4 UMa,D,1,1,1,4 UMa b,
+27,47 UMa,D,1,3,3,47 UMa b;47 UMa c;47 UMa d,
+28,51 Eri,A,3,1,1,51 Eri b,multi_star(sy_snum=3)
+29,51 Peg,D,1,1,1,51 Peg b,
+30,55 Cnc B,A,2,7,2,55 Cnc B b;55 Cnc B c,multi_star(sy_snum=2)
+31,6 Lyn,D,1,1,1,6 Lyn b,
+32,61 Vir,D,1,3,3,61 Vir b;61 Vir c;61 Vir d,
+33,7 CMa,D,1,2,2,7 CMa b;7 CMa c,
+34,70 Vir,D,1,1,1,70 Vir b,
+35,75 Cet,A,2,2,2,75 Cet b;75 Cet c,multi_star(sy_snum=2)
+36,8 UMi,D,1,1,1,8 UMi b,
+37,81 Cet,D,1,1,1,81 Cet b,
+38,91 Aqr,A,3,1,1,91 Aqr b,multi_star(sy_snum=3)
+39,AB Aur,D,1,1,1,AB Aur b,
+40,AB Pic,D,1,1,1,AB Pic b,
+41,AF Lep,D,1,1,1,AF Lep b,
+42,AT2021ueyL,D,1,1,1,AT2021ueyL b,
+43,BD+03 2562,D,1,1,1,BD+03 2562 b,
+44,BD+05 4868 A,D,2,1,1,BD+05 4868 A b,multi_star(sy_snum=2)
+45,BD+14 4559,D,1,1,1,BD+14 4559 b,
+46,BD+15 2375,D,1,1,1,BD+15 2375 b,
+47,BD+15 2940,D,1,1,1,BD+15 2940 b,
+48,BD+20 2457,D,1,2,2,BD+20 2457 b;BD+20 2457 c,
+49,BD+20 274,D,1,1,1,BD+20 274 b,
+50,BD+20 594,D,1,1,1,BD+20 594 b,
+51,BD+37 3172,D,1,1,1,BD+37 3172 b,
+52,BD+42 2315,D,1,1,1,BD+42 2315 b,
+53,BD+45 564,D,1,1,1,BD+45 564 b,
+54,BD+48 738,D,1,1,1,BD+48 738 b,
+55,BD+48 740,D,1,1,1,BD+48 740 b,
+56,BD+49 828,D,1,1,1,BD+49 828 b,
+57,BD+55 362,D,1,1,1,BD+55 362 b,
+58,BD+60 1417,D,1,1,1,BD+60 1417 b,
+59,BD+63 1405,D,1,1,1,BD+63 1405 b,
+60,BD-06 1339,C,1,2,2,BD-06 1339 b;BD-06 1339 c,
+61,BD-10 3166,D,1,1,1,BD-10 3166 b,
+62,BD-11 4672,D,1,2,2,BD-11 4672 b;BD-11 4672 c,
+63,BD-13 2130,D,1,1,1,BD-13 2130 b,
+64,BD-14 3065 A,D,3,1,1,BD-14 3065 b,multi_star(sy_snum=3)
+65,BD-17 63,D,1,1,1,BD-17 63 b,
+66,BEBOP-3,D,2,1,1,BEBOP-3 b,multi_star(sy_snum=2)
+67,BEBOP-4 A,D,2,1,1,BEBOP-4 AB b,multi_star(sy_snum=2)
+68,Barnard's star,D,1,4,4,Barnard b;Barnard c;Barnard d;Barnard e,
+69,CD Cet,D,1,1,1,CD Cet b,
+70,CD-35 2722 B,D,2,1,1,CD-35 2722 B b,multi_star(sy_snum=2)
+71,CFBDSIR J145829+101343,D,1,1,1,CFBDSIR J145829+101343 b,
+72,GJ 508.2,C,1,1,1,GJ 508.2 b,cross_identification:GJ 508.2 b
+73,HD 10180,B,1,6,6,HD 10180 c;HD 10180 d;HD 10180 e;HD 10180 f;HD 10180 g;HD 10180 h,
+74,HD 108236,B,1,5,5,HD 108236 b;HD 108236 c;HD 108236 e;HD 108236 f;TOI-1233.01,cross_identification:TOI-1233.01
+75,HD 125595,C,1,1,1,HD 125595 b,
+76,HD 134606,B,1,5,5,HD 134606 b;HD 134606 c;HD 134606 d;HD 134606 e;HD 134606 f,
+77,HD 158259,B,1,5,5,HD 158259 b;HD 158259 c;HD 158259 d;HD 158259 e;HD 158259 f,
+78,HD 160691,C,1,4,4,HD 160691 b;HD 160691 c;HD 160691 d;HD 160691 e,
+79,HD 175607,C,1,1,1,HD 175607 b,
+80,HD 176986,C,1,3,3,HD 176986 b;HD 176986 c;HD 176986 d,
+81,HD 179079,C,1,1,1,HD 179079 b,
+82,HD 181433,C,1,3,3,HD 181433 b;HD 181433 c;HD 181433 d,
+83,HD 191939,B,1,6,6,HD 191939 b;HD 191939 c;HD 191939 d;HD 191939 e;HD 191939 f;HD 191939 g,
+84,HD 202696,C,1,2,2,HD 202696 b;HD 202696 c,
+85,HD 215152,C,1,4,4,HD 215152 b;HD 215152 c;HD 215152 d;HD 215152 e,
+86,HD 23472,B,1,5,5,HD 23472 b;HD 23472 c;HD 23472 d;HD 23472 e;HD 23472 f,
+87,HD 40307,B,1,5,5,HD 40307 b;HD 40307 c;HD 40307 d;HD 40307 f;HD 40307 g,
+88,HIP 41378,B,1,6,6,HIP 41378 b;HIP 41378 c;HIP 41378 d;HIP 41378 e;HIP 41378 f;HIP 41378 g,
+89,K2-138,B,1,6,6,K2-138 b;K2-138 c;K2-138 d;K2-138 e;K2-138 f;K2-138 g,
+90,K2-268,B,1,5,5,K2-268 b;K2-268 c;K2-268 d;K2-268 e;K2-268 f,
+91,K2-384,B,1,5,5,K2-384 b;K2-384 c;K2-384 d;K2-384 e;K2-384 f,
+92,Kepler-102,B,1,5,5,Kepler-102 b;Kepler-102 c;Kepler-102 d;Kepler-102 e;Kepler-102 f,
+93,Kepler-11,B,1,6,6,Kepler-11 b;Kepler-11 c;Kepler-11 d;Kepler-11 e;Kepler-11 f;Kepler-11 g,
+94,Kepler-169,B,1,5,5,Kepler-169 b;Kepler-169 c;Kepler-169 d;Kepler-169 e;Kepler-169 f,
+95,Kepler-292,B,1,5,5,Kepler-292 b;Kepler-292 c;Kepler-292 d;Kepler-292 e;Kepler-292 f,
+96,Kepler-32,B,1,5,5,Kepler-32 b;Kepler-32 c;Kepler-32 d;Kepler-32 e;Kepler-32 f,
+97,Kepler-33,B,1,5,5,Kepler-33 b;Kepler-33 c;Kepler-33 d;Kepler-33 e;Kepler-33 f,
+98,Kepler-62,B,1,5,5,Kepler-62 b;Kepler-62 c;Kepler-62 d;Kepler-62 e;Kepler-62 f,
+99,L 98-59,B,1,5,5,L 98-59 b;L 98-59 c;L 98-59 d;L 98-59 e;L 98-59 f,
+100,TOI-1136,B,1,6,6,TOI-1136 b;TOI-1136 c;TOI-1136 d;TOI-1136 e;TOI-1136 f;TOI-1136 g,

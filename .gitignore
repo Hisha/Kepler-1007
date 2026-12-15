@@ -28,3 +28,7 @@ Thumbs.db
 
 # Local configuration and credentials
 /.local/
+
+# Assignment-local database backups (owner policy 2026-12-15: kept on the
+# development machine, excluded from Git; never deleted by tooling)
+assignments/*/evidence/backup-*.sql

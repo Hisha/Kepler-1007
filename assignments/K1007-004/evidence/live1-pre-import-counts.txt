@@ -1,0 +1,29 @@
+# LIVE1 pre-import counts — 2026-12-14T21:15:26Z
+# git baseline:
+master
+96e65445572a11edc1e471cc38d5769f6bba16e1
+
+## identity (DATABASE() must equal kepler1007)
+kepler1007	11.8.6-MariaDB-5ubuntu0.1 from Ubuntu
+
+## table count
+13
+
+## migrations
+3
+
+## seeds
+game_constants	12
+body_types	5
+
+## data tables (expect all 0)
+catalog_sources 0
+generation_runs 0
+systems 0
+system_catalog_ids 0
+celestial_bodies 0
+asteroid_field_properties 0
+catalog_observations 0
+orbits 0
+body_provenance 0
+simulation_clock 0

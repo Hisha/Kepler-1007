@@ -1,0 +1,293 @@
+=== K1007-004 Phase 5 (INIT5): fresh initialization on cleaned catalog ===
+date_utc: 20261215T002541Z
+binary: build/release/src/kepler1007-catalog (rebuilt, up to date)
+
+--- pre-import DB state (must be all-zero catalog) ---
++----------------------+---+
+| t                    | n |
++----------------------+---+
+| catalog_sources      | 0 |
+| systems              | 0 |
+| system_catalog_ids   | 0 |
+| celestial_bodies     | 0 |
+| catalog_observations | 0 |
+| body_provenance      | 0 |
+| orbits               | 0 |
++----------------------+---+
+
+--- step 1: dry run (read-only) ---
+kepler1007-catalog import: dry run (no --import; zero writes) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 3
+source_id: -1
+systems: created=101
+catalog_ids: created=101
+bodies: created=316
+provenance: created=316
+observations: created=7679
+property rejections: 32
+  rejected: host=14 Her planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=14 Her planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=47 UMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=75 Cet planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 176986 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=discoverymethod reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_facility reason=inconsistent_system_parameter
+committed: no dry_run: yes
+dry-run exit=0
+
+--- step 2: fault-injection interruption (KEPLER_CATALOG_IMPORT_FAULT_AFTER=150) ---
+kepler1007-catalog import: LIVE WRITE MODE (--import) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 3
+fault injection: abort after 150 write statement(s)
+kepler1007-catalog import: import failed: system '11 UMi': fault injection: import aborted after 150 write statement(s)
+fault-run exit=1
+
+--- post-fault residue check (all must be 0) ---
++----------------------+---+
+| t                    | n |
++----------------------+---+
+| catalog_sources      | 0 |
+| systems              | 0 |
+| system_catalog_ids   | 0 |
+| celestial_bodies     | 0 |
+| catalog_observations | 0 |
+| body_provenance      | 0 |
+| orbits               | 0 |
++----------------------+---+
+residue check: all-zero => rollback complete, no partial records
+
+--- step 3: real import (--import) ---
+kepler1007-catalog import: LIVE WRITE MODE (--import) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 3
+source_id: 100001
+systems: created=101
+catalog_ids: created=101
+bodies: created=316
+provenance: created=316
+observations: created=7679
+property rejections: 32
+  rejected: host=14 Her planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=14 Her planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=47 UMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=75 Cet planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 176986 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=discoverymethod reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_facility reason=inconsistent_system_parameter
+committed: yes dry_run: no
+import exit=0
+
+--- step 4: post-import verification ---
++--------------------------------------------------+
+| section                                          |
++--------------------------------------------------+
+| --- totals (expect 1/101/101/316/316/7679/0) --- |
++--------------------------------------------------+
++-----------------------------+------+
+| t                           | n    |
++-----------------------------+------+
+| catalog_sources             |    1 |
+| systems                     |  101 |
+| system_catalog_ids          |  101 |
+| bodies_total                |  316 |
+| bodies_star                 |  101 |
+| bodies_planet               |  215 |
+| body_provenance             |  316 |
+| catalog_observations        | 7679 |
+| orbits (D-ORBITS: expect 0) |    0 |
++-----------------------------+------+
++-----------------------------------+
+| section                           |
++-----------------------------------+
+| --- Kepler-1007 system + star --- |
++-----------------------------------+
++-----------+----------------------+-------------------+-----------+------------------+---------+---------------+----------+-----------------------+--------------------+
+| system_id | internal_designation | membership_status | is_origin | position_quality | body_id | body_name     | type_key | luminosity_w          | luminosity_quality |
++-----------+----------------------+-------------------+-----------+------------------+---------+---------------+----------+-----------------------+--------------------+
+|       295 | Kepler-1007          | candidate         |         0 | unknown          |     988 | NULL          | star     | 1.0341699853192744e26 | measured           |
+|       295 | Kepler-1007          | candidate         |         0 | unknown          |     989 | Kepler-1007 b | planet   |                  NULL | unknown            |
++-----------+----------------------+-------------------+-----------+------------------+---------+---------------+----------+-----------------------+--------------------+
++------------------------------+
+| section                      |
++------------------------------+
+| --- Kepler-1007 b planet --- |
++------------------------------+
++---------+-------------------+----------+--------------+--------------+----------+
+| body_id | local_designation | type_key | mass_kg      | mass_quality | radius_m |
++---------+-------------------+----------+--------------+--------------+----------+
+|     989 | Kepler-1007 b     | planet   | 1.5945774e25 | measured     |  9174240 |
++---------+-------------------+----------+--------------+--------------+----------+
++-------------------------------------------------------------------------+
+| section                                                                 |
++-------------------------------------------------------------------------+
+| --- Kepler-1007 star (body 988) st_lum observations + err2 rows --- |
++-------------------------------------------------------------------------+
++----------------+--------------+--------------+--------------+------------------+--------------------+------------------+----------+----------------------------+
+| observation_id | property_key | value_status | value_double | unit             | uncertainty_double | uncertainty_kind | quality  | ingest_batch               |
++----------------+--------------+--------------+--------------+------------------+--------------------+------------------+----------+----------------------------+
+|           7834 | st_lum       | reported     |     -0.56838 | solar_luminosity |            0.10292 | sigma            | reported | k1007-004-20261214T211546Z |
+|           7835 | st_lum_err2  | reported     |     -0.13515 | solar_luminosity |               NULL | none             | reported | k1007-004-20261214T211546Z |
++----------------+--------------+--------------+--------------+------------------+--------------------+------------------+----------+----------------------------+
++-----------------------------------------------------+
+| section                                             |
++-----------------------------------------------------+
+| --- luminosity cross-check (expect exact match) --- |
++-----------------------------------------------------+
++-----------------------+-----------------------+-------------+
+| expected_luminosity_w | actual_luminosity_w   | exact_match |
++-----------------------+-----------------------+-------------+
+| 1.0341699853192744e26 | 1.0341699853192744e26 |           1 |
++-----------------------+-----------------------+-------------+
++----------------------------------------------------------+
+| section                                                  |
++----------------------------------------------------------+
+| --- ALL observations for Kepler-1007 star (body 988) --- |
++----------------------------------------------------------+
++---------------------+--------------+--------------+------------------+--------------------+------------------+
+| property_key        | value_status | value_double | unit             | uncertainty_double | uncertainty_kind |
++---------------------+--------------+--------------+------------------+--------------------+------------------+
+| st_teff             | reported     |         4587 | K                |              88.05 | sigma            |
+| st_teff_err2        | reported     |       -98.48 | K                |               NULL | none             |
+| st_mass             | reported     |         0.73 | solar_mass       |              0.032 | sigma            |
+| st_mass_err2        | reported     |       -0.039 | solar_mass       |               NULL | none             |
+| st_rad              | reported     |          0.7 | solar_radius     |              0.028 | sigma            |
+| st_rad_err2         | reported     |       -0.031 | solar_radius     |               NULL | none             |
+| st_lum              | reported     |     -0.56838 | solar_luminosity |            0.10292 | sigma            |
+| st_lum_err2         | reported     |     -0.13515 | solar_luminosity |               NULL | none             |
+| st_met              | reported     |         0.03 | [Fe/H]           |              0.152 | sigma            |
+| st_met_err2         | reported     |        -0.16 | [Fe/H]           |               NULL | none             |
+| st_spectype         | not_reported |         NULL | NULL             |               NULL | none             |
+| st_teff_reflink     | reported     |         NULL | NULL             |               NULL | none             |
+| st_mass_reflink     | reported     |         NULL | NULL             |               NULL | none             |
+| st_rad_reflink      | reported     |         NULL | NULL             |               NULL | none             |
+| st_spectype_reflink | not_reported |         NULL | NULL             |               NULL | none             |
+| st_lum_reflink      | reported     |         NULL | NULL             |               NULL | none             |
+| st_met_reflink      | reported     |         NULL | NULL             |               NULL | none             |
++---------------------+--------------+--------------+------------------+--------------------+------------------+
++----------------------------------------------------------------------+
+| section                                                              |
++----------------------------------------------------------------------+
+| --- no fabricated values: position columns all NULL (D-POSITION) --- |
++----------------------------------------------------------------------+
++--------------------+
+| non_null_positions |
++--------------------+
+|                  0 |
++--------------------+
++---------------------------------------------------------------------+
+| section                                                             |
++---------------------------------------------------------------------+
+| --- provenance integrity (all rows source 100001, single batch) --- |
++---------------------------------------------------------------------+
++----------------------------+
+| ingest_batch               |
++----------------------------+
+| k1007-004-20261214T211546Z |
++----------------------------+
++-----------+
+| prov_rows |
++-----------+
+|       316 |
++-----------+
+
+--- step 5: second-init rejection on the initialized DB (must exit nonzero, zero changes) ---
+kepler1007-catalog import: LIVE WRITE MODE (--import) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 3
+kepler1007-catalog import: import failed: preflight: database 'kepler1007' is already initialized (catalog_sources (1 row(s)); systems (101 row(s)); system_catalog_ids (101 row(s)); celestial_bodies (316 row(s)); catalog_observations (7679 row(s)); body_provenance (316 row(s))); this importer is a one-time initialization tool and never modifies an initialized database
+second-init exit=1
+
+--- post-second-init state (must be identical: 1/101/101/316/7679/316/0) ---
++----------------------+------+
+| t                    | n    |
++----------------------+------+
+| catalog_sources      |    1 |
+| systems              |  101 |
+| system_catalog_ids   |  101 |
+| celestial_bodies     |  316 |
+| catalog_observations | 7679 |
+| body_provenance      |  316 |
+| orbits               |    0 |
++----------------------+------+
+
+=== Phase 5 (INIT5) determination ===
+
+Fresh initialization on the cleaned catalog completed successfully:
+
+- dry run (read-only): planned 101 systems / 101 catalog_ids / 316 bodies /
+  316 provenance / 7679 observations; 32 discovery-metadata property
+  rejections preserved fail-closed (disc_year 19 / disc_facility 10 /
+  discoverymethod 3); "committed: no dry_run: yes"; exit 0.
+- fault-injection interruption (KEPLER_CATALOG_IMPORT_FAULT_AFTER=150,
+  mid-transaction): exit 1; rollback verified — all 7 catalog tables 0
+  rows afterwards (no partial records; no automatic clearing involved).
+- real import (--import): exit 0, "committed: yes dry_run: no";
+  source_id 100001 (engine-assigned; importer is id-agnostic via
+  LAST_INSERT_ID — consistent with the Phase 4 AUTO_INCREMENT=100000
+  observation); 101 systems / 101 catalog_ids / 316 bodies (101 star +
+  215 planet) / 316 provenance / 7679 observations; orbits 0 (D-ORBITS).
+- Kepler-1007 (system 295, slot 0 reserved): star body 988 with
+  luminosity_w = 1.0341699853192744e26 W, EXACTLY equal to the
+  independent SQL cross-check POW(10, -0.56838) x 3.828e26; st_lum
+  observation 7834 (-0.56838 solar_luminosity, uncertainty 0.10292 =
+  +err1 sigma) plus st_lum_err2 observation 7835 (-0.13515) per D-ERRSIGN;
+  the old import's missing-st_lum defect is fixed. Planet Kepler-1007 b
+  (body 989): mass 1.5945774e25 kg (measured), radius 9174240 m.
+- No fabricated values: all position columns NULL (D-POSITION); membership
+  'candidate', is_origin 0, position_quality 'unknown'; single ingest
+  batch k1007-004-20261214T211546Z; all 316 provenance rows trace to
+  source 100001; pinned snapshot sha256 0ce2537e... (zero network
+  requests — cache hit).
+- second init on the initialized DB: exit 1 with "already initialized"
+  naming all 6 populated tables + exact counts and the one-time-tool
+  diagnostic; post-run counts identical (zero changes; the preflight runs
+  before begin(), so no transaction was opened).
+
+Remaining for INIT6: the offline acceptance matrix (14 required positive
++ 13 required negative tests) via the test suites; the live second-init
+rejection and fault-injection interruption were re-verified above on the
+production DB.

@@ -1,0 +1,61 @@
+
+# LIVE5 preexisting-data preservation + referential integrity — 2026-12-14T21:27:50Z
+# Pre-import baseline (LIVE1): seeds 12/5, migrations 3, all data tables 0 rows.
+# No unrelated user data existed pre-import; the only preexisting rows are
+# migrations + seeds. Post-import comparison:
+
+## seeds + migrations (must be 12 / 5 / 3)
+game_constants	12
+body_types	5
+schema_migrations	3
+
+## migration rows unchanged (version, checksum)
+--------------
+SELECT version, LEFT(checksum_sha256, 16) FROM schema_migrations ORDER BY version
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'checksum_sha256' in 'SELECT'
+
+## seed value samples unchanged
+astronomical_unit_m	149597870700
+day_seconds	86400
+earth_mass_kg	5.9722e24
+asteroid_field
+barycenter
+moon
+planet
+star
+
+## referential integrity (all must be 0)
+bodies_no_system	0
+cat_ids_no_system	0
+cat_ids_no_source	0
+obs_no_source	0
+obs_bad_system_fk	0
+obs_bad_body_fk	0
+prov_no_body	0
+prov_bad_source_fk	0
+orphan_orbits	0
+
+## migration rows unchanged (version, name, checksum_hex prefix) — corrected query
+1	foundation	1fd74db2dac48eac
+2	bodies_and_orbits_core	94994b67d6670ff2
+3	provenance_and_clock	3994a81749247409
+
+# Post-integration-suite DB state (must equal LIVE3: 1/101/101/315/7556/315/0) — 2026-12-14T21:31:32Z
+catalog_sources	1
+systems	101
+system_catalog_ids	101
+celestial_bodies	315
+catalog_observations	7556
+body_provenance	315
+orbits	0
+generation_runs	0
+asteroid_field_properties	0
+simulation_clock	0
+game_constants	12
+body_types	5
+schema_migrations	3
+
+# K1007-TEST fixture residue (must be none):
+test_systems	0

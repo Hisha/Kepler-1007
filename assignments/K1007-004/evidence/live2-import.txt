@@ -1,0 +1,81 @@
+
+# LIVE2 real import (--import, resumed after interruption) — 2026-12-14T21:16:41Z
+kepler1007-catalog import: LIVE WRITE MODE (--import)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=241
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+source_id: 14
+systems: created=101 unchanged=0 skipped_conflict=0
+catalog_ids: created=101 unchanged=0
+bodies: created=315 unchanged=0
+provenance: created=315 unchanged=0
+observations: created=7556 unchanged=0
+conflicts: 0
+property rejections: 151
+  rejected: host=Kepler-1007 planet= column=st_lum reason=malformed_number
+  rejected: host=Kepler-1007 planet= column=st_lum reason=malformed_number
+  rejected: host=14 Her planet= column=st_lum reason=malformed_number
+  rejected: host=14 Her planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=14 Her planet= column=disc_year reason=malformed_number
+  rejected: host=14 Her planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=14 Her planet= column=st_lum reason=malformed_number
+  rejected: host=1RXS J160929.1-210524 planet= column=st_lum reason=malformed_number
+  rejected: host=1RXS J160929.1-210524 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J01225093-2439505 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J01225093-2439505 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J02192210-3925225 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J02192210-3925225 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J0249-0557 A planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J0249-0557 A planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J03590986+2009361 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J03590986+2009361 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J04372171+2651014 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J04372171+2651014 planet= column=st_lum reason=malformed_number
+  rejected: host=2MASS J04414489+2301513 planet= column=st_lum reason=malformed_number
+committed: yes dry_run: no
+
+# LIVE2 post-import verification — 2026-12-14T21:17:01Z
+
+## row counts
+catalog_sources	1
+systems	101
+system_catalog_ids	101
+celestial_bodies	315
+catalog_observations	7556
+body_provenance	315
+orbits	0
+generation_runs	0
+asteroid_field_properties	0
+simulation_clock	0
+
+## Kepler-1007 identity
+86	Kepler-1007	candidate	0	kepler1007-inertial	unknown	Kepler-1007	NULL
+
+## Kepler-1007 bodies
+--------------
+SELECT b.body_id, b.type_key, b.local_designation, b.display_name, b.membership_status FROM celestial_bodies b JOIN systems s ON s.system_id = b.system_id WHERE s.display_name = 'Kepler-1007' ORDER BY b.body_id
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'b.membership_status' in 'SELECT'
+
+## Kepler-1007 bodies (fixed query)
+261	star	NULL	Kepler-1007
+262	planet	Kepler-1007 b	Kepler-1007 b
+
+## FK orphan checks (all must be 0)
+bodies_no_system	0
+cat_ids_no_system	0
+obs_no_source	0
+obs_no_system	0
+prov_no_body	0
+cat_ids_no_source	0
+
+## distinct selected systems + star/planet split
+101
+planet	214
+star	101
+
+## ingest_batch audit
+k1007-004-20261214T211546Z

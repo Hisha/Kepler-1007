@@ -112,6 +112,39 @@ add_test(NAME kepler_validation_orbit_rules
   COMMAND kepler_validation_orbit_rules)
 set_tests_properties(kepler_validation_orbit_rules PROPERTIES TIMEOUT 60)
 
+# ── K1007-004: deterministic catalog validation test (always registered) ──
+# TST1–TST7 from the assignment: SHA-256 NIST vectors, strict CSV/snapshot
+# contract, TAP query/URL pinning, selection reproducibility + rejection
+# rules, normalization bounds/conversions, importer idempotency + conflict
+# policy + fault injection, and provider-compliance fetch semantics
+# (backoff bounds, Retry-After, 403 stop, size cap) — all against in-memory
+# fakes and committed fixtures. No database, no network, no environment
+# dependency (the fake connection replaces the SDK path; sdk_connection.cpp
+# is compiled here for type-checking only and never connects, same pattern
+# as kepler_validation_orbit_rules).
+add_executable(kepler_validation_catalog
+  test_catalog.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/csv_parser.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/http_fetch.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/importer.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/manifest.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/normalize.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/sdk_connection.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/selection.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/snapshot.cpp
+  ${CMAKE_SOURCE_DIR}/src/catalog/tap_query.cpp
+  ${CMAKE_SOURCE_DIR}/src/db/migration_runner.cpp)
+target_compile_features(kepler_validation_catalog PRIVATE cxx_std_20)
+target_include_directories(kepler_validation_catalog PRIVATE
+  ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(kepler_validation_catalog PRIVATE
+  HishaFramework::DatabaseHost
+  CURL::libcurl)
+
+add_test(NAME kepler_validation_catalog
+  COMMAND kepler_validation_catalog)
+set_tests_properties(kepler_validation_catalog PROPERTIES TIMEOUT 60)
+
 # ── K1007-003: opt-in live schema integration test (never registered by default) ──
 # Applies V001–V003 (idempotent: skips when already applied with verified
 # checksums) and exercises the full schema/store surface against the

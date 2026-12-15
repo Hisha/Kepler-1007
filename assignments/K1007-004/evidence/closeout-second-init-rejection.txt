@@ -1,0 +1,15 @@
+=== K1007-004 final closeout: second-initialization rejection ===
+date_utc: 20261215T012616Z
+command: kepler1007-catalog --cache-dir=build/catalog-cache import --import
+--- output ---
+kepler1007-catalog import: LIVE WRITE MODE (--import) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 3
+kepler1007-catalog import: import failed: preflight: database 'kepler1007' is already initialized (catalog_sources (1 row(s)); systems (101 row(s)); system_catalog_ids (101 row(s)); celestial_bodies (316 row(s)); catalog_observations (7679 row(s)); body_provenance (316 row(s))); this importer is a one-time initialization tool and never modifies an initialized database
+exit_code: 1
+--- post-run counts (must equal 1/101/101/316/7679/316/0) ---
+1/101/101/316/7679/316/0

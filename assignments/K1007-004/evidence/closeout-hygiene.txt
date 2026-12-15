@@ -1,0 +1,41 @@
+=== K1007-004 final closeout: hygiene + integrity evidence ===
+date_utc: 20261215T012626Z
+
+--- git state ---
+96e65445572a11edc1e471cc38d5769f6bba16e1
+master
+ M CMakeLists.txt
+ M src/CMakeLists.txt
+ M tests/CMakeLists.txt
+ M tests/test_schema_live.cpp
+?? assignments/K1007-004/
+?? src/catalog/
+?? tests/test_catalog.cpp
+
+--- git diff --check ---
+clean
+
+--- staged files (must be empty) ---
+0
+
+--- snapshot integrity ---
+0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c  build/catalog-cache/pscomppars-k1007-004.csv
+23c181ecbd4dd1983ff690b3d0480dd985b0bd9a9f5eeb3c28a22e6ea57137a5  assignments/K1007-004/selection-manifest.csv
+15e8fb49ca1f8da4965812feea6a3afed2a37104fd8a729e0dd447a2841064a9  assignments/K1007-004/evidence/selection-rejections.csv
+a3e0657e2549788e6c4d661efb595303d4e5d30a349f4309047deb24d450622c  assignments/K1007-004/evidence/pscomppars-k1007-004.meta
+
+--- offline verify ---
+kepler1007-catalog verify: snapshot checksum, CSV contract and selection verified (offline)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+verify_exit=0
+
+--- secret scans (source + evidence; must be no matches) ---
+scan1_done
+scan2_done
+scan3_done
+
+--- orphan process check ---
+orphan_check_done

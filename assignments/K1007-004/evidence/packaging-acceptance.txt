@@ -1,0 +1,38 @@
+=== K1007-004 packaging phase: acceptance runs ===
+date_utc: 20261215T014052Z
+
+--- PK18 Debug build + CTest (build/test-db, schema-live ON) ---
+ctest: 7/7 passed (exit 0), Total Test time 2.88 s
+
+--- PK19 Release build + CTest (build/release, defaults) ---
+ctest: 6/6 passed (exit 0)
+1735/1735 checks passed
+ALL CATALOG CHECKS PASSED
+catalog_suite_exit=0
+
+--- PK20 live integration suites ---
+integration (LIVE+SCHEMA): 8/8 passed (exit 0)
+live-db (LIVE): 7/7 passed (exit 0)
+
+--- PK17 DB preservation after all suites ---
+1/101/101/316/7679/316/0/12/5/3
+0
+(expected: 1/101/101/316/7679/316/0/12/5/3 and 0) -- MATCH: DB unchanged, no fixture residue
+
+--- PK21 git hygiene ---
+96e65445572a11edc1e471cc38d5769f6bba16e1
+master
+diff-check: clean
+staged files: 0
+
+--- secret scans (text sources + assignment docs; binary .gz excluded from text scans) ---
+scan1: no matches above = clean
+scan2: no matches above = clean
+scan3: no matches above = clean
+
+--- PK9 backup preserved + excluded ---
+2000494 assignments/K1007-004/evidence/backup-kepler1007-preinit-20261215T001942Z.sql
+.gitignore:34:assignments/*/evidence/backup-*.sql	assignments/K1007-004/evidence/backup-kepler1007-preinit-20261215T001942Z.sql
+
+--- orphan process check ---
+orphan_check_done
