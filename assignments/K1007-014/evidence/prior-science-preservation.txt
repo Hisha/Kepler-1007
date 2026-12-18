@@ -1,0 +1,35 @@
+Preflight prior-data baseline SHA-256: da639fcdc1cacb8f4768048be77957b6b2d9d89839dd6effd8879ab34d262cfa
+Clean rebuild-2 scientific dump SHA-256: e58a5d2022b6e23da941154ff64a90fea185ad8c10918172c0c01c4ea104717c
+Unchanged prior-science sections: 27
+UNCHANGED catalog_sources
+UNCHANGED orbit_apply_batches
+UNCHANGED systems
+UNCHANGED celestial_bodies
+UNCHANGED catalog_observations
+UNCHANGED body_provenance
+UNCHANGED universe_expansions
+UNCHANGED universe_system_generation
+UNCHANGED synthetic_population_runs
+UNCHANGED synthetic_population_batches
+UNCHANGED synthetic_system_populations
+UNCHANGED synthetic_body_metadata
+UNCHANGED synthetic_orbit_decisions
+UNCHANGED synthetic_orbit_element_provenance
+UNCHANGED synthetic_population_warnings
+UNCHANGED synthetic_moon_population_runs
+UNCHANGED synthetic_moon_population_batches
+UNCHANGED synthetic_moon_system_populations
+UNCHANGED generated_moon_outcomes
+UNCHANGED generated_moon_entries
+UNCHANGED generated_moon_warnings
+UNCHANGED catalog_eligibility
+UNCHANGED orbit_solutions
+UNCHANGED orbit_element_provenance
+UNCHANGED orbit_scientific_warnings
+UNCHANGED orbit_apply_entries
+UNCHANGED orbits
+Prior migration rows preserved: 11; one additive V012 row present
+Prior generation-run records preserved: 5; asteroid run is additive
+Prior aggregate count keys preserved: 21; V012/asteroid counts are additive
+V001-V011 source SHA-256 pins were verified before each clean database drop.
+NASA systems/observations/provenance, activated orbit content, V010/V011 synthetic definitions and completion ledgers are byte-identical in normalized sections.

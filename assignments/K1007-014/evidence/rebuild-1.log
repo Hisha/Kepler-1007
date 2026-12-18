@@ -1,0 +1,457 @@
+
+== [stage=env] environment, credentials (names only), target identity ==
+target database : kepler1007 @ 127.0.0.1:3306
+build dir       : build/release
+target systems  : 1101 (batch size 64)
+population seed/policy: 5418164810345689138 / k1007-stellar-planets-v1
+moon seed/policy      : 5418164810345696561 / k1007-synthetic-moons-v1
+asteroid seed/policy  : 5418164810345693523 / k1007-asteroid-fields-v1
+
+== [stage=env] server reachability ==
+server=11.8.6-MariaDB-5ubuntu0.1 from Ubuntu user=kepler1007_app@127.0.0.1
+
+== [stage=inputs] pinned snapshot, metadata, migration checksums ==
+retained artifact: assignments/K1007-004/artifacts/pscomppars-k1007-004.csv.gz (hash verified)
+snapshot        : build/catalog-cache/pscomppars-k1007-004.csv (15296268 bytes, sha256 verified)
+migrations      : 12 files (V001-V012), all checksums match pins
+decisions       : assignments/K1007-012/evidence/activation-decisions-v1.json (sha256 verified)
+review manifest : assignments/K1007-012/evidence/review-manifest-v1.json (sha256 verified)
+
+== [stage=drop-create] drop and recreate kepler1007 (only this database) ==
+database kepler1007 dropped and recreated (utf8mb4)
+
+== [stage=migrate] apply migrations V001-V012 (real runner, checksum-verified) ==
+kepler1007-schema-migrate: migrations applied to 'kepler1007'
+applied V1
+applied V2
+applied V3
+applied V4
+applied V5
+applied V6
+applied V7
+applied V8
+applied V9
+applied V10
+applied V11
+applied V12
+schema_migrations: 12 rows, versions 1-12, all checksums match pins
+
+== [stage=import] initialize NASA catalog from the pinned local snapshot ==
+kepler1007-catalog import: LIVE WRITE MODE (--import) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 12
+source_id: 1
+systems: created=101
+catalog_ids: created=101
+bodies: created=316
+provenance: created=316
+observations: created=7679
+property rejections: 32
+  rejected: host=14 Her planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=14 Her planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=47 UMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=75 Cet planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 176986 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=discoverymethod reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_facility reason=inconsistent_system_parameter
+committed: yes dry_run: no
+
+== [stage=preview] offline preview (no database access) ==
+kepler1007-orbit-apply: preview (NO DATABASE ACCESSED)
+solutions: 213 (P3_deferred: 0)
+provenance rows: 1704
+warnings: 22
+eligibility rows: 101 (eligible: 99, excluded: 2)
+manifest_hash: ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+apply requires: --apply --approved-batch bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+batch identity  : bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a (matches approved batch)
+manifest hash   : ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+
+== [stage=apply] transactional apply (gated, real SDK connection) ==
+kepler1007-orbit-apply: preview (NO DATABASE ACCESSED)
+solutions: 213 (P3_deferred: 0)
+provenance rows: 1704
+warnings: 22
+eligibility rows: 101 (eligible: 99, excluded: 2)
+manifest_hash: ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+apply requires: --apply --approved-batch bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+kepler1007-orbit-apply: apply status: committed
+batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+ledger entries written: 2040
+targets skipped (idempotent): 0
+batch committed to 'kepler1007'
+
+== [stage=verify] golden counts, source identity, committed state ==
+  schema_migrations          12
+  catalog_sources            1
+  systems                    101
+  celestial_bodies           316
+  stars                      101
+  planets                    215
+  catalog_observations       7679
+  body_provenance            316
+  system_catalog_ids         101
+  catalog_eligibility        101
+  eligible_systems           99
+  excluded_systems           2
+  generation_runs            1
+  orbit_apply_batches        1
+  committed_batches          1
+  orbit_apply_entries        2040
+  orbit_solutions            213
+  draft_solutions            213
+  orbits                     0
+  asteroid_field_properties  0
+  catalog_source             nasa-nexsci-pscomppars|20261214T211546Z
+  ingest_batch               k1007-004-20261214T211546Z
+  provenance_rows            1704 (K1007-010 offline expectation: 1704)
+  warnings                   22 (K1007-010 offline expectation: 22)
+
+== [stage=replay-preview] K1007-012 decision replay: offline preview (no writes) ==
+kepler1007-orbit-activate: preview (NO DATABASE ACCESSED)
+decisions file: assignments/K1007-012/evidence/activation-decisions-v1.json
+decisions sha256 (manifest_hash): 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+decisions status: APPROVED
+review manifest: assignments/K1007-012/evidence/review-manifest-v1.json
+review manifest sha256: 46819d6ea3a6cfce019613e94556a9f7b247a0288afff2308e2ce940c65fcab6 (pinned, verified)
+review manifest state_hash pin: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+review manifest state_hash recomputed: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+batch_hash (apply identity): 401a041d3bb9d31b85a51379c4695f2acb411ac93bb6389df7c01886fa3a460d
+candidates: 213 (approve: 211, defer: 2, reject: 0)
+  defer: 2MASS J01033563-5515561 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+  defer: BEBOP-4 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+activation requires: --apply --approved-decisions 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+replay identities: decisions/manifest/state_hash/batch + counts 213/211/2/0 verified
+
+== [stage=replay-apply] K1007-012 decision replay: gated transactional activation ==
+kepler1007-orbit-activate: preview (NO DATABASE ACCESSED)
+decisions file: assignments/K1007-012/evidence/activation-decisions-v1.json
+decisions sha256 (manifest_hash): 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+decisions status: APPROVED
+review manifest: assignments/K1007-012/evidence/review-manifest-v1.json
+review manifest sha256: 46819d6ea3a6cfce019613e94556a9f7b247a0288afff2308e2ce940c65fcab6 (pinned, verified)
+review manifest state_hash pin: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+review manifest state_hash recomputed: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+batch_hash (apply identity): 401a041d3bb9d31b85a51379c4695f2acb411ac93bb6389df7c01886fa3a460d
+candidates: 213 (approve: 211, defer: 2, reject: 0)
+  defer: 2MASS J01033563-5515561 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+  defer: BEBOP-4 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+activation requires: --apply --approved-decisions 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+kepler1007-orbit-activate: activation status: committed
+batch_hash: 401a041d3bb9d31b85a51379c4695f2acb411ac93bb6389df7c01886fa3a460d
+orbits activated: 211
+already applied (skipped): 0
+deferred (no DB change): 2
+rejected (no DB change): 0
+ledger entries written: 422
+batch committed to 'kepler1007'
+
+== [stage=verify-activated] post-activation golden counts, binding, batch identity ==
+  orbits                     211
+  applied_solutions          211
+  applied_with_body          211
+  deferred_drafts            2
+  draft_solutions_total      213
+  activation_batches         1
+  activation_batch_committed 1
+  activation_ledger_entries  422
+  orbits_bitmatch_solution   0
+  orbits_without_solution    0
+  self_orbits                0
+  non_star_parents           0
+  deferred_no_orbit          0
+  catalog_observations       7679
+  orbit_element_provenance   1704
+  orbit_scientific_warnings  22
+
+== [stage=moon-verify] K1007-013 moon population: read-only verify (no writes) ==
+kepler1007-moon-apply: VERIFY mode (read-only) on 'kepler1007'
+  generator_key=moon-populate algorithm_version=0.1.0 policy_version=k1007-moons-v1
+  seed=322947788855 config_identity=bff014d0a1ebd4ddfec80a313e07a268cf63c8692573d9d2f1febf88899039a1
+  planets=215 outcomes=215
+  decisions: moons_generated=144 zero_moons=43 skipped=28
+  total_moons=617
+    skip no_stable_slot: 24
+    skip parent_not_activated: 4
+  database baseline: moon bodies=0 entries=0 outcomes=0
+  batch_hash=a17bfaedfabb123e2e887652eac2bf8da17f8df40273cea2bc2e63a8c58a4a31
+verify complete; NO WRITES performed
+moon identity   : seed/config/policy/batch/decisions verified (read-only)
+
+== [stage=moon-apply] K1007-013 moon population: gated transactional apply ==
+kepler1007-moon-apply: APPLY mode (gated) on 'kepler1007'
+  generator_key=moon-populate algorithm_version=0.1.0 policy_version=k1007-moons-v1
+  seed=322947788855 config_identity=bff014d0a1ebd4ddfec80a313e07a268cf63c8692573d9d2f1febf88899039a1
+  planets=215 outcomes=215
+  decisions: moons_generated=144 zero_moons=43 skipped=28
+  total_moons=617
+    skip no_stable_slot: 24
+    skip parent_not_activated: 4
+  database baseline: moon bodies=0 entries=0 outcomes=0
+  batch_hash=a17bfaedfabb123e2e887652eac2bf8da17f8df40273cea2bc2e63a8c58a4a31
+kepler1007-moon-apply: apply status: committed
+  run_id=2
+  bodies written=617 orbits=617 provenance=617
+  entries written=617 outcomes written=215 warnings written=1959
+  idempotent skips: moons=0 outcomes=0
+batch committed to 'kepler1007'
+
+== [stage=verify-moons] post-moon golden counts, run identity, preservation ==
+  orbits_total               828
+  planet_orbits              211
+  moon_orbits                617
+  moon_bodies                617
+  moon_entries               617
+  moon_outcomes              215
+  moon_warnings              1959
+  outcomes_generated         144
+  outcomes_zero_moons        43
+  outcomes_skipped           28
+  moon_run_rows              1
+  moon_run_seed              322947788855
+  moon_run_status            completed
+  entries_config_drift       0
+  entries_policy_drift       0
+  moon_bodies_without_entry  0
+  moon_bodies_without_orbit  0
+  moon_parents_not_planets   0
+  planet_orbits_bitmatch     0
+  deferred_candidates_orbits 0
+  catalog_observations       7679
+  orbit_element_provenance   1704
+  orbit_scientific_warnings  22
+  schema_migrations          12
+
+== [stage=universe-expand] expand to configured total 1101 systems ==
+target_system_count=1101 batch_size=64 seed=5418164810345689137 policy_version=k1007-universe-v1 config_identity=2af3255797459c7793d2d02801089f21bfab4d66109748875ab9f73762e4e4db
+status=committed initial_count=101 final_count=1101 batches=16 systems_written=1000 peak_batch_systems=64 idempotent=no
+
+== [stage=synthetic-populate] complete V2 stellar/planetary content through 1101 ==
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=102 last_ordinal=165 requested_target=1101 systems_evaluated=64 batch_hash=3aabba4899e014ecdde620693df7ef247b37b62d7ce52a395bb1bebe54de7042
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=102 last_ordinal=165 requested_target=1101 systems_evaluated=64 batch_hash=3aabba4899e014ecdde620693df7ef247b37b62d7ce52a395bb1bebe54de7042
+status=committed completed_through=165 bodies_created=388 orbits_created=388 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=166 last_ordinal=229 requested_target=1101 systems_evaluated=64 batch_hash=f0dacdd535b55f80f6cdead1272ff22425b588e335b9d77a0201bbe342f9b3ba
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=166 last_ordinal=229 requested_target=1101 systems_evaluated=64 batch_hash=f0dacdd535b55f80f6cdead1272ff22425b588e335b9d77a0201bbe342f9b3ba
+status=committed completed_through=229 bodies_created=400 orbits_created=400 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=230 last_ordinal=293 requested_target=1101 systems_evaluated=64 batch_hash=6095d0bdb4014a6351e07e39e620d008a40b92b702bed5ca31934899c0a89035
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=230 last_ordinal=293 requested_target=1101 systems_evaluated=64 batch_hash=6095d0bdb4014a6351e07e39e620d008a40b92b702bed5ca31934899c0a89035
+status=committed completed_through=293 bodies_created=357 orbits_created=357 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=294 last_ordinal=357 requested_target=1101 systems_evaluated=64 batch_hash=e20c16be7ccde0d8651e2a93ed4ec0f7d2b5daa61624ba7c6d4245607dd3ba5f
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=294 last_ordinal=357 requested_target=1101 systems_evaluated=64 batch_hash=e20c16be7ccde0d8651e2a93ed4ec0f7d2b5daa61624ba7c6d4245607dd3ba5f
+status=committed completed_through=357 bodies_created=370 orbits_created=370 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=358 last_ordinal=421 requested_target=1101 systems_evaluated=64 batch_hash=b8392e02f8f0ead2445bc4652bec8788c22e6496fcb136949fcb59cb0f0950bd
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=358 last_ordinal=421 requested_target=1101 systems_evaluated=64 batch_hash=b8392e02f8f0ead2445bc4652bec8788c22e6496fcb136949fcb59cb0f0950bd
+status=committed completed_through=421 bodies_created=397 orbits_created=397 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=422 last_ordinal=485 requested_target=1101 systems_evaluated=64 batch_hash=841ae0a34d21e572026b11e8c7fd1a6e049c2367d8cd88f6e09d7fa1ffeb7097
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=422 last_ordinal=485 requested_target=1101 systems_evaluated=64 batch_hash=841ae0a34d21e572026b11e8c7fd1a6e049c2367d8cd88f6e09d7fa1ffeb7097
+status=committed completed_through=485 bodies_created=382 orbits_created=382 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=486 last_ordinal=549 requested_target=1101 systems_evaluated=64 batch_hash=13f81fb86262de6ac86f0daed038d954147d5d587f198d44d6cf434e23e21bce
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=486 last_ordinal=549 requested_target=1101 systems_evaluated=64 batch_hash=13f81fb86262de6ac86f0daed038d954147d5d587f198d44d6cf434e23e21bce
+status=committed completed_through=549 bodies_created=378 orbits_created=378 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=550 last_ordinal=613 requested_target=1101 systems_evaluated=64 batch_hash=3bc04a332cf788a941aef11ba3e60ba9528e5192eef24622e26be46be18f8846
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=550 last_ordinal=613 requested_target=1101 systems_evaluated=64 batch_hash=3bc04a332cf788a941aef11ba3e60ba9528e5192eef24622e26be46be18f8846
+status=committed completed_through=613 bodies_created=374 orbits_created=374 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=614 last_ordinal=677 requested_target=1101 systems_evaluated=64 batch_hash=bd5fc3d25d64063c86f60a3f0190d477ac80bae3e1f8e2815e8f20b403e6787f
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=614 last_ordinal=677 requested_target=1101 systems_evaluated=64 batch_hash=bd5fc3d25d64063c86f60a3f0190d477ac80bae3e1f8e2815e8f20b403e6787f
+status=committed completed_through=677 bodies_created=357 orbits_created=357 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=678 last_ordinal=741 requested_target=1101 systems_evaluated=64 batch_hash=7bab69d5d8b7f4ffead92c07f3e8f270073510b727adb5bddd491664059d2dc3
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=678 last_ordinal=741 requested_target=1101 systems_evaluated=64 batch_hash=7bab69d5d8b7f4ffead92c07f3e8f270073510b727adb5bddd491664059d2dc3
+status=committed completed_through=741 bodies_created=381 orbits_created=381 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=742 last_ordinal=805 requested_target=1101 systems_evaluated=64 batch_hash=4af724ce5e37ac80f80bc23bccba7c0b838e3486a9f30bfb899a2d936f827547
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=742 last_ordinal=805 requested_target=1101 systems_evaluated=64 batch_hash=4af724ce5e37ac80f80bc23bccba7c0b838e3486a9f30bfb899a2d936f827547
+status=committed completed_through=805 bodies_created=372 orbits_created=372 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=806 last_ordinal=869 requested_target=1101 systems_evaluated=64 batch_hash=3588e3f4f3fbb5c91ba6abbdba21addaa84ed9226a5b01330b92165351782747
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=806 last_ordinal=869 requested_target=1101 systems_evaluated=64 batch_hash=3588e3f4f3fbb5c91ba6abbdba21addaa84ed9226a5b01330b92165351782747
+status=committed completed_through=869 bodies_created=379 orbits_created=379 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=870 last_ordinal=933 requested_target=1101 systems_evaluated=64 batch_hash=e7c5b987fc6827ece1f7ac3f74f64d6fc5a0f7939d954d5e4ccdd7150ca76f77
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=870 last_ordinal=933 requested_target=1101 systems_evaluated=64 batch_hash=e7c5b987fc6827ece1f7ac3f74f64d6fc5a0f7939d954d5e4ccdd7150ca76f77
+status=committed completed_through=933 bodies_created=393 orbits_created=393 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=934 last_ordinal=997 requested_target=1101 systems_evaluated=64 batch_hash=a88185439129065073ea2ed5182101f9ac51f492d5924cb75553ee777b2f2c2a
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=934 last_ordinal=997 requested_target=1101 systems_evaluated=64 batch_hash=a88185439129065073ea2ed5182101f9ac51f492d5924cb75553ee777b2f2c2a
+status=committed completed_through=997 bodies_created=353 orbits_created=353 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=998 last_ordinal=1061 requested_target=1101 systems_evaluated=64 batch_hash=d892061f0b3b123cfd396896321c5a2e173d45cc2411ffef87aa3d00914a43b3
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=998 last_ordinal=1061 requested_target=1101 systems_evaluated=64 batch_hash=d892061f0b3b123cfd396896321c5a2e173d45cc2411ffef87aa3d00914a43b3
+status=committed completed_through=1061 bodies_created=393 orbits_created=393 batches_committed=1 peak_batch_systems=64
+mode=preview config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=1062 last_ordinal=1101 requested_target=1101 systems_evaluated=40 batch_hash=996ba01da9f05dc8aa80b7813302982124624dd00ef5cdc1b85d89344e871d10
+status=preview read_only=yes
+mode=apply config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db first_ordinal=1062 last_ordinal=1101 requested_target=1101 systems_evaluated=40 batch_hash=996ba01da9f05dc8aa80b7813302982124624dd00ef5cdc1b85d89344e871d10
+status=committed completed_through=1101 bodies_created=241 orbits_created=241 batches_committed=1 peak_batch_systems=40
+status=complete idempotent=yes completed_through=1101 requested_target=1101 config_identity=3f80cae2c24b917005a3b17626127434b3de4c7a8b1055a29f70099c827047db
+
+== [stage=synthetic-moons] complete generated moons through 1101 ==
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=102 last_ordinal=165 requested_target=1101 systems_evaluated=64 planets_evaluated=374 zero_or_skipped=186 moon_candidates=418 batch_hash=a171033459d533586b2235bee315fffd22d292d161c5c5f0921756251f89391c
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=102 last_ordinal=165 requested_target=1101 systems_evaluated=64 planets_evaluated=374 zero_or_skipped=186 moon_candidates=418 batch_hash=a171033459d533586b2235bee315fffd22d292d161c5c5f0921756251f89391c
+status=committed completed_through=165 moons_created=418 orbits_created=418
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=166 last_ordinal=229 requested_target=1101 systems_evaluated=64 planets_evaluated=382 zero_or_skipped=201 moon_candidates=380 batch_hash=6f612f912dce07b93725405804dbfc11b172c7af813bdf6907dedece9b5ebfbe
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=166 last_ordinal=229 requested_target=1101 systems_evaluated=64 planets_evaluated=382 zero_or_skipped=201 moon_candidates=380 batch_hash=6f612f912dce07b93725405804dbfc11b172c7af813bdf6907dedece9b5ebfbe
+status=committed completed_through=229 moons_created=380 orbits_created=380
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=230 last_ordinal=293 requested_target=1101 systems_evaluated=64 planets_evaluated=343 zero_or_skipped=145 moon_candidates=389 batch_hash=2df48e95e46d1a60476a7920e0313bdb8aba335e19df9ffb0389686a32bf297d
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=230 last_ordinal=293 requested_target=1101 systems_evaluated=64 planets_evaluated=343 zero_or_skipped=145 moon_candidates=389 batch_hash=2df48e95e46d1a60476a7920e0313bdb8aba335e19df9ffb0389686a32bf297d
+status=committed completed_through=293 moons_created=389 orbits_created=389
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=294 last_ordinal=357 requested_target=1101 systems_evaluated=64 planets_evaluated=358 zero_or_skipped=187 moon_candidates=377 batch_hash=21d2760489439b6a52488f1ea6902b3ae1c9e36bcb72f9fdd1b45b3d639ca755
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=294 last_ordinal=357 requested_target=1101 systems_evaluated=64 planets_evaluated=358 zero_or_skipped=187 moon_candidates=377 batch_hash=21d2760489439b6a52488f1ea6902b3ae1c9e36bcb72f9fdd1b45b3d639ca755
+status=committed completed_through=357 moons_created=377 orbits_created=377
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=358 last_ordinal=421 requested_target=1101 systems_evaluated=64 planets_evaluated=383 zero_or_skipped=191 moon_candidates=413 batch_hash=28964a5cf792bc7c37ef724918a7ce31172cd42750ead3ff6a3b44f035f0137a
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=358 last_ordinal=421 requested_target=1101 systems_evaluated=64 planets_evaluated=383 zero_or_skipped=191 moon_candidates=413 batch_hash=28964a5cf792bc7c37ef724918a7ce31172cd42750ead3ff6a3b44f035f0137a
+status=committed completed_through=421 moons_created=413 orbits_created=413
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=422 last_ordinal=485 requested_target=1101 systems_evaluated=64 planets_evaluated=368 zero_or_skipped=206 moon_candidates=363 batch_hash=d1358683aee23592b32e81bde58902a25b821ad3def56cd4e9a6db33b37a4f81
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=422 last_ordinal=485 requested_target=1101 systems_evaluated=64 planets_evaluated=368 zero_or_skipped=206 moon_candidates=363 batch_hash=d1358683aee23592b32e81bde58902a25b821ad3def56cd4e9a6db33b37a4f81
+status=committed completed_through=485 moons_created=363 orbits_created=363
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=486 last_ordinal=549 requested_target=1101 systems_evaluated=64 planets_evaluated=364 zero_or_skipped=189 moon_candidates=370 batch_hash=7b3d2356b8ae4218a02435a7bf363fcc494faea93311d8329e66f386be236ab7
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=486 last_ordinal=549 requested_target=1101 systems_evaluated=64 planets_evaluated=364 zero_or_skipped=189 moon_candidates=370 batch_hash=7b3d2356b8ae4218a02435a7bf363fcc494faea93311d8329e66f386be236ab7
+status=committed completed_through=549 moons_created=370 orbits_created=370
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=550 last_ordinal=613 requested_target=1101 systems_evaluated=64 planets_evaluated=360 zero_or_skipped=177 moon_candidates=388 batch_hash=739f3670bc43a121dc8c35b16e82d92199b87e51299c878e24b5040ae1e64e94
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=550 last_ordinal=613 requested_target=1101 systems_evaluated=64 planets_evaluated=360 zero_or_skipped=177 moon_candidates=388 batch_hash=739f3670bc43a121dc8c35b16e82d92199b87e51299c878e24b5040ae1e64e94
+status=committed completed_through=613 moons_created=388 orbits_created=388
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=614 last_ordinal=677 requested_target=1101 systems_evaluated=64 planets_evaluated=339 zero_or_skipped=158 moon_candidates=386 batch_hash=abc2c107e20a0250394ef3ff835d8eadb355493f9bef70e0ec8fdbb88e528c00
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=614 last_ordinal=677 requested_target=1101 systems_evaluated=64 planets_evaluated=339 zero_or_skipped=158 moon_candidates=386 batch_hash=abc2c107e20a0250394ef3ff835d8eadb355493f9bef70e0ec8fdbb88e528c00
+status=committed completed_through=677 moons_created=386 orbits_created=386
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=678 last_ordinal=741 requested_target=1101 systems_evaluated=64 planets_evaluated=365 zero_or_skipped=182 moon_candidates=425 batch_hash=c69b4d9aa4b980971c4a932ca110930ce3d41b8f6459c07fea1e21a785ac6957
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=678 last_ordinal=741 requested_target=1101 systems_evaluated=64 planets_evaluated=365 zero_or_skipped=182 moon_candidates=425 batch_hash=c69b4d9aa4b980971c4a932ca110930ce3d41b8f6459c07fea1e21a785ac6957
+status=committed completed_through=741 moons_created=425 orbits_created=425
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=742 last_ordinal=805 requested_target=1101 systems_evaluated=64 planets_evaluated=352 zero_or_skipped=184 moon_candidates=302 batch_hash=b4a2547410426c3c73d87d082eccb669088f4d59d45e97858dd89750435ef462
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=742 last_ordinal=805 requested_target=1101 systems_evaluated=64 planets_evaluated=352 zero_or_skipped=184 moon_candidates=302 batch_hash=b4a2547410426c3c73d87d082eccb669088f4d59d45e97858dd89750435ef462
+status=committed completed_through=805 moons_created=302 orbits_created=302
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=806 last_ordinal=869 requested_target=1101 systems_evaluated=64 planets_evaluated=363 zero_or_skipped=185 moon_candidates=369 batch_hash=65c867b3b55f6af10ecbfdf6667e66ab3c6b8ac5c05b0407a9a6029f9b98759a
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=806 last_ordinal=869 requested_target=1101 systems_evaluated=64 planets_evaluated=363 zero_or_skipped=185 moon_candidates=369 batch_hash=65c867b3b55f6af10ecbfdf6667e66ab3c6b8ac5c05b0407a9a6029f9b98759a
+status=committed completed_through=869 moons_created=369 orbits_created=369
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=870 last_ordinal=933 requested_target=1101 systems_evaluated=64 planets_evaluated=377 zero_or_skipped=186 moon_candidates=390 batch_hash=0d17b3a4f6f3db0093d1248da3819d1526fe94f35c346698281d2d4ec0b00325
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=870 last_ordinal=933 requested_target=1101 systems_evaluated=64 planets_evaluated=377 zero_or_skipped=186 moon_candidates=390 batch_hash=0d17b3a4f6f3db0093d1248da3819d1526fe94f35c346698281d2d4ec0b00325
+status=committed completed_through=933 moons_created=390 orbits_created=390
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=934 last_ordinal=997 requested_target=1101 systems_evaluated=64 planets_evaluated=319 zero_or_skipped=186 moon_candidates=285 batch_hash=652522dcd8ce0715906c9ba7ad5d41f93a337d8eecf84f3e69724fc26e188b65
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=934 last_ordinal=997 requested_target=1101 systems_evaluated=64 planets_evaluated=319 zero_or_skipped=186 moon_candidates=285 batch_hash=652522dcd8ce0715906c9ba7ad5d41f93a337d8eecf84f3e69724fc26e188b65
+status=committed completed_through=997 moons_created=285 orbits_created=285
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=998 last_ordinal=1061 requested_target=1101 systems_evaluated=64 planets_evaluated=373 zero_or_skipped=180 moon_candidates=426 batch_hash=42134e36b53456f155260e7bf10cbfc571c6b7a83b13324a88b2ed780fa80bf0
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=998 last_ordinal=1061 requested_target=1101 systems_evaluated=64 planets_evaluated=373 zero_or_skipped=180 moon_candidates=426 batch_hash=42134e36b53456f155260e7bf10cbfc571c6b7a83b13324a88b2ed780fa80bf0
+status=committed completed_through=1061 moons_created=426 orbits_created=426
+mode=preview config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=1062 last_ordinal=1101 requested_target=1101 systems_evaluated=40 planets_evaluated=233 zero_or_skipped=111 moon_candidates=241 batch_hash=aeef27bce39053cb18812fc68bd338010577b2d34d705a571b7b33f4170d4bb7
+status=preview read_only=yes
+mode=apply config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a first_ordinal=1062 last_ordinal=1101 requested_target=1101 systems_evaluated=40 planets_evaluated=233 zero_or_skipped=111 moon_candidates=241 batch_hash=aeef27bce39053cb18812fc68bd338010577b2d34d705a571b7b33f4170d4bb7
+status=committed completed_through=1101 moons_created=241 orbits_created=241
+status=complete idempotent=yes completed_through=1101 requested_target=1101 config_identity=f79294375e60b0712300da6734d369ef928651c08917c16aa08d966446d5b31a
+
+== [stage=asteroids] complete asteroid fields, pockets and mineable nodes through 1101 ==
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=1 last_ordinal=64 requested_target=1101 systems_evaluated=64 fields=62 pockets=266 nodes=2043 zero_or_deferred=29 batch_hash=55aacff57da9c3dbf0f8b220706b66748773e8e7db4055b93f18b46539561a64
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=1 last_ordinal=64 requested_target=1101 systems_evaluated=64 fields=62 pockets=266 nodes=2043 zero_or_deferred=29 batch_hash=55aacff57da9c3dbf0f8b220706b66748773e8e7db4055b93f18b46539561a64
+status=committed completed_through=64 systems=64 fields=62 nodes=2043
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=65 last_ordinal=128 requested_target=1101 systems_evaluated=64 fields=88 pockets=397 nodes=2492 zero_or_deferred=22 batch_hash=6cdf10f008c8eb40fc69e7cb5f236f861ce84543a4361be19d5b6e0c5837f241
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=65 last_ordinal=128 requested_target=1101 systems_evaluated=64 fields=88 pockets=397 nodes=2492 zero_or_deferred=22 batch_hash=6cdf10f008c8eb40fc69e7cb5f236f861ce84543a4361be19d5b6e0c5837f241
+status=committed completed_through=128 systems=64 fields=88 nodes=2492
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=129 last_ordinal=192 requested_target=1101 systems_evaluated=64 fields=124 pockets=556 nodes=3749 zero_or_deferred=14 batch_hash=c191e9ae36db3a6a78fcbc7fa50b795831385ec1c3182af5688db330afaf41f3
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=129 last_ordinal=192 requested_target=1101 systems_evaluated=64 fields=124 pockets=556 nodes=3749 zero_or_deferred=14 batch_hash=c191e9ae36db3a6a78fcbc7fa50b795831385ec1c3182af5688db330afaf41f3
+status=committed completed_through=192 systems=64 fields=124 nodes=3749
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=193 last_ordinal=256 requested_target=1101 systems_evaluated=64 fields=87 pockets=362 nodes=2519 zero_or_deferred=20 batch_hash=533b8db2fd2111e441ac59f8f122b7bbc318d9fab5089acfc87803a5d3f71e6d
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=193 last_ordinal=256 requested_target=1101 systems_evaluated=64 fields=87 pockets=362 nodes=2519 zero_or_deferred=20 batch_hash=533b8db2fd2111e441ac59f8f122b7bbc318d9fab5089acfc87803a5d3f71e6d
+status=committed completed_through=256 systems=64 fields=87 nodes=2519
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=257 last_ordinal=320 requested_target=1101 systems_evaluated=64 fields=92 pockets=380 nodes=2940 zero_or_deferred=19 batch_hash=c6502313e7ce12688a99c0101fecd4a6eed5a445517a2ab5be07406f5a314824
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=257 last_ordinal=320 requested_target=1101 systems_evaluated=64 fields=92 pockets=380 nodes=2940 zero_or_deferred=19 batch_hash=c6502313e7ce12688a99c0101fecd4a6eed5a445517a2ab5be07406f5a314824
+status=committed completed_through=320 systems=64 fields=92 nodes=2940
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=321 last_ordinal=384 requested_target=1101 systems_evaluated=64 fields=109 pockets=443 nodes=3053 zero_or_deferred=17 batch_hash=2fe3bd9e9ecd2f334a568827ea74eb9f86a36dd833e5412bd9d3cb2798016e1b
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=321 last_ordinal=384 requested_target=1101 systems_evaluated=64 fields=109 pockets=443 nodes=3053 zero_or_deferred=17 batch_hash=2fe3bd9e9ecd2f334a568827ea74eb9f86a36dd833e5412bd9d3cb2798016e1b
+status=committed completed_through=384 systems=64 fields=109 nodes=3053
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=385 last_ordinal=448 requested_target=1101 systems_evaluated=64 fields=111 pockets=480 nodes=3315 zero_or_deferred=15 batch_hash=efdf71b09d60d3e90475a146d45778dc901c49aaaf2eb4026809a581def2ecb0
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=385 last_ordinal=448 requested_target=1101 systems_evaluated=64 fields=111 pockets=480 nodes=3315 zero_or_deferred=15 batch_hash=efdf71b09d60d3e90475a146d45778dc901c49aaaf2eb4026809a581def2ecb0
+status=committed completed_through=448 systems=64 fields=111 nodes=3315
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=449 last_ordinal=512 requested_target=1101 systems_evaluated=64 fields=103 pockets=456 nodes=3122 zero_or_deferred=25 batch_hash=b15b83eab26f8a6f9a316506682cbc04344e6cedc75c86197041edfa46a27797
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=449 last_ordinal=512 requested_target=1101 systems_evaluated=64 fields=103 pockets=456 nodes=3122 zero_or_deferred=25 batch_hash=b15b83eab26f8a6f9a316506682cbc04344e6cedc75c86197041edfa46a27797
+status=committed completed_through=512 systems=64 fields=103 nodes=3122
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=513 last_ordinal=576 requested_target=1101 systems_evaluated=64 fields=90 pockets=388 nodes=2620 zero_or_deferred=24 batch_hash=1fe2018ebeeee82d81cf638bd463cdf71bb0812d247319bd61de3b7f31b05bc5
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=513 last_ordinal=576 requested_target=1101 systems_evaluated=64 fields=90 pockets=388 nodes=2620 zero_or_deferred=24 batch_hash=1fe2018ebeeee82d81cf638bd463cdf71bb0812d247319bd61de3b7f31b05bc5
+status=committed completed_through=576 systems=64 fields=90 nodes=2620
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=577 last_ordinal=640 requested_target=1101 systems_evaluated=64 fields=97 pockets=417 nodes=2932 zero_or_deferred=17 batch_hash=5a6c4a391398de2fefa17017af665f88066f794a72638b4503c2f9cf82774616
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=577 last_ordinal=640 requested_target=1101 systems_evaluated=64 fields=97 pockets=417 nodes=2932 zero_or_deferred=17 batch_hash=5a6c4a391398de2fefa17017af665f88066f794a72638b4503c2f9cf82774616
+status=committed completed_through=640 systems=64 fields=97 nodes=2932
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=641 last_ordinal=704 requested_target=1101 systems_evaluated=64 fields=94 pockets=389 nodes=2971 zero_or_deferred=24 batch_hash=7a3764a30b16f42ad060ff885a05222b561b872df5ae83cdca6cc62f2f3bb7ff
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=641 last_ordinal=704 requested_target=1101 systems_evaluated=64 fields=94 pockets=389 nodes=2971 zero_or_deferred=24 batch_hash=7a3764a30b16f42ad060ff885a05222b561b872df5ae83cdca6cc62f2f3bb7ff
+status=committed completed_through=704 systems=64 fields=94 nodes=2971
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=705 last_ordinal=768 requested_target=1101 systems_evaluated=64 fields=80 pockets=360 nodes=2512 zero_or_deferred=22 batch_hash=341db66aa9d4fb83f8913b93f0474f5ae352dedf9e386d123eedc177f0592f14
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=705 last_ordinal=768 requested_target=1101 systems_evaluated=64 fields=80 pockets=360 nodes=2512 zero_or_deferred=22 batch_hash=341db66aa9d4fb83f8913b93f0474f5ae352dedf9e386d123eedc177f0592f14
+status=committed completed_through=768 systems=64 fields=80 nodes=2512
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=769 last_ordinal=832 requested_target=1101 systems_evaluated=64 fields=104 pockets=424 nodes=3061 zero_or_deferred=18 batch_hash=d4fc64ba25d56899c840e7d7f8a7497055a9b7e1e6d4d3377073d887d3e4730c
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=769 last_ordinal=832 requested_target=1101 systems_evaluated=64 fields=104 pockets=424 nodes=3061 zero_or_deferred=18 batch_hash=d4fc64ba25d56899c840e7d7f8a7497055a9b7e1e6d4d3377073d887d3e4730c
+status=committed completed_through=832 systems=64 fields=104 nodes=3061
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=833 last_ordinal=896 requested_target=1101 systems_evaluated=64 fields=104 pockets=436 nodes=3186 zero_or_deferred=20 batch_hash=e0a56cbe4824d6ad2b73e6e4dacd23144ab34be3b79ad32765ae972eed181373
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=833 last_ordinal=896 requested_target=1101 systems_evaluated=64 fields=104 pockets=436 nodes=3186 zero_or_deferred=20 batch_hash=e0a56cbe4824d6ad2b73e6e4dacd23144ab34be3b79ad32765ae972eed181373
+status=committed completed_through=896 systems=64 fields=104 nodes=3186
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=897 last_ordinal=960 requested_target=1101 systems_evaluated=64 fields=96 pockets=442 nodes=2845 zero_or_deferred=23 batch_hash=407c88acaa9fc1e62380beebf1c472e6e46c2d714bba56d1a5cef5086e5b754a
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=897 last_ordinal=960 requested_target=1101 systems_evaluated=64 fields=96 pockets=442 nodes=2845 zero_or_deferred=23 batch_hash=407c88acaa9fc1e62380beebf1c472e6e46c2d714bba56d1a5cef5086e5b754a
+status=committed completed_through=960 systems=64 fields=96 nodes=2845
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=961 last_ordinal=1024 requested_target=1101 systems_evaluated=64 fields=102 pockets=473 nodes=2833 zero_or_deferred=17 batch_hash=3b468f7dc63622984090b70922c6229eb86a0b96ec1b0048d8df79f2e01355f9
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=961 last_ordinal=1024 requested_target=1101 systems_evaluated=64 fields=102 pockets=473 nodes=2833 zero_or_deferred=17 batch_hash=3b468f7dc63622984090b70922c6229eb86a0b96ec1b0048d8df79f2e01355f9
+status=committed completed_through=1024 systems=64 fields=102 nodes=2833
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=1025 last_ordinal=1088 requested_target=1101 systems_evaluated=64 fields=125 pockets=557 nodes=3875 zero_or_deferred=14 batch_hash=841cec94ba0256830adc36611472020f5b6b631fe2308d6461e96afacec5e83f
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=1025 last_ordinal=1088 requested_target=1101 systems_evaluated=64 fields=125 pockets=557 nodes=3875 zero_or_deferred=14 batch_hash=841cec94ba0256830adc36611472020f5b6b631fe2308d6461e96afacec5e83f
+status=committed completed_through=1088 systems=64 fields=125 nodes=3875
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=1089 last_ordinal=1101 requested_target=1101 systems_evaluated=13 fields=30 pockets=145 nodes=963 zero_or_deferred=1 batch_hash=8a61f9291b55558eb90241c0c86ac636fc3cc265842ddab003ddcd9be547d0ae
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=b77a801f613e1a23c9484e5ffb3a9337795ee8f4579d7a8e98ae2b4542a608a7 first_ordinal=1089 last_ordinal=1101 requested_target=1101 systems_evaluated=13 fields=30 pockets=145 nodes=963 zero_or_deferred=1 batch_hash=8a61f9291b55558eb90241c0c86ac636fc3cc265842ddab003ddcd9be547d0ae
+status=committed completed_through=1101 systems=13 fields=30 nodes=963
+status=complete idempotent=yes completed_through=1101 requested_target=1101 config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d
+
+REBUILD OK: kepler1007 rebuilt from pinned inputs, replayed K1007-012 activation, K1007-013 moons, K1007-014B synthetic populations and K1007-014 asteroid completion in 188s (stage=asteroids complete)

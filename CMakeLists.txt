@@ -47,6 +47,10 @@ option(KEPLER_ENABLE_SCHEMA_TESTS
   "Register the opt-in live schema integration test (requires the authorized development database kepler1007)"
   OFF)
 
+option(KEPLER_ENABLE_ASTEROID_DB_TESTS
+  "Register opt-in mutating asteroid acceptance tests (requires authorized local kepler1007)"
+  OFF)
+
 enable_testing()
 
 add_subdirectory(src)

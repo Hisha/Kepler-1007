@@ -60,9 +60,14 @@ struct DbValue {
 };
 
 struct DbParam {
-    enum class Kind { Null, Integer, Double, Text };
+    // Kind mirrors the hisha::database::Parameter alternatives (K1007-013):
+    // UInt64 binds values above the int64 range into BIGINT UNSIGNED
+    // columns (e.g. derived moon seeds). Binding those through Integer
+    // wraps them negative and MariaDB rejects them (error 1264).
+    enum class Kind { Null, Integer, UInt64, Double, Text };
     Kind kind{Kind::Null};
     std::int64_t integer{0};
+    std::uint64_t uint64{0};
     double number{0};
     std::string text;
 
@@ -74,6 +79,12 @@ struct DbParam {
         DbParam param;
         param.kind = Kind::Integer;
         param.integer = value;
+        return param;
+    }
+    static DbParam make_uint64(std::uint64_t value) {
+        DbParam param;
+        param.kind = Kind::UInt64;
+        param.uint64 = value;
         return param;
     }
     static DbParam make_number(double value) {

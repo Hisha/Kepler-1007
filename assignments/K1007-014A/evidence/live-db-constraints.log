@@ -1,0 +1,203 @@
+== [stage=identity] target verification ==
+server=11.8.6-MariaDB-5ubuntu0.1 from Ubuntu user=kepler1007_app@127.0.0.1 db=kepler1007
+
+== [stage=capture] R022 information_schema capture ==
+tables: 25
+  - asteroid_field_properties
+  - body_provenance
+  - body_types
+  - catalog_eligibility
+  - catalog_observations
+  - catalog_sources
+  - celestial_bodies
+  - game_constants
+  - generation_runs
+  - moon_population_entries
+  - moon_population_outcomes
+  - moon_population_warnings
+  - orbits
+  - orbit_apply_batches
+  - orbit_apply_entries
+  - orbit_element_provenance
+  - orbit_scientific_warnings
+  - orbit_solutions
+  - schema_migrations
+  - simulation_clock
+  - systems
+  - system_catalog_ids
+  - universe_expansions
+  - universe_expansion_batches
+  - universe_system_generation
+PASS R022 table count                               25 tables present
+  fk: fk_fieldprops_body asteroid_field_properties -> celestial_bodies [CASCADE]
+  fk: fk_prov_body body_provenance -> celestial_bodies [CASCADE]
+  fk: fk_prov_run body_provenance -> generation_runs [RESTRICT]
+  fk: fk_prov_source body_provenance -> catalog_sources [RESTRICT]
+  fk: fk_elig_run catalog_eligibility -> generation_runs [RESTRICT]
+  fk: fk_elig_system catalog_eligibility -> systems [SET NULL]
+  fk: fk_obs_body catalog_observations -> celestial_bodies [SET NULL]
+  fk: fk_obs_source catalog_observations -> catalog_sources [RESTRICT]
+  fk: fk_obs_system catalog_observations -> systems [SET NULL]
+  fk: fk_bodies_system celestial_bodies -> systems [CASCADE]
+  fk: fk_bodies_type celestial_bodies -> body_types [RESTRICT]
+  fk: fk_moon_entries_body moon_population_entries -> celestial_bodies [CASCADE]
+  fk: fk_moon_entries_parent moon_population_entries -> celestial_bodies [RESTRICT]
+  fk: fk_moon_entries_run moon_population_entries -> generation_runs [RESTRICT]
+  fk: fk_moon_outcomes_parent moon_population_outcomes -> celestial_bodies [RESTRICT]
+  fk: fk_moon_outcomes_run moon_population_outcomes -> generation_runs [RESTRICT]
+  fk: fk_moon_warnings_entry moon_population_warnings -> moon_population_entries [CASCADE]
+  fk: fk_orbits_body orbits -> celestial_bodies [CASCADE]
+  fk: fk_orbits_observation orbits -> catalog_observations [SET NULL]
+  fk: fk_orbits_parent orbits -> celestial_bodies [RESTRICT]
+  fk: fk_batch_run orbit_apply_batches -> generation_runs [RESTRICT]
+  fk: fk_entry_batch orbit_apply_entries -> orbit_apply_batches [CASCADE]
+  fk: fk_oep_obs orbit_element_provenance -> catalog_observations [RESTRICT]
+  fk: fk_oep_solution orbit_element_provenance -> orbit_solutions [CASCADE]
+  fk: fk_warn_solution orbit_scientific_warnings -> orbit_solutions [CASCADE]
+  fk: fk_sol_body orbit_solutions -> celestial_bodies [SET NULL]
+  fk: fk_sol_observation orbit_solutions -> catalog_observations [SET NULL]
+  fk: fk_sol_run orbit_solutions -> generation_runs [RESTRICT]
+  fk: fk_sol_source orbit_solutions -> catalog_sources [RESTRICT]
+  fk: fk_sol_supersedes orbit_solutions -> orbit_solutions [SET NULL]
+  fk: fk_sol_system orbit_solutions -> systems [CASCADE]
+  fk: fk_syscatids_source system_catalog_ids -> catalog_sources [RESTRICT]
+  fk: fk_syscatids_system system_catalog_ids -> systems [CASCADE]
+  fk: fk_universe_expansion_run universe_expansions -> generation_runs [RESTRICT]
+  fk: fk_universe_batch_expansion universe_expansion_batches -> universe_expansions [CASCADE]
+  fk: fk_universe_generated_expansion universe_system_generation -> universe_expansions [RESTRICT]
+  fk: fk_universe_generated_system universe_system_generation -> systems [CASCADE]
+PASS R022 fk_oep_obs delete rule                    RESTRICT (K1007-011 revised V005)
+  uq: asteroid_field_properties.PRIMARY (body_id)
+  uq: body_provenance.PRIMARY (body_id)
+  uq: body_provenance.uq_prov_run_seed (generation_run_id,body_seed)
+  uq: body_types.PRIMARY (type_key)
+  uq: catalog_eligibility.PRIMARY (eligibility_id)
+  uq: catalog_eligibility.uq_elig_run_hostname (generation_run_id,hostname)
+  uq: catalog_observations.PRIMARY (observation_id)
+  uq: catalog_sources.PRIMARY (source_id)
+  uq: catalog_sources.uq_catalog_sources_release (source_key,catalog_version)
+  uq: celestial_bodies.PRIMARY (body_id)
+  uq: celestial_bodies.uq_bodies_system_designation (system_id,local_designation)
+  uq: game_constants.PRIMARY (constant_key)
+  uq: generation_runs.PRIMARY (run_id)
+  uq: generation_runs.uq_generation_run_triple (generator_key,generator_version,seed)
+  uq: moon_population_entries.PRIMARY (entry_id)
+  uq: moon_population_entries.uq_moon_entries_body (body_id)
+  uq: moon_population_entries.uq_moon_entries_run_seed (generation_run_id,moon_seed)
+  uq: moon_population_outcomes.PRIMARY (outcome_id)
+  uq: moon_population_outcomes.uq_moon_outcomes_run_parent (generation_run_id,parent_body_id)
+  uq: moon_population_warnings.PRIMARY (warning_id)
+  uq: moon_population_warnings.uq_moon_warnings_entry_code (entry_id,warning_code)
+  uq: orbits.PRIMARY (orbit_id)
+  uq: orbits.uq_orbits_body (body_id)
+  uq: orbit_apply_batches.PRIMARY (batch_id)
+  uq: orbit_apply_batches.uq_batch_hash (batch_hash)
+  uq: orbit_apply_entries.PRIMARY (entry_id)
+  uq: orbit_apply_entries.uq_entry_batch_target (batch_id,target_kind,target_key)
+  uq: orbit_element_provenance.PRIMARY (solution_id,element_key)
+  uq: orbit_scientific_warnings.PRIMARY (warning_id)
+  uq: orbit_scientific_warnings.uq_warn_solution_code (solution_id,warning_code)
+  uq: orbit_solutions.PRIMARY (solution_id)
+  uq: orbit_solutions.uq_sol_run_subject (generation_run_id,subject_key)
+  uq: schema_migrations.PRIMARY (version)
+  uq: simulation_clock.PRIMARY (clock_id)
+  uq: systems.PRIMARY (system_id)
+  uq: systems.uq_systems_designation (internal_designation)
+  uq: systems.uq_systems_origin (origin_unique)
+  uq: system_catalog_ids.PRIMARY (system_catalog_id)
+  uq: system_catalog_ids.uq_system_catalog_ids_source (source_id,external_catalog_id)
+  uq: universe_expansions.PRIMARY (expansion_id)
+  uq: universe_expansions.uq_universe_expansion_identity (generator_key,generator_version,policy_version,seed)
+  uq: universe_expansion_batches.PRIMARY (expansion_id,first_ordinal)
+  uq: universe_expansion_batches.uq_universe_batch_end (expansion_id,last_ordinal)
+  uq: universe_system_generation.PRIMARY (system_id)
+  uq: universe_system_generation.uq_universe_generated_key (stable_key)
+  uq: universe_system_generation.uq_universe_generated_ordinal (expansion_id,system_ordinal)
+  uq: universe_system_generation.uq_universe_generated_seed (expansion_id,system_seed)
+PASS R022 unique key                                orbit_solutions.uq_sol_run_subject present
+PASS R022 unique key                                orbit_apply_batches.uq_batch_hash present
+PASS R022 unique key                                catalog_eligibility.uq_elig_run_hostname present
+PASS R022 unique key                                orbit_apply_entries.uq_entry_batch_target present
+PASS R022 unique key                                orbit_scientific_warnings.uq_warn_solution_code present
+  ck: asteroid_field_properties.4
+  ck: body_provenance.3
+  ck: catalog_eligibility.1
+  ck: catalog_observations.1
+  ck: celestial_bodies.12
+  ck: generation_runs.1
+  ck: moon_population_entries.2
+  ck: moon_population_outcomes.3
+  ck: moon_population_warnings.1
+  ck: orbits.9
+  ck: orbit_element_provenance.5
+  ck: orbit_scientific_warnings.1
+  ck: orbit_solutions.11
+  ck: simulation_clock.3
+  ck: systems.4
+  ck: universe_expansions.2
+  ck: universe_expansion_batches.2
+  ck: universe_system_generation.1
+total CHECK constraints: 66
+PASS R022 CHECK inventory                           66 CHECK constraints present
+  enum: body_provenance.origin enum('catalog','generated','manual')
+  enum: catalog_eligibility.decision enum('eligible','excluded')
+  enum: catalog_observations.quality enum('measured','estimated','modeled','reported','unknown')
+  enum: catalog_observations.uncertainty_kind enum('none','absolute','sigma','fractional','unknown')
+  enum: catalog_observations.value_status enum('reported','unknown','not_reported')
+  enum: celestial_bodies.luminosity_quality enum('measured','estimated','generated','unknown')
+  enum: celestial_bodies.mass_quality enum('measured','estimated','generated','unknown')
+  enum: celestial_bodies.radius_quality enum('measured','estimated','generated','unknown')
+  enum: celestial_bodies.temperature_quality enum('measured','estimated','generated','unknown')
+  enum: generation_runs.status enum('planned','running','completed','failed','abandoned')
+  enum: moon_population_outcomes.decision enum('moons_generated','zero_moons','skipped')
+  enum: moon_population_warnings.severity enum('info','warn','error')
+  enum: orbits.mu_source enum('catalog_gm','derived_from_parent_mass','derived_from_relative_orbit','generated','estimated')
+  enum: orbits.orbit_provenance enum('catalog_derived','generated','adjusted','manual')
+  enum: orbit_apply_batches.state enum('planned','writing','committed','verified','failed')
+  enum: orbit_apply_entries.state enum('pending','written','verified','failed')
+  enum: orbit_apply_entries.target_kind enum('solution','provenance','warning','eligibility','body','orbit')
+  enum: orbit_element_provenance.element_key enum('semi_major_axis_m','eccentricity','inclination_deg','lon_asc_node_deg','arg_periapsis_deg','mean_anomaly_at_epoch_deg','epoch_game_us','mu_m3_s2')
+  enum: orbit_element_provenance.provenance_class enum('observed','derived','estimated','generated')
+  enum: orbit_element_provenance.reference_frame enum('n/a','sky','system_plane','unspecified-completion')
+  enum: orbit_scientific_warnings.severity enum('info','warn','error')
+  enum: orbit_solutions.coherence_status enum('coherent','mixed_source','incomplete')
+  enum: orbit_solutions.lifecycle_status enum('draft','reviewed','approved','applied','superseded','rejected')
+  enum: orbit_solutions.mu_source enum('catalog_gm','derived_from_parent_mass','derived_from_relative_orbit','generated','estimated')
+  enum: orbit_solutions.selected_rung enum('P0_observed','P1_derived','P2_fallback','P3_deferred')
+  enum: systems.membership_status enum('candidate','selected','retired')
+  enum: systems.position_quality enum('exact','measured','estimated','generated','unknown')
+PASS R022 reference_frame enum                      includes 'n/a' (M1 DTO parity)
+
+== [stage=pre-state] row counts + content digests (before) ==
+anchors: solution=1 sky_solution=1 provenance=(1,semi_major_axis_m) observation=1 warning=1 eligibility=1
+
+== [stage=negative] R023-R028 probes (each rolled back) ==
+PASS R023 fk_sol_run invalid run                    rejected (rc=1; --------------)
+PASS R023 fk_oep_solution invalid solution          rejected (rc=1; --------------)
+PASS R023 fk_oep_obs RESTRICT delete                rejected (rc=1; --------------)
+PASS R024 lifecycle_status enum                     rejected (rc=1; --------------)
+PASS R024 selected_rung enum                        rejected (rc=1; --------------)
+PASS R024 reference_frame enum                      rejected (rc=1; --------------)
+PASS R024 eligibility decision enum                 rejected (rc=1; --------------)
+PASS R025 ck_sol_a sma<=0                           rejected (rc=1; --------------)
+PASS R025 ck_sol_e eccentricity<0                   rejected (rc=1; --------------)
+PASS R025 ck_sol_mu_shape null mu                   rejected (rc=1; --------------)
+PASS R025 ck_sol_p3_null populated P3               rejected (rc=1; --------------)
+PASS R025 ck_oep_observed no source                 rejected (rc=1; --------------)
+PASS R025 ck_oep_derived no formula                 rejected (rc=1; --------------)
+PASS R026 uq_sol_run_subject                        rejected (rc=1; --------------)
+PASS R026 uq_batch_hash                             rejected (rc=1; --------------)
+PASS R026 uq_elig_run_hostname                      rejected (rc=1; --------------)
+PASS R026 uq_entry_batch_target                     rejected (rc=1; --------------)
+PASS R026 uq_warn_solution_code                     rejected (rc=1; --------------)
+PASS R027 ck_oep_sky_i non-inclination sky          rejected (rc=1; --------------)
+PASS R028 ck_oep_inputs_json invalid                rejected (rc=1; --------------)
+PASS R028 ck_warn_diag_json invalid                 rejected (rc=1; --------------)
+PASS R044 positive control valid UPDATE             ROW_COUNT=1, rolled back
+PASS R044 control left no reviewed rows             count=0
+
+== [stage=post-state] row counts + content digests (after) ==
+PASS R029/R053 zero residue                         counts + digests byte-identical before/after
+
+CONSTRAINTS SUMMARY: 33 passed, 0 failed
+CONSTRAINTS OK

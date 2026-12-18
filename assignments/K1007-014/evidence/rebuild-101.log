@@ -1,0 +1,260 @@
+
+== [stage=env] environment, credentials (names only), target identity ==
+target database : kepler1007 @ 127.0.0.1:3306
+build dir       : build/release
+target systems  : 101 (batch size 64)
+population seed/policy: 5418164810345689138 / k1007-stellar-planets-v1
+moon seed/policy      : 5418164810345696561 / k1007-synthetic-moons-v1
+asteroid seed/policy  : 5418164810345693523 / k1007-asteroid-fields-v1
+
+== [stage=env] server reachability ==
+server=11.8.6-MariaDB-5ubuntu0.1 from Ubuntu user=kepler1007_app@127.0.0.1
+
+== [stage=inputs] pinned snapshot, metadata, migration checksums ==
+retained artifact: assignments/K1007-004/artifacts/pscomppars-k1007-004.csv.gz (hash verified)
+snapshot        : build/catalog-cache/pscomppars-k1007-004.csv (15296268 bytes, sha256 verified)
+migrations      : 12 files (V001-V012), all checksums match pins
+decisions       : assignments/K1007-012/evidence/activation-decisions-v1.json (sha256 verified)
+review manifest : assignments/K1007-012/evidence/review-manifest-v1.json (sha256 verified)
+
+== [stage=drop-create] drop and recreate kepler1007 (only this database) ==
+database kepler1007 dropped and recreated (utf8mb4)
+
+== [stage=migrate] apply migrations V001-V012 (real runner, checksum-verified) ==
+kepler1007-schema-migrate: migrations applied to 'kepler1007'
+applied V1
+applied V2
+applied V3
+applied V4
+applied V5
+applied V6
+applied V7
+applied V8
+applied V9
+applied V10
+applied V11
+applied V12
+schema_migrations: 12 rows, versions 1-12, all checksums match pins
+
+== [stage=import] initialize NASA catalog from the pinned local snapshot ==
+kepler1007-catalog import: LIVE WRITE MODE (--import) (one-time initialization)
+snapshot: retrieved=20261214T211546Z rows=6477 precount=6477 bytes=15296268
+sha256: 0ce2537e6c7e9dc5e1992f157d62c2e958a45e7bf7fb4383769d59f7f956a42c
+selection: systems=101 rejections=218
+slot 0 (reserved): Kepler-1007
+ingest_batch: k1007-004-20261214T211546Z
+expected migrations: 12
+source_id: 1
+systems: created=101
+catalog_ids: created=101
+bodies: created=316
+provenance: created=316
+observations: created=7679
+property rejections: 32
+  rejected: host=14 Her planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=14 Her planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=2MASS J19383260+4603591 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=47 UMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=7 CMa planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=75 Cet planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=BD-11 4672 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=Barnard's star planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 108236 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 160691 planet= column=disc_facility reason=inconsistent_system_parameter
+  rejected: host=HD 176986 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_year reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=discoverymethod reason=inconsistent_system_parameter
+  rejected: host=HD 191939 planet= column=disc_facility reason=inconsistent_system_parameter
+committed: yes dry_run: no
+
+== [stage=preview] offline preview (no database access) ==
+kepler1007-orbit-apply: preview (NO DATABASE ACCESSED)
+solutions: 213 (P3_deferred: 0)
+provenance rows: 1704
+warnings: 22
+eligibility rows: 101 (eligible: 99, excluded: 2)
+manifest_hash: ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+apply requires: --apply --approved-batch bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+batch identity  : bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a (matches approved batch)
+manifest hash   : ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+
+== [stage=apply] transactional apply (gated, real SDK connection) ==
+kepler1007-orbit-apply: preview (NO DATABASE ACCESSED)
+solutions: 213 (P3_deferred: 0)
+provenance rows: 1704
+warnings: 22
+eligibility rows: 101 (eligible: 99, excluded: 2)
+manifest_hash: ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+apply requires: --apply --approved-batch bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+kepler1007-orbit-apply: apply status: committed
+batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+ledger entries written: 2040
+targets skipped (idempotent): 0
+batch committed to 'kepler1007'
+
+== [stage=verify] golden counts, source identity, committed state ==
+  schema_migrations          12
+  catalog_sources            1
+  systems                    101
+  celestial_bodies           316
+  stars                      101
+  planets                    215
+  catalog_observations       7679
+  body_provenance            316
+  system_catalog_ids         101
+  catalog_eligibility        101
+  eligible_systems           99
+  excluded_systems           2
+  generation_runs            1
+  orbit_apply_batches        1
+  committed_batches          1
+  orbit_apply_entries        2040
+  orbit_solutions            213
+  draft_solutions            213
+  orbits                     0
+  asteroid_field_properties  0
+  catalog_source             nasa-nexsci-pscomppars|20261214T211546Z
+  ingest_batch               k1007-004-20261214T211546Z
+  provenance_rows            1704 (K1007-010 offline expectation: 1704)
+  warnings                   22 (K1007-010 offline expectation: 22)
+
+== [stage=replay-preview] K1007-012 decision replay: offline preview (no writes) ==
+kepler1007-orbit-activate: preview (NO DATABASE ACCESSED)
+decisions file: assignments/K1007-012/evidence/activation-decisions-v1.json
+decisions sha256 (manifest_hash): 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+decisions status: APPROVED
+review manifest: assignments/K1007-012/evidence/review-manifest-v1.json
+review manifest sha256: 46819d6ea3a6cfce019613e94556a9f7b247a0288afff2308e2ce940c65fcab6 (pinned, verified)
+review manifest state_hash pin: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+review manifest state_hash recomputed: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+batch_hash (apply identity): 401a041d3bb9d31b85a51379c4695f2acb411ac93bb6389df7c01886fa3a460d
+candidates: 213 (approve: 211, defer: 2, reject: 0)
+  defer: 2MASS J01033563-5515561 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+  defer: BEBOP-4 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+activation requires: --apply --approved-decisions 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+replay identities: decisions/manifest/state_hash/batch + counts 213/211/2/0 verified
+
+== [stage=replay-apply] K1007-012 decision replay: gated transactional activation ==
+kepler1007-orbit-activate: preview (NO DATABASE ACCESSED)
+decisions file: assignments/K1007-012/evidence/activation-decisions-v1.json
+decisions sha256 (manifest_hash): 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+decisions status: APPROVED
+review manifest: assignments/K1007-012/evidence/review-manifest-v1.json
+review manifest sha256: 46819d6ea3a6cfce019613e94556a9f7b247a0288afff2308e2ce940c65fcab6 (pinned, verified)
+review manifest state_hash pin: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+review manifest state_hash recomputed: 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9
+batch_hash (apply identity): 401a041d3bb9d31b85a51379c4695f2acb411ac93bb6389df7c01886fa3a460d
+candidates: 213 (approve: 211, defer: 2, reject: 0)
+  defer: 2MASS J01033563-5515561 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+  defer: BEBOP-4 AB b [BIND-CIRCUMBINARY-INCOMPLETE] Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change.
+activation requires: --apply --approved-decisions 07d8e14d4ffe46c2e12e958e74165e986870ad3bdf1a59721b6ae7d28a3b8566
+kepler1007-orbit-activate: activation status: committed
+batch_hash: 401a041d3bb9d31b85a51379c4695f2acb411ac93bb6389df7c01886fa3a460d
+orbits activated: 211
+already applied (skipped): 0
+deferred (no DB change): 2
+rejected (no DB change): 0
+ledger entries written: 422
+batch committed to 'kepler1007'
+
+== [stage=verify-activated] post-activation golden counts, binding, batch identity ==
+  orbits                     211
+  applied_solutions          211
+  applied_with_body          211
+  deferred_drafts            2
+  draft_solutions_total      213
+  activation_batches         1
+  activation_batch_committed 1
+  activation_ledger_entries  422
+  orbits_bitmatch_solution   0
+  orbits_without_solution    0
+  self_orbits                0
+  non_star_parents           0
+  deferred_no_orbit          0
+  catalog_observations       7679
+  orbit_element_provenance   1704
+  orbit_scientific_warnings  22
+
+== [stage=moon-verify] K1007-013 moon population: read-only verify (no writes) ==
+kepler1007-moon-apply: VERIFY mode (read-only) on 'kepler1007'
+  generator_key=moon-populate algorithm_version=0.1.0 policy_version=k1007-moons-v1
+  seed=322947788855 config_identity=bff014d0a1ebd4ddfec80a313e07a268cf63c8692573d9d2f1febf88899039a1
+  planets=215 outcomes=215
+  decisions: moons_generated=144 zero_moons=43 skipped=28
+  total_moons=617
+    skip no_stable_slot: 24
+    skip parent_not_activated: 4
+  database baseline: moon bodies=0 entries=0 outcomes=0
+  batch_hash=a17bfaedfabb123e2e887652eac2bf8da17f8df40273cea2bc2e63a8c58a4a31
+verify complete; NO WRITES performed
+moon identity   : seed/config/policy/batch/decisions verified (read-only)
+
+== [stage=moon-apply] K1007-013 moon population: gated transactional apply ==
+kepler1007-moon-apply: APPLY mode (gated) on 'kepler1007'
+  generator_key=moon-populate algorithm_version=0.1.0 policy_version=k1007-moons-v1
+  seed=322947788855 config_identity=bff014d0a1ebd4ddfec80a313e07a268cf63c8692573d9d2f1febf88899039a1
+  planets=215 outcomes=215
+  decisions: moons_generated=144 zero_moons=43 skipped=28
+  total_moons=617
+    skip no_stable_slot: 24
+    skip parent_not_activated: 4
+  database baseline: moon bodies=0 entries=0 outcomes=0
+  batch_hash=a17bfaedfabb123e2e887652eac2bf8da17f8df40273cea2bc2e63a8c58a4a31
+kepler1007-moon-apply: apply status: committed
+  run_id=2
+  bodies written=617 orbits=617 provenance=617
+  entries written=617 outcomes written=215 warnings written=1959
+  idempotent skips: moons=0 outcomes=0
+batch committed to 'kepler1007'
+
+== [stage=verify-moons] post-moon golden counts, run identity, preservation ==
+  orbits_total               828
+  planet_orbits              211
+  moon_orbits                617
+  moon_bodies                617
+  moon_entries               617
+  moon_outcomes              215
+  moon_warnings              1959
+  outcomes_generated         144
+  outcomes_zero_moons        43
+  outcomes_skipped           28
+  moon_run_rows              1
+  moon_run_seed              322947788855
+  moon_run_status            completed
+  entries_config_drift       0
+  entries_policy_drift       0
+  moon_bodies_without_entry  0
+  moon_bodies_without_orbit  0
+  moon_parents_not_planets   0
+  planet_orbits_bitmatch     0
+  deferred_candidates_orbits 0
+  catalog_observations       7679
+  orbit_element_provenance   1704
+  orbit_scientific_warnings  22
+  schema_migrations          12
+
+== [stage=universe-expand] configured total is the 101-system development fixture; no synthetic rows ==
+target_system_count=101 systems_written=0
+
+== [stage=synthetic-populate] no synthetic systems configured; V2 stages have no eligible rows ==
+
+== [stage=asteroids] complete asteroid fields, pockets and mineable nodes through 101 ==
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=ca95bf04184a23db950193bcdd62cf2d5dcb52bae2751620dcd965e030341df1 first_ordinal=1 last_ordinal=64 requested_target=101 systems_evaluated=64 fields=62 pockets=266 nodes=2043 zero_or_deferred=29 batch_hash=32e83b067aafa372f332c6f4614e5970b466b91f33622a8fda303d4339eecfcd
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=ca95bf04184a23db950193bcdd62cf2d5dcb52bae2751620dcd965e030341df1 first_ordinal=1 last_ordinal=64 requested_target=101 systems_evaluated=64 fields=62 pockets=266 nodes=2043 zero_or_deferred=29 batch_hash=32e83b067aafa372f332c6f4614e5970b466b91f33622a8fda303d4339eecfcd
+status=committed completed_through=64 systems=64 fields=62 nodes=2043
+mode=preview config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=ca95bf04184a23db950193bcdd62cf2d5dcb52bae2751620dcd965e030341df1 first_ordinal=65 last_ordinal=101 requested_target=101 systems_evaluated=37 fields=46 pockets=216 nodes=1388 zero_or_deferred=15 batch_hash=8965b85e579b908de47e4b05c478c0a16b59bc379818e8f53609ec9c2b3241e4
+status=preview read_only=yes
+mode=apply config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d source_identity=ca95bf04184a23db950193bcdd62cf2d5dcb52bae2751620dcd965e030341df1 first_ordinal=65 last_ordinal=101 requested_target=101 systems_evaluated=37 fields=46 pockets=216 nodes=1388 zero_or_deferred=15 batch_hash=8965b85e579b908de47e4b05c478c0a16b59bc379818e8f53609ec9c2b3241e4
+status=committed completed_through=101 systems=37 fields=46 nodes=1388
+status=complete idempotent=yes completed_through=101 requested_target=101 config_identity=d5f0fda0869bcdbf731c1bb6bf4e609ff69c7c064caf41e43f562ecea04ec84d
+
+REBUILD OK: kepler1007 rebuilt from pinned inputs, replayed K1007-012 activation, K1007-013 moons, K1007-014B synthetic populations and K1007-014 asteroid completion in 23s (stage=asteroids complete)

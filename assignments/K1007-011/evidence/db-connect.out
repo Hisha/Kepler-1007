@@ -1,0 +1,5 @@
+Kepler-1007: database connectivity verified
+database=kepler1007
+tls_cipher_present=yes
+connection_close=ok
+host_shutdown=ok

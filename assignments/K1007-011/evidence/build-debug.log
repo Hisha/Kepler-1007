@@ -1,0 +1,17 @@
+[  1%] Built target kepler1007
+[  2%] Built target kepler1007-db-connect
+[  5%] Built target kepler1007-schema-migrate
+[  7%] Built target kepler_negative_host_failure
+[ 16%] Built target kepler1007-orbit-preview
+[ 27%] Built target kepler1007-catalog
+[ 39%] Built target kepler1007-orbit-apply
+[ 45%] Built target kepler1007-server
+[ 47%] Built target kepler_negative_database_configuration
+[ 53%] Built target kepler_validation_persistence
+[ 56%] Built target kepler_validation_orbit_rules
+[ 59%] Built target kepler_server_negative_startup
+[ 68%] Built target kepler_validation_catalog
+[ 73%] Built target kepler_validation_server
+[ 82%] Built target kepler_validation_generation
+[ 91%] Built target kepler_snapshot_generation_acceptance
+[100%] Built target kepler_orbit_preview_acceptance

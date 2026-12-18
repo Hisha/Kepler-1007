@@ -1,0 +1,9 @@
+usage: kepler1007-asteroids [options]
+  --target-system-count N   total systems to evaluate (default: V010 target)
+  --batch-size N            systems per transaction (default 64; max 4096)
+  --seed N                  deterministic asteroid seed
+  --policy-version TEXT     versioned asteroid policy identity
+  --apply                   apply one fresh preview batch
+  --approved-batch SHA256   required with --apply
+  --help                    show this help
+Default operation is read-only preview; only --apply writes.

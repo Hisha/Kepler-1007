@@ -337,6 +337,9 @@ int main() {
              kepler::server::QueryRow{int_val(989), int_val(295), txt("planet"),
                                       nul(), txt("Kepler-1007 b"), nul(),
                                       txt("unknown"), nul(), txt("unknown")}});
+        // orbits: empty before activation (K1007-012 live baseline); the
+        // loader tolerates zero active orbits.
+        source->expect("FROM orbits", {});
         return source;
     };
 
@@ -350,6 +353,7 @@ int main() {
             check_eq(report.counts.bodies, 2, "UNI-count-bodies");
             check_eq(report.counts.stars, 1, "UNI-count-stars");
             check_eq(report.counts.planets, 1, "UNI-count-planets");
+            check_eq(report.counts.orbits, 0, "UNI-count-orbits-zero");
 
             const auto* kepler =
                 universe.find_system_by_designation("Kepler-1007");
@@ -482,6 +486,34 @@ int main() {
         check(!report.success, "UNI-query-failure-rejected");
         check(report.error.find("connection lost") != std::string::npos,
               "UNI-query-failure-propagated");
+    }
+
+    // Production bounded-working-set path: every large table query carries
+    // the boundary derived from the last loaded system id.
+    {
+        FakeQuerySource source;
+        source.expect("FROM body_types", {{txt("star")}});
+        source.expect("FROM systems",
+                      {{int_val(1), txt("Kepler-1007"), nul(), int_val(1),
+                        txt("exact"), dbl(0.0), dbl(0.0), dbl(0.0)}});
+        source.expect("FROM celestial_bodies",
+                      {{int_val(1), int_val(1), txt("star"), nul(), nul(),
+                        nul(), txt("unknown"), nul(), txt("unknown")}});
+        source.expect("FROM orbits", {});
+        kepler::sim::Universe universe;
+        const auto report = kepler::server::load_universe(
+            source, universe, kepler::server::UniverseLoadOptions{1});
+        check(report.success && report.counts.systems == 1,
+              "UNI-bounded-working-set-loads");
+        const auto& issued = source.issued();
+        check(issued.size() == 4 && issued[1].find("LIMIT 1") != std::string::npos,
+              "UNI-bounded-systems-query");
+        check(issued.size() == 4 &&
+                  issued[2].find("WHERE system_id <= 1") != std::string::npos,
+              "UNI-bounded-bodies-query");
+        check(issued.size() == 4 &&
+                  issued[3].find("WHERE ob.system_id <= 1") != std::string::npos,
+              "UNI-bounded-orbits-query");
     }
 
     // ═══ START: startup validation ═════════════════════════════════════════
@@ -652,6 +684,8 @@ int main() {
             check(settings.database_host == "127.0.0.1", "CFG-default-host");
             check_eq(settings.database_port, 3306, "CFG-default-port");
             check_eq(settings.tick_rate_hz, 20, "CFG-default-tick-rate");
+            check_eq(settings.max_loaded_systems, 256,
+                     "CFG-default-max-loaded-systems");
             check(settings.credential_environment == "KEPLER_DB_PASSWORD",
                   "CFG-default-credential-env");
             check(!settings.bounded_ticks.has_value(),
@@ -692,6 +726,20 @@ int main() {
                    "simulation.tick_rate_hz=60\n");
         check(static_cast<bool>(load_from(&temp_file, nullptr)),
               "CFG-tick-rate-60-accepted");
+    }
+
+    // Bounded working-set configuration is independently validated.
+    {
+        write_conf("database.name=kepler1007\ndatabase.user=u\n"
+                   "database.ca_file=/tmp/ca.pem\n"
+                   "universe.max_loaded_systems=0\n");
+        check(!load_from(&temp_file, nullptr),
+              "CFG-max-loaded-systems-0-rejected");
+        write_conf("database.name=kepler1007\ndatabase.user=u\n"
+                   "database.ca_file=/tmp/ca.pem\n"
+                   "universe.max_loaded_systems=100000\n");
+        check(static_cast<bool>(load_from(&temp_file, nullptr)),
+              "CFG-max-loaded-systems-100000-accepted");
     }
 
     // Wrong database name rejected by the cross-validator.

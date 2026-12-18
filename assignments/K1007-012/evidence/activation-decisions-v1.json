@@ -1,0 +1,2367 @@
+{
+  "decisions_version": 1,
+  "assignment": "K1007-012",
+  "status": "APPROVED",
+  "authority": "Owner directive D-012-07 (2026-12-16): proceed under the approved Hybrid C policy (K1007-009) without individual approval for routine scientific-data decisions. Decision mapping D-012-08 (2026-12-16): 211 approve / 2 defer. Classification basis: evidence/review-manifest-v1.json (state_hash 433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9).",
+  "review_manifest": {
+    "path": "assignments/K1007-012/evidence/review-manifest-v1.json",
+    "sha256": "46819d6ea3a6cfce019613e94556a9f7b247a0288afff2308e2ce940c65fcab6",
+    "state_hash": "433ba8d3453f92cc3c534c93fc77a4aa9686b816517f99580e21c1b87a42d6c9"
+  },
+  "target_run": {
+    "generator_key": "universe-populate",
+    "generator_version": "0.1.0",
+    "seed": 20261215
+  },
+  "counts": {
+    "total": 213,
+    "approve": 211,
+    "defer": 2,
+    "reject": 0
+  },
+  "candidates": [
+    {
+      "solution_key": "pscomppars:k1007-004:11 Com b",
+      "subject_key": "11 Com b",
+      "expected_canonical_hash": "5dfe8a342cb3ebf03677a3d6de40b2a508fbf2fcf6ba94ccbff277aead15c61d",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:11 UMi b",
+      "subject_key": "11 UMi b",
+      "expected_canonical_hash": "1c65615e47f609c4af2ebf385ebe34795e5d096a795e6a68d6147164c8f51921",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:14 And b",
+      "subject_key": "14 And b",
+      "expected_canonical_hash": "d89273c0d643a8e16381b5cd932377f58cf3048e4abfe6efac62baea85ba6902",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:14 Her b",
+      "subject_key": "14 Her b",
+      "expected_canonical_hash": "d538c265f39c4213cbdb1abcde0e9e7fa94e3c468516301aeb93b9dedc711dc4",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:16 Cyg B b",
+      "subject_key": "16 Cyg B b",
+      "expected_canonical_hash": "94e43a9eb4fac48a0f6b6becf9aa213d79226dde94fc0e8ed313c6ee2e84032a",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:17 Sco b",
+      "subject_key": "17 Sco b",
+      "expected_canonical_hash": "e5a0a8d795fd022cef079875edd44556af7e77de85ea2f5f3eea96da73d8849f",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:18 Del b",
+      "subject_key": "18 Del b",
+      "expected_canonical_hash": "64e49ea540e83d331292499454300c236edd76a51bb5db5516aac3090ae18de6",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:1RXS J160929.1-210524 b",
+      "subject_key": "1RXS J160929.1-210524 b",
+      "expected_canonical_hash": "45d760b6e5549a9445cf6b219d5b1eab449e680c50c7c16ceb1d44e2004adbaa",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:24 Boo b",
+      "subject_key": "24 Boo b",
+      "expected_canonical_hash": "82ca5f2d8cb2b482f618a32535c6bc81c18a2be80e1048bbfe86119dc19ac7f0",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:24 Sex b",
+      "subject_key": "24 Sex b",
+      "expected_canonical_hash": "cb24e35617d50c365b5840e040daeca6fce96bbc74eb0ecad592ab1325fb3c48",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:24 Sex c",
+      "subject_key": "24 Sex c",
+      "expected_canonical_hash": "22b1ee0e9c7577cf91051fc9abc6958fe14c1769417138f696451de5bf31ed73",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2M0437 b",
+      "subject_key": "2M0437 b",
+      "expected_canonical_hash": "39e139dcf75298bc002ab83b46d4a5b10483daa76c983ba145979a9656066c97",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J01033563-5515561 AB b",
+      "subject_key": "2MASS J01033563-5515561 AB b",
+      "expected_canonical_hash": "8aaa5c24a9fffcfee8332a22ec1e0b21d7c2bd46b3a075704a06afc41368fd13",
+      "classification": "review_required",
+      "reason_codes": [
+        "BIND-CIRCUMBINARY-INCOMPLETE"
+      ],
+      "decision": "defer",
+      "decision_note": "Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J01225093-2439505 b",
+      "subject_key": "2MASS J01225093-2439505 b",
+      "expected_canonical_hash": "7a938b4d0527f58aecbb7a825a2cdcdc56e603c410acc2872ad86f3344c578ba",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J02192210-3925225 b",
+      "subject_key": "2MASS J02192210-3925225 b",
+      "expected_canonical_hash": "70583bf7ca4e7bf3619011fe26f437f23fecbfaae733edb18af10f69b2b64622",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J0249-0557 c",
+      "subject_key": "2MASS J0249-0557 c",
+      "expected_canonical_hash": "38a7cd33ba1952b3864990efae12ac016826c9fd53d4aab4e762d0387b461c5e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J03590986+2009361 b",
+      "subject_key": "2MASS J03590986+2009361 b",
+      "expected_canonical_hash": "d38ef7a4f29a47dd7857b237bebfe1029755f513a8c37dbba5eb0a73342ba7b5",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J04414489+2301513 b",
+      "subject_key": "2MASS J04414489+2301513 b",
+      "expected_canonical_hash": "3003fb8b0d39c7a0beaa17b8e973f0e7c25e3b0328bb1b9358db8f262634aa68",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J11550485-7919108 b",
+      "subject_key": "2MASS J11550485-7919108 b",
+      "expected_canonical_hash": "bb7d23c9f865aca605b5b3578baecc0029ee8f4cd41baa73e2724f4b405a856e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J12073346-3932539 b",
+      "subject_key": "2MASS J12073346-3932539 b",
+      "expected_canonical_hash": "129e31dd5c48f40add7ecace13da4bf9a49f287e3e0a95835c5bf16a10a0e465",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J19383260+4603591 b",
+      "subject_key": "2MASS J19383260+4603591 b",
+      "expected_canonical_hash": "aa51b710630ce2040ec0424d07515c1a6c3e9fa88827b1300dc30733458072d4",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J21252752-8138278 b",
+      "subject_key": "2MASS J21252752-8138278 b",
+      "expected_canonical_hash": "f867bade953d78963d7820fcd1f63d88f72a8bb8eb3e64dbe58f0da1f3608013",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J22362452+4751425 b",
+      "subject_key": "2MASS J22362452+4751425 b",
+      "expected_canonical_hash": "66b50b04a58ef1616aceed60fab5f5643cbe7386d52e0a4403a65444ae2906d9",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:2MASS J22501512+2325342 b",
+      "subject_key": "2MASS J22501512+2325342 b",
+      "expected_canonical_hash": "481f28de4174d22f0d200cb3c16e4ca10855f410f2c5c64e024e0fb0edc0594a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:4 UMa b",
+      "subject_key": "4 UMa b",
+      "expected_canonical_hash": "e76046cf67645510fbea2a2e86b3b2e13403e5954b6a25239f451657b3bcf739",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:47 UMa b",
+      "subject_key": "47 UMa b",
+      "expected_canonical_hash": "9f1a2dced3069d39b0ae1368b964900818417bd336864b85e836a7d60ff295d5",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:47 UMa c",
+      "subject_key": "47 UMa c",
+      "expected_canonical_hash": "ee4fd5ae31628ea96af449a0d6ba903bb27d6644017bda194e885b01392ba801",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:47 UMa d",
+      "subject_key": "47 UMa d",
+      "expected_canonical_hash": "5859a44c139a8291851f4e13765b931621dfaca234223a2fbec8a45c30f7a76e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:51 Eri b",
+      "subject_key": "51 Eri b",
+      "expected_canonical_hash": "12dc8f67636a52c1187992ee8f26ca3a29c942f8706d56ad19f002bf8b474346",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:51 Peg b",
+      "subject_key": "51 Peg b",
+      "expected_canonical_hash": "82b20f48b1acc2e17d745c87363b77dae6be84856d46e024674f6baf2647738f",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:55 Cnc B b",
+      "subject_key": "55 Cnc B b",
+      "expected_canonical_hash": "64a21aecd7c1af814b9491aef17cecf9c6727f8add1d1b96b898d7badddd8998",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:55 Cnc B c",
+      "subject_key": "55 Cnc B c",
+      "expected_canonical_hash": "5f903afd09a3d35fab90b62186e98ae84228da36dd31f86419709a16f7ae8413",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:6 Lyn b",
+      "subject_key": "6 Lyn b",
+      "expected_canonical_hash": "d980594711510b54f8988eedf4049222cbef51e9d1b3351f38e9a6e471354f1e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:61 Vir b",
+      "subject_key": "61 Vir b",
+      "expected_canonical_hash": "fb8bf864a22862be0bd65352c21b7bb8dcdba2bc1495ca2f21e60eb9269a6658",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:61 Vir c",
+      "subject_key": "61 Vir c",
+      "expected_canonical_hash": "f15cbca876362b893434ec234112f9f63ad9c405b96fde7606d7ca574f6d561a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:61 Vir d",
+      "subject_key": "61 Vir d",
+      "expected_canonical_hash": "80a8f370aefd172fd31a00f3b6fc2099355ff60e158d1417cfb35f6b2c952cba",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:7 CMa b",
+      "subject_key": "7 CMa b",
+      "expected_canonical_hash": "fa798a95cb3494cdc08d975fc818712dd57f1f192ec3464684ac4176a5324de0",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:7 CMa c",
+      "subject_key": "7 CMa c",
+      "expected_canonical_hash": "45e380f4be6cd870b5b5a00761809e56b073d5d75ae9c1498e22bb87b8a07eb7",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:70 Vir b",
+      "subject_key": "70 Vir b",
+      "expected_canonical_hash": "66d96db1449f17dda364d44b3e0510dc381e566d7e07c709fa467e3891483bb9",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:75 Cet b",
+      "subject_key": "75 Cet b",
+      "expected_canonical_hash": "c46e24282c0d549a077637e94097a598cc445e8c89ce6d05472ecb8d244b6e16",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:75 Cet c",
+      "subject_key": "75 Cet c",
+      "expected_canonical_hash": "1ed2ee5312db7506cb8adce9318d08a6dd58b5573cb7570bafade0845d07c0ce",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:8 UMi b",
+      "subject_key": "8 UMi b",
+      "expected_canonical_hash": "b41028745dfdf4c6350f22663453028423d56c89effc23a7339d1b231732f0b8",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:81 Cet b",
+      "subject_key": "81 Cet b",
+      "expected_canonical_hash": "0670ec9426a29fd89ec8ec081b756c68796d362e62236f86f63d5a0e2a886feb",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:91 Aqr b",
+      "subject_key": "91 Aqr b",
+      "expected_canonical_hash": "0ebad2313a96e8edabdfad1a2cbd35581232f20c6d253d8c6622195c6d299625",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:AB Aur b",
+      "subject_key": "AB Aur b",
+      "expected_canonical_hash": "64334831eb190b2a17326971237e992f11b72c13a259074dd9c2e889849b6f07",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:AB Pic b",
+      "subject_key": "AB Pic b",
+      "expected_canonical_hash": "8a140fb2766c324504203ab6824d9b2a78bcb7cf26023455b02dd3449e492b70",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:AF Lep b",
+      "subject_key": "AF Lep b",
+      "expected_canonical_hash": "98bdba4bf2ccf5cc306989613979b93d3e3aa65db3ee4c891e23a8d6ae20afaf",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:AT2021ueyL b",
+      "subject_key": "AT2021ueyL b",
+      "expected_canonical_hash": "9e87966f240fb0044cc5183ca9b0607f8ae3e34208d621ef7e45a4bafb9030f1",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+03 2562 b",
+      "subject_key": "BD+03 2562 b",
+      "expected_canonical_hash": "b9bd511e4430b659aecacaee63d26bbba31b5f8049646b1b8ae8c8d25b8eeaad",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+05 4868 A b",
+      "subject_key": "BD+05 4868 A b",
+      "expected_canonical_hash": "6de81c7157d483e806ec4aa30b5ccfa1a93942654b6321b103e9ff6578425ec3",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+14 4559 b",
+      "subject_key": "BD+14 4559 b",
+      "expected_canonical_hash": "84f118ca317d0fdd83e013a7b28d73317b01e530281e1d2978897161267153b6",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+15 2375 b",
+      "subject_key": "BD+15 2375 b",
+      "expected_canonical_hash": "71b6dd74295f8c05a1fa2cfdb3a91a18af6ec46288bdadde53db6b6b352746c7",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W06-LOW-QUALITY-TPERI"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W06-LOW-QUALITY-TPERI. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+15 2940 b",
+      "subject_key": "BD+15 2940 b",
+      "expected_canonical_hash": "c77d7bb9624649244c373b8a27d2d30f4e64eb5af979d16e48946446bf8f009e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+20 2457 b",
+      "subject_key": "BD+20 2457 b",
+      "expected_canonical_hash": "140037a3ddbe2bcecd895b57faa702015fa35c6f8fdac6c0b95b1fad2f337337",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+20 2457 c",
+      "subject_key": "BD+20 2457 c",
+      "expected_canonical_hash": "a259b31c9a3bff5412ca66553a54a73caa737478f823f55635744984d355b4ec",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+20 274 b",
+      "subject_key": "BD+20 274 b",
+      "expected_canonical_hash": "fbe95e49a7d4292f8ed36c879f76e528fad734ffbe5e4fb04c69eb82e8ccdd07",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+20 594 b",
+      "subject_key": "BD+20 594 b",
+      "expected_canonical_hash": "28644af410748f312fee7768247a00ff83cf6ad8ade9669d494e47cf152b3823",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+37 3172 b",
+      "subject_key": "BD+37 3172 b",
+      "expected_canonical_hash": "e82168e2d8b218bf276ae9d7e527e2ff961329772de60c524ef51d71025201ff",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+42 2315 b",
+      "subject_key": "BD+42 2315 b",
+      "expected_canonical_hash": "3d7ef0bf7a82c35a15b62f2015f458ab88ad7a7da11a63f0a251f8d57362cee6",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+45 564 b",
+      "subject_key": "BD+45 564 b",
+      "expected_canonical_hash": "78af27d3903100039b829b460a3dd8140513a5ed6dd322a567b2459f3574554b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+48 738 b",
+      "subject_key": "BD+48 738 b",
+      "expected_canonical_hash": "88f0877505089dca409f884a9d6c3828acd60332ec52e148939f566bc8b73b66",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+48 740 b",
+      "subject_key": "BD+48 740 b",
+      "expected_canonical_hash": "237edb5d85e4ec097f346d57debd200d523f00664bf7b64c7eb59cefc8bc760b",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+49 828 b",
+      "subject_key": "BD+49 828 b",
+      "expected_canonical_hash": "f410dbd21c9b225eee343e5d9eaed060108eba96d1a13b9d266160d841d8228c",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+55 362 b",
+      "subject_key": "BD+55 362 b",
+      "expected_canonical_hash": "b9c94392d840ab34d56d28aacf49cfe4807de1b292dd23ad7bf01a7c495432ac",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+60 1417 b",
+      "subject_key": "BD+60 1417 b",
+      "expected_canonical_hash": "be234614899ecb98d51f6825a72f64159db0ffd84f83668bbd5354369a9283ce",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD+63 1405 b",
+      "subject_key": "BD+63 1405 b",
+      "expected_canonical_hash": "eaedc6884ced8f9943980c8d1392e1458147b4ff543eff522f51bddd69c7a891",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-06 1339 b",
+      "subject_key": "BD-06 1339 b",
+      "expected_canonical_hash": "ff9fea375d324182c701a60e097320e0382c5ac883dbb01896738ca0a1360a1d",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-06 1339 c",
+      "subject_key": "BD-06 1339 c",
+      "expected_canonical_hash": "af3d0e2ebf811440e76f600f4ee593254e2c437935c9866904899468a488879f",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-10 3166 b",
+      "subject_key": "BD-10 3166 b",
+      "expected_canonical_hash": "687d8bb2b168930b0b86ffbc1fd7d42ab0b2c6c579555c082e669bb1ccd8c81a",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-UNRESOLVED"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-UNRESOLVED. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-11 4672 b",
+      "subject_key": "BD-11 4672 b",
+      "expected_canonical_hash": "360c32c72d4e8439d5934f0799cd9d690ad193108f166153cd556af458c058fc",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-11 4672 c",
+      "subject_key": "BD-11 4672 c",
+      "expected_canonical_hash": "19e167aab429324565580a084b22781939bbc5eb767d5ecb400855550bf37960",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-13 2130 b",
+      "subject_key": "BD-13 2130 b",
+      "expected_canonical_hash": "392affb1c4d56a22232873efdc53330b5d21875713a5aa90886cbc7c3c27cc60",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-14 3065 b",
+      "subject_key": "BD-14 3065 b",
+      "expected_canonical_hash": "64f6ba6955615bff56fa3f87fed7da9ee0a4cbb15b72fcb30ae5756c1480bf13",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-BINARY-HOST"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-BINARY-HOST. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BD-17 63 b",
+      "subject_key": "BD-17 63 b",
+      "expected_canonical_hash": "ec2d07002ca9ac63de5d243223a0915269b418f9bd3ee42dde023e346229b504",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BEBOP-3 b",
+      "subject_key": "BEBOP-3 b",
+      "expected_canonical_hash": "fed2fba3f82c2fd7849329138469a413e26f3a4e9250303a944bbfb3ff18556b",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-BINARY-HOST"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-BINARY-HOST. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:BEBOP-4 AB b",
+      "subject_key": "BEBOP-4 AB b",
+      "expected_canonical_hash": "3aaad54773b034e5aba4fd0ccffc68dd19c36610673312605e745cc52b29f3d1",
+      "classification": "review_required",
+      "reason_codes": [
+        "BIND-CIRCUMBINARY-INCOMPLETE"
+      ],
+      "decision": "defer",
+      "decision_note": "Deferred under D-012-08: blocker BIND-CIRCUMBINARY-INCOMPLETE - subject is a circumbinary (AB) planet but binds only to a single-star system; no barycenter mapping exists (REQ-012-005: no body/parent invention). Solution remains draft; no database change."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Barnard b",
+      "subject_key": "Barnard b",
+      "expected_canonical_hash": "ace1ef5a7538044f4bcdad3ac050ba5ec1fde1d06c17f4e8d5205805e5b93a71",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Barnard c",
+      "subject_key": "Barnard c",
+      "expected_canonical_hash": "3c5b9faf0f8eb16f4f2d961a8c9fbba41f33800216f30fc4f33ab9cfaedf159e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Barnard d",
+      "subject_key": "Barnard d",
+      "expected_canonical_hash": "9cb3903a91cb752b5f0a2db2c97f1a8068ab4b309e800d1c5e2cc6e8ea045bcf",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Barnard e",
+      "subject_key": "Barnard e",
+      "expected_canonical_hash": "fcb317beff2a0e86a972fd2cabac0e6b97534f258e06506e881b97cf8ff200da",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:CD Cet b",
+      "subject_key": "CD Cet b",
+      "expected_canonical_hash": "21a61e0ed1008dc2b1edc7124319614da9a74c7ff7925f71c30c54e5da38912c",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:CD-35 2722 B b",
+      "subject_key": "CD-35 2722 B b",
+      "expected_canonical_hash": "12d5db77aa9856f7a7ef84591127fd3f475d622943136f5483f8f02a585de81a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:CFBDSIR J145829+101343 b",
+      "subject_key": "CFBDSIR J145829+101343 b",
+      "expected_canonical_hash": "59aecd2f833ced9f151f771527a1b9d4776af69e80054acb4dba198f31a6ea6f",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-WITHIN-UNCERTAINTY"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-WITHIN-UNCERTAINTY. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:GJ 508.2 b",
+      "subject_key": "GJ 508.2 b",
+      "expected_canonical_hash": "ba9d4097cdf156aeec72c671b5f3b376fd45dcd4c589610bfd60a22a480276fb",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 10180 c",
+      "subject_key": "HD 10180 c",
+      "expected_canonical_hash": "7cecc92fc6776b5d5c018846cf58535a266881686870f66abc7309f4e954e23d",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 10180 d",
+      "subject_key": "HD 10180 d",
+      "expected_canonical_hash": "b1d982622a4db91d60fcea6b273a6acf94c7930c7b47b3df8d71aa2212007ed0",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 10180 e",
+      "subject_key": "HD 10180 e",
+      "expected_canonical_hash": "fc966d5f58460b801895467e3b681f2e0572b38c32e4b3d3dc6b90b05f515d46",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 10180 f",
+      "subject_key": "HD 10180 f",
+      "expected_canonical_hash": "ef078e3b17bf338310b7e6b4594a1030f9fabd33a2a99e6ca5873d25197df059",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 10180 g",
+      "subject_key": "HD 10180 g",
+      "expected_canonical_hash": "aba33289c3f0e486bb4569944f05642938d424859df33bf8db9682ed18f6d830",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 10180 h",
+      "subject_key": "HD 10180 h",
+      "expected_canonical_hash": "0a756dad81dab6d1ba371a169f73ce08ee1ebcd9105d2831acdf6b048daf4b3a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 108236 b",
+      "subject_key": "HD 108236 b",
+      "expected_canonical_hash": "c451f785d361a30e06860a9efaf8899318623d061a09b15c8c24a9a511b3919f",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 108236 c",
+      "subject_key": "HD 108236 c",
+      "expected_canonical_hash": "506f6a93e6a07ee08b4cd5e7a86b05ca2bbc7b7b265480f0e093aac80ee59154",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 108236 e",
+      "subject_key": "HD 108236 e",
+      "expected_canonical_hash": "88f3ad2e284f712598e3697cbe176edbbc82676d4c2d1062ee9f0673f43043dd",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 108236 f",
+      "subject_key": "HD 108236 f",
+      "expected_canonical_hash": "631dd1f1b848506ef34fbcad4d0b0bde999d05061ac48e00c4d82deb9b8621e6",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 125595 b",
+      "subject_key": "HD 125595 b",
+      "expected_canonical_hash": "39837ae84edbf824910a3cbc0dbfcfca437918c6986cc64f0b02a71ab740a366",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 134606 b",
+      "subject_key": "HD 134606 b",
+      "expected_canonical_hash": "456a720cfb3340ce77a7a557ed5b744701e0932daa48d0a6451bd6c9b1aa4699",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 134606 c",
+      "subject_key": "HD 134606 c",
+      "expected_canonical_hash": "8c36b80150a23d4ffd469da9474031beb2d20c8dbfb73b65ec61a5921db228a4",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 134606 d",
+      "subject_key": "HD 134606 d",
+      "expected_canonical_hash": "1673485f7d03f64eb612a28cd69b8eca26388cb91afd896dbe925c6e2a7715f7",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 134606 e",
+      "subject_key": "HD 134606 e",
+      "expected_canonical_hash": "dc7940b9b58d788524755f802a0053eb0d3e9023c8af4fd958d0b89215be1b50",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 134606 f",
+      "subject_key": "HD 134606 f",
+      "expected_canonical_hash": "b6030068bb196219e8f8f736eaa05e87ff98bc78128b0ce8ff1a9c2718a1f436",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 145675 c",
+      "subject_key": "HD 145675 c",
+      "expected_canonical_hash": "660cf5b9a24478178f4e4d2a227cf9328176d8a967b3ca120307c83be8f31178",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 158259 b",
+      "subject_key": "HD 158259 b",
+      "expected_canonical_hash": "530a1f4716ec68e842cd654344db61dd29139de29228a0882c2a332e19c84ad1",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 158259 c",
+      "subject_key": "HD 158259 c",
+      "expected_canonical_hash": "b16016b408228b8fa7ddfd08e5f1165e7a4a0f25d9f2b18833ff43634f9f270b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 158259 d",
+      "subject_key": "HD 158259 d",
+      "expected_canonical_hash": "6106a148a8409058d3a0598533942391c4b051f92b98ad1be3e8a73e83f77e53",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 158259 e",
+      "subject_key": "HD 158259 e",
+      "expected_canonical_hash": "c8d997f35f58f54606810019eb3afc6e68f23e4e0f2b6292f7173ab56070e102",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 158259 f",
+      "subject_key": "HD 158259 f",
+      "expected_canonical_hash": "564b23c9b0ea378ab265b9515a9de805e991e3fa53b94da3066c74014855b865",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 160691 b",
+      "subject_key": "HD 160691 b",
+      "expected_canonical_hash": "18c2cc50238e6525ddeef6c5228f42edf1f7b606f6bc9a943b9e4a57e5b42f96",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 160691 c",
+      "subject_key": "HD 160691 c",
+      "expected_canonical_hash": "00af50c52b4ee0097f9fae96beacdb94c7e7c0484c9103a3be4750048936b7ac",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 160691 d",
+      "subject_key": "HD 160691 d",
+      "expected_canonical_hash": "a1411ba0c61be8300143456f72722b0bb923c525a729eb6a514d01c676d01ab3",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 160691 e",
+      "subject_key": "HD 160691 e",
+      "expected_canonical_hash": "321d2e33f507e213d7e539febc59a9eebf94ed8c644f0d6ac1030c02a2162081",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 175607 b",
+      "subject_key": "HD 175607 b",
+      "expected_canonical_hash": "a2a14027cc9f731dc85c278115bde36d8919167540b791bb3ed1e08f7013acc8",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 176986 b",
+      "subject_key": "HD 176986 b",
+      "expected_canonical_hash": "df683fe2b06bf83e1655cf6323b3968ef28774a4c06655290c6d9caf94bd7c7a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 176986 c",
+      "subject_key": "HD 176986 c",
+      "expected_canonical_hash": "92fbbc0f96573fc4d090116417d621a5c3c9816b0235608bfd9e8fead3040bdc",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 176986 d",
+      "subject_key": "HD 176986 d",
+      "expected_canonical_hash": "22fc0d53bce8977ee6572fbb91ca8a17d4007c76df050ec731201c1816c76f55",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 179079 b",
+      "subject_key": "HD 179079 b",
+      "expected_canonical_hash": "e84599cb5c7f628c0b03dc96052e6e9f90fc4931924b960a513f197ad4e49361",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 181433 b",
+      "subject_key": "HD 181433 b",
+      "expected_canonical_hash": "b43424ca755a59d00e2bb753f81065133b39be507ad03743bf61c7c33dc0ffba",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 181433 c",
+      "subject_key": "HD 181433 c",
+      "expected_canonical_hash": "40a5538704d531d0ced40016d90473a341841c3da4006c8e586b2587d6c33552",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 181433 d",
+      "subject_key": "HD 181433 d",
+      "expected_canonical_hash": "7bc55c38484296faa75ca31565bdf5025ee292dc59d82aeab10e90cc381a0c43",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 191939 b",
+      "subject_key": "HD 191939 b",
+      "expected_canonical_hash": "cf478760fb8d4320f5025369f53331503a36a7027eff09866daba9638d39f6d6",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 191939 c",
+      "subject_key": "HD 191939 c",
+      "expected_canonical_hash": "93c9aab4333a6b22c119eae5440bf79801a361316757dab37b8498fcbee7fdf0",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 191939 d",
+      "subject_key": "HD 191939 d",
+      "expected_canonical_hash": "237430a81570d9da5b0df90ddf236e79300dc481b8952be78c04560030d1cf42",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 191939 e",
+      "subject_key": "HD 191939 e",
+      "expected_canonical_hash": "96ed0975a26141f83c46ce99ac297a76a82b7fff958084af22711a6cb3eee58b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 191939 f",
+      "subject_key": "HD 191939 f",
+      "expected_canonical_hash": "45d0928482b025bca6275532dcefd75ccdc4b485b9a34777760c66f00c84fdd0",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 191939 g",
+      "subject_key": "HD 191939 g",
+      "expected_canonical_hash": "648854da3b9b594be5c85dc454819bdad1b514f18a59ee7ea429f4b55f8c9c9e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 202696 b",
+      "subject_key": "HD 202696 b",
+      "expected_canonical_hash": "c2b9edb91a039eba0623acb39b4bd5e2fadf24bce540fd9d2636bdbdbb0971bb",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 202696 c",
+      "subject_key": "HD 202696 c",
+      "expected_canonical_hash": "b36863dcde361089881075f84fd38541c0b70cdbc1fa84f69d290f96cf96003b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 215152 b",
+      "subject_key": "HD 215152 b",
+      "expected_canonical_hash": "3f119b0b69a79098452dfd951af8821530ae7ff33a2f6c564779121a1d74c536",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 215152 c",
+      "subject_key": "HD 215152 c",
+      "expected_canonical_hash": "d85bfa277cd29eb3d8b1588cb4ef09fafc51387379689c1af083b4fdba5e5133",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 215152 d",
+      "subject_key": "HD 215152 d",
+      "expected_canonical_hash": "1be6f3dc8d683a3a9349589707a2d3dcc2115ffa82baea5c2bd0ee157d384202",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 215152 e",
+      "subject_key": "HD 215152 e",
+      "expected_canonical_hash": "731fdbf7868d4d6abb15409ae0e4fd319dee4e709b6d80d9bef7c42a90fe9af2",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 23472 b",
+      "subject_key": "HD 23472 b",
+      "expected_canonical_hash": "96732e0d6962461293a8626d8e7c43860175923476f97c66f683cc767701b882",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 23472 c",
+      "subject_key": "HD 23472 c",
+      "expected_canonical_hash": "9df2768eddea041be7c3982227a1e487143706e90e8abd6e0dcf83c896fd599e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 23472 d",
+      "subject_key": "HD 23472 d",
+      "expected_canonical_hash": "84c308d86f1f66ec7f405f6b095ab2ae7a58be46a09ffc5ebb9a35fc431d761e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 23472 e",
+      "subject_key": "HD 23472 e",
+      "expected_canonical_hash": "c928c9bb78507e78704879b4d3cb162a5751851321e9e74362f9f596692f90e7",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 23472 f",
+      "subject_key": "HD 23472 f",
+      "expected_canonical_hash": "0a8bca86b2d592d3a01a42b2caa2840f6f801033e71b6a087c8ab45a29e8d5f9",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 40307 b",
+      "subject_key": "HD 40307 b",
+      "expected_canonical_hash": "f22aa7a39187a2f1b09c15823d54c76ae1221dc37ca9ef531a04cd056e2ab370",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 40307 c",
+      "subject_key": "HD 40307 c",
+      "expected_canonical_hash": "36c95f1e2c3ce5cf626256ab481ce969ffa839100d5a108ca08b618dd3cf7cc5",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 40307 d",
+      "subject_key": "HD 40307 d",
+      "expected_canonical_hash": "37cae135785f3caa50ead60024d315e8b9db8ee155726230bb895d736496ddaf",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 40307 f",
+      "subject_key": "HD 40307 f",
+      "expected_canonical_hash": "5fd482fc0fc15f3d339be8de3c766b35d5dcf62ae78061c4c1da8dae30d1dd21",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HD 40307 g",
+      "subject_key": "HD 40307 g",
+      "expected_canonical_hash": "76ab9674e3c14a9649a737966d2ab0a88077a4cc051e65f12d0a362101806874",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HIP 41378 b",
+      "subject_key": "HIP 41378 b",
+      "expected_canonical_hash": "abdd8a34347e47570d139b6200e0876255b033b453169a346ed6bd2f096f62b6",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HIP 41378 c",
+      "subject_key": "HIP 41378 c",
+      "expected_canonical_hash": "f5888495f9d57fb040b5c1c6c0a8c57752c598e0f9cacc267416f3e133e405d2",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HIP 41378 d",
+      "subject_key": "HIP 41378 d",
+      "expected_canonical_hash": "78f8ac6fe524574d002dd05ccad2050fabee9743447550b36b9a757dece15056",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HIP 41378 e",
+      "subject_key": "HIP 41378 e",
+      "expected_canonical_hash": "5553a1acc46e1a3f1f5fcd0098cc701a4e247d09e9b4237da9122cc69ec19078",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HIP 41378 f",
+      "subject_key": "HIP 41378 f",
+      "expected_canonical_hash": "9f6e3fcd943f7fe0497195f779ac2610b2a293c5dcef8c2367714d31397ca508",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:HIP 41378 g",
+      "subject_key": "HIP 41378 g",
+      "expected_canonical_hash": "2aa863bbcd603615cae09944cf120d79f932fcfa2f91285b7269e84909495414",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-138 b",
+      "subject_key": "K2-138 b",
+      "expected_canonical_hash": "a5bfda280205ec5d1486cc51f80d2e6082c960ad267fd8999005376514d5ae2b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-138 c",
+      "subject_key": "K2-138 c",
+      "expected_canonical_hash": "1eb1d7f014d6d430583f5118fcb4f958d1eea43dcbc4a25f98dc5a5aab76930d",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-138 d",
+      "subject_key": "K2-138 d",
+      "expected_canonical_hash": "5e85c5e2ea2ea5e3234e70c7712f29a52916e39d8ab803b3c0eb31faf9aa6d64",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-138 e",
+      "subject_key": "K2-138 e",
+      "expected_canonical_hash": "ee28fde4dfc750acf612c90b3d11995e1f9d0a70456fb333256ac8d8cad629ff",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-138 f",
+      "subject_key": "K2-138 f",
+      "expected_canonical_hash": "90018a914c5b85f3f3ab32c911a165cf985fb26ff5edc98a601db7f064717312",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-138 g",
+      "subject_key": "K2-138 g",
+      "expected_canonical_hash": "625cd406a48b27f76ef52013f001208a2a2e8ff12e7b7db45566e2364bef3283",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-268 b",
+      "subject_key": "K2-268 b",
+      "expected_canonical_hash": "c6e8e3859feb546b0eae3dc42c96bb885834a964e4068aabb5e98292f58be3d8",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-268 c",
+      "subject_key": "K2-268 c",
+      "expected_canonical_hash": "99cce593ce8c9a4128be037900a6094f2971eb1a28aeb774339ef77e950b7b01",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-268 d",
+      "subject_key": "K2-268 d",
+      "expected_canonical_hash": "3c2935887d65257256ff7f4ca7eeec2415f0afd57b83836859d0a5e9520b4cee",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-268 e",
+      "subject_key": "K2-268 e",
+      "expected_canonical_hash": "501aedd077ae1780b2d545d75fc3513c77369c3d5da61f382fb5b3630f4fcc0b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-268 f",
+      "subject_key": "K2-268 f",
+      "expected_canonical_hash": "e15f10735192e22cc621acf3e3c48ced055fe1873730ddfc71435df6dc6c4bda",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-384 b",
+      "subject_key": "K2-384 b",
+      "expected_canonical_hash": "51812602186ff59926b4a7e8a49223a606b43a1669b81686ec9a40fa5d95c3e7",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-384 c",
+      "subject_key": "K2-384 c",
+      "expected_canonical_hash": "78b682325ce3ae97df0cb4035c2d3cc8b83e70946bee8a7c618200a3a8b74329",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-384 d",
+      "subject_key": "K2-384 d",
+      "expected_canonical_hash": "a74a2837e0d0206be1399ed8bc45c240f56772d7b3bb86679fbd6bb79ea16b48",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-384 e",
+      "subject_key": "K2-384 e",
+      "expected_canonical_hash": "ce7e065dfa899309ebd243824317c4391070690236c23b66065ebd7c5e2b1072",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:K2-384 f",
+      "subject_key": "K2-384 f",
+      "expected_canonical_hash": "ffc964d26e1ea779897c7bd3e16650bcb059c2633cb200c6df55ed1a70d861cb",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-1007 b",
+      "subject_key": "Kepler-1007 b",
+      "expected_canonical_hash": "ce0e7b2d150f4a4e6c400933f68602a1bee9c471c88e23d2b3f6252068fd2059",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-MIXED-SOURCE"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-MIXED-SOURCE. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-102 b",
+      "subject_key": "Kepler-102 b",
+      "expected_canonical_hash": "4384aa8a674264fa01a1b7aeb7c4119f51f873f9464fefaec9fc1acf1b9f66bc",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-102 c",
+      "subject_key": "Kepler-102 c",
+      "expected_canonical_hash": "1a028453faafe9a5b9561a76fecabc04bfef7f78ce54c7980048a704bc6877eb",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-102 d",
+      "subject_key": "Kepler-102 d",
+      "expected_canonical_hash": "9ebd18923ceb1c87be66d5825894f957aac33edbd1681f8f517dda71958749f1",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-102 e",
+      "subject_key": "Kepler-102 e",
+      "expected_canonical_hash": "9f4a0cece00926e4fabf14c2fc1d6568104236a88935271095931580137ab2de",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-102 f",
+      "subject_key": "Kepler-102 f",
+      "expected_canonical_hash": "4a667a5ec4620ea8943be44a0cb2a8af4f249ad9d6d18e7099db92c612946a38",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-11 b",
+      "subject_key": "Kepler-11 b",
+      "expected_canonical_hash": "4b4b3d2fd775652d00ed7186d219679ad8d6d7b3be44c193b4636a57935efe90",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-11 c",
+      "subject_key": "Kepler-11 c",
+      "expected_canonical_hash": "19703a18e8763bdaa69cf75d1eb064c2e8057d038105ae787036124283e4c16b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-11 d",
+      "subject_key": "Kepler-11 d",
+      "expected_canonical_hash": "7e2ba7130cba1a3d70496d16070ede722a14eaf16a8cdfba40f4aa8137038706",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-11 e",
+      "subject_key": "Kepler-11 e",
+      "expected_canonical_hash": "3851c341135a2dfa8eb09bce69716ea282c5cf0b312e6958212ac057734f6b7e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-11 f",
+      "subject_key": "Kepler-11 f",
+      "expected_canonical_hash": "aa4958ed79d9665e98578d7b4982516d2b0ecd11954a22cafb72772a2e71d33b",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-11 g",
+      "subject_key": "Kepler-11 g",
+      "expected_canonical_hash": "769ed048fabdf425eae72b18a78285fecbaa338909ab0aab36032dee1e4e1b05",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-169 b",
+      "subject_key": "Kepler-169 b",
+      "expected_canonical_hash": "7ee1e3e7a56424680c1e53f44c90567a87edc7caec5258523a0ee8253c1f6f05",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-169 c",
+      "subject_key": "Kepler-169 c",
+      "expected_canonical_hash": "6b4e17c351ddbd12b423d6841c13244e51ad2d56d6b6bf0b28617098491bc232",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-169 d",
+      "subject_key": "Kepler-169 d",
+      "expected_canonical_hash": "673362292e08c31340f7a3ecf82a123636ab84360fb52f178234e25061533d79",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-169 e",
+      "subject_key": "Kepler-169 e",
+      "expected_canonical_hash": "9b4de13acf7f0a18d0567431a695c2b32876ba8505bd5532a0fdd630c1c68ab4",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-169 f",
+      "subject_key": "Kepler-169 f",
+      "expected_canonical_hash": "61f2ae9f5d18fafdff87e4584680f2d2fd37a4d66eca25215222f12347575389",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-292 b",
+      "subject_key": "Kepler-292 b",
+      "expected_canonical_hash": "e523270405eaa44920f5b6457dd64c4f64f456bbbec5a0ed6d74468bdf177bd8",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-292 c",
+      "subject_key": "Kepler-292 c",
+      "expected_canonical_hash": "2181e9c4e1dfdaf80f2ab5d751b874c923ad636a02bfb706ca1dc1440da56555",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-292 d",
+      "subject_key": "Kepler-292 d",
+      "expected_canonical_hash": "13b51925b85f33f46dae6c9d6033f8e7bc6ee599f3ac39bb504e7b8baa25015a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-292 e",
+      "subject_key": "Kepler-292 e",
+      "expected_canonical_hash": "fbbb70517197e326faa459b0c44818979cb42b97b2b9bc0c99aadf5b6e007de1",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-292 f",
+      "subject_key": "Kepler-292 f",
+      "expected_canonical_hash": "8a3609100a7a07e69925fa0341901601656d0848bf02dc00788235833d70cbf3",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-32 b",
+      "subject_key": "Kepler-32 b",
+      "expected_canonical_hash": "7ffb5e78177f8d59ff9da0ba37f630170c9e5e8aeeffc037a3d267c3d63d2d03",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-UNRESOLVED"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-UNRESOLVED. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-32 c",
+      "subject_key": "Kepler-32 c",
+      "expected_canonical_hash": "82ea40db1b6b21d8371d60a3bc492d1bd7de310b320c88e73177c60ffad7f0ae",
+      "classification": "review_required",
+      "reason_codes": [
+        "WARN-W01-UNRESOLVED"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08 with recorded caveat: WARN-W01-UNRESOLVED. Scientific warnings are preserved untouched in orbit_scientific_warnings; activation neither suppresses nor alters them. Policy basis: K1007-009 Hybrid C (documented warnings are not exclusion)."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-32 d",
+      "subject_key": "Kepler-32 d",
+      "expected_canonical_hash": "4d8cb0b34e8145e119dfa420cfa5a104582870622465b8f416cb7a2aac98c025",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-32 e",
+      "subject_key": "Kepler-32 e",
+      "expected_canonical_hash": "81520bec520744225884ba22cb5d26e875700ed7975f0065bcda631058c87b9c",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-32 f",
+      "subject_key": "Kepler-32 f",
+      "expected_canonical_hash": "276f865d350868d550f1db900dd7cbb02830178fbb8a45e337576e6f42aabf6a",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-33 b",
+      "subject_key": "Kepler-33 b",
+      "expected_canonical_hash": "a1b1d1a3dcd249c5be4c326aaeeda76bdcd4fba483a9b68e6fd06c9f93995e5d",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-33 c",
+      "subject_key": "Kepler-33 c",
+      "expected_canonical_hash": "151eea46cabc7d26c62963ff282a960a41548739e7e633d4cec497b9c6d529f8",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-33 d",
+      "subject_key": "Kepler-33 d",
+      "expected_canonical_hash": "924e6d70635bc2c227b661d1d096d161a25fa6d1cfc9f4631e0681543b4046b2",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-33 e",
+      "subject_key": "Kepler-33 e",
+      "expected_canonical_hash": "6c25145625a4b3d3f41c4770baa082e165be7cb5e8ad27d197f2b707e2d15622",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-33 f",
+      "subject_key": "Kepler-33 f",
+      "expected_canonical_hash": "f403078798e6412c7523c0579fdb49316814d1f43972ac3522a1a861268455e9",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-451 c",
+      "subject_key": "Kepler-451 c",
+      "expected_canonical_hash": "38903db6003479105978c15ccb7a75c5bc078f86777c4d67d301cc4eef774fbd",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-451 d",
+      "subject_key": "Kepler-451 d",
+      "expected_canonical_hash": "4705a1f892679750b74b2b8c0b6989570d44ffdbf5e27f4d736dd83e319f03f0",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-62 b",
+      "subject_key": "Kepler-62 b",
+      "expected_canonical_hash": "33f740a89527edd50ffb24f553bf2310ca6c9b7e9adb47d715b6c680574b2103",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-62 c",
+      "subject_key": "Kepler-62 c",
+      "expected_canonical_hash": "85b557c28cd0d16938bf470504366e23e82f96d1f4476f8ceb180b49b213a958",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-62 d",
+      "subject_key": "Kepler-62 d",
+      "expected_canonical_hash": "820fa867b1adcb0d480080f2676680bc0a1f1f7b73886260269060cd9980b639",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-62 e",
+      "subject_key": "Kepler-62 e",
+      "expected_canonical_hash": "88490e1e88eaedd76b3c12a0c0bc12ddfc5c49b8a2a695a602dfad8f5f93b992",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:Kepler-62 f",
+      "subject_key": "Kepler-62 f",
+      "expected_canonical_hash": "e8416ef2901da72340a57d1daf5b76a2124e6ed61125f68909dc044e5f1a4e97",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:L 98-59 b",
+      "subject_key": "L 98-59 b",
+      "expected_canonical_hash": "53ad6730a0e10d1138e83c60a3d00e29e94b2ee3d44d33f062decd8c7afc9bb4",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:L 98-59 c",
+      "subject_key": "L 98-59 c",
+      "expected_canonical_hash": "b3c09ad5f757f3fb2de7fecaa3afe9ade80848867bc269f562da1d6d0d6aaaa5",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:L 98-59 d",
+      "subject_key": "L 98-59 d",
+      "expected_canonical_hash": "d6eb13f47610302fdaac9a8b3905346c68b9649204ea2cd3e4b9ebc6fa784f31",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:L 98-59 e",
+      "subject_key": "L 98-59 e",
+      "expected_canonical_hash": "cc23a0669bbdab1c485d1d9091efd93bc13727630aa6b3b8702aa3afb7ace76e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:L 98-59 f",
+      "subject_key": "L 98-59 f",
+      "expected_canonical_hash": "f2d65f963f781f9e5301f394006eb2f4fc4373f48edb3513e2158fdb856123e1",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1136 b",
+      "subject_key": "TOI-1136 b",
+      "expected_canonical_hash": "5dff08cb792bd94e1bab26b9b5da8a33b5a4436a23042ffc673c4d41bf6dd582",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1136 c",
+      "subject_key": "TOI-1136 c",
+      "expected_canonical_hash": "20b1da15ea4b79f05365edbf15eeb4e0bd994ee159bd6c9b2c71919d3307596c",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1136 d",
+      "subject_key": "TOI-1136 d",
+      "expected_canonical_hash": "a358f418c83788f64891f0c6a59af57b24e6acb36a14e75f7838c88fee0def93",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1136 e",
+      "subject_key": "TOI-1136 e",
+      "expected_canonical_hash": "b2c6928a9cca7bef020387f208111dd879b4239e53710f624a08068d687c35f3",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1136 f",
+      "subject_key": "TOI-1136 f",
+      "expected_canonical_hash": "b0f392fef4dc073e40dd3f3d805ce2b8bcae5fe2311daa70e84b75b1035aa02e",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1136 g",
+      "subject_key": "TOI-1136 g",
+      "expected_canonical_hash": "29027b278b60a72f77cb8638ab56e11cb89de567fe0965a2d3f96ea04a4bf777",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    },
+    {
+      "solution_key": "pscomppars:k1007-004:TOI-1233.01",
+      "subject_key": "TOI-1233.01",
+      "expected_canonical_hash": "e1e393d39220f1f0b6b85a5ddae72107afc0f8aeffc634819db5c668ab9fabc1",
+      "classification": "activatable",
+      "reason_codes": [
+        "EL-OK"
+      ],
+      "decision": "approve",
+      "decision_note": "Approved under D-012-08: scientifically eligible (EL-OK) under the approved Hybrid C policy (K1007-009); P1_derived draft with a complete element set."
+    }
+  ]
+}

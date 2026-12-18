@@ -1,0 +1,176 @@
+snapshot: total planet rows=6477, distinct hostnames=4868
+selected systems=101, selected planet rows=215
+
+=== SELECTED-SUBSET planet column availability (of 215 rows) ===
+pl_orbper        present= 197  missing=  18
+pl_orbsmax       present= 198  missing=  17
+pl_orbeccen      present= 178  missing=  37
+pl_orbtper       present=  77  missing= 138
+pl_orbincl       present= 117  missing=  98
+pl_rade          present= 188  missing=  27
+pl_bmasse        present= 215  missing=   0
+pl_eqt           present= 200  missing=  15
+pl_controv_flag  present= 215  missing=   0
+
+=== orbital-element completeness patterns (selected subset) ===
+  86  pl_orbper+pl_orbsmax+pl_orbeccen+pl_orbincl
+  47  pl_orbper+pl_orbsmax+pl_orbeccen+pl_orbtper
+  26  pl_orbper+pl_orbsmax+pl_orbeccen+pl_orbtper+pl_orbincl
+  17  pl_orbsmax
+  14  pl_orbper+pl_orbsmax+pl_orbeccen
+  13  pl_orbper
+   5  pl_orbper+pl_orbsmax
+   2  pl_orbper+pl_orbeccen+pl_orbtper
+   1  pl_orbsmax+pl_orbeccen+pl_orbincl
+   1  pl_orbper+pl_orbsmax+pl_orbtper+pl_orbincl
+   1  pl_orbper+pl_orbeccen+pl_orbtper+pl_orbincl
+   1  pl_orbper+pl_orbeccen+pl_orbincl
+   1  pl_orbper+pl_orbsmax+pl_orbincl
+
+=== derivation feasibility (selected subset) ===
+period_without_a             17
+a_without_period             18
+neither_period_nor_a          0
+ecc_known                   178
+ecc_missing                  37
+mass_no_radius               27
+radius_no_mass                0
+neither_mass_nor_radius       0
+
+=== host-star parameter availability (distinct hostnames, all 4868) ===
+st_teff      hosts_with_value=4569 / 4868
+st_mass      hosts_with_value=4860 / 4868
+st_rad       hosts_with_value=4551 / 4868
+st_lum       hosts_with_value=4553 / 4868
+st_met       hosts_with_value=4226 / 4868
+st_spectype  hosts_with_value=1714 / 4868
+
+=== multi-star among selected ===
+selected systems with sy_snum>=2: 15
+tier counts: {'reserved': 1, 'A': 10, 'D': 60, 'C': 10, 'B': 20}
+
+sy_pnum vs actual row-count mismatches: 1
+  55 Cnc B: sy_pnum=7 rows=2
+selected hosts=101, planet rows=215
+
+=== star parameter availability among the 101 selected hosts ===
+st_teff       99/101  missing: ['2MASS J01033563-5515561 A', '2MASS J11011926-7732383']
+st_mass       99/101  missing: ['2MASS J11011926-7732383', '2MASS J16262785-2625152']
+st_rad        96/101  missing: ['2MASS J01033563-5515561 A', '2MASS J11011926-7732383', '2MASS J16262785-2625152', 'AT2021ueyL', 'CFBDSIR J145829+101343']
+st_lum        96/101  missing: ['2MASS J01033563-5515561 A', '2MASS J11011926-7732383', '2MASS J16262785-2625152', 'AT2021ueyL', 'CFBDSIR J145829+101343']
+st_met        82/101  missing: ['1RXS J160929.1-210524', '2MASS J01033563-5515561 A', '2MASS J01225093-2439505', '2MASS J02192210-3925225', '2MASS J0249-0557 A', '2MASS J03590986+2009361', '2MASS J04414489+2301513', '2MASS J11011926-7732383', '2MASS J11550485-7919108', '2MASS J12073346-3932539', '2MASS J16262785-2625152', '2MASS J21252752-8138278', '2MASS J22362452+4751425', '2MASS J22501512+2325342', 'AB Aur', 'AT2021ueyL', 'BD+60 1417', 'CFBDSIR J145829+101343', 'HD 158259']
+st_spectype   81/101  missing: ['Kepler-1007', '2MASS J03590986+2009361', '2MASS J11011926-7732383', '2MASS J11550485-7919108', '2MASS J19383260+4603591', '2MASS J21252752-8138278', 'AB Aur', 'BD+03 2562', 'BD+37 3172', 'BD+42 2315', 'BD-14 3065 A', 'BEBOP-3', 'CFBDSIR J145829+101343', 'K2-268', 'Kepler-102', 'Kepler-11', 'Kepler-169', 'Kepler-292', 'Kepler-33', 'TOI-1136']
+
+=== derivation feasibility conditioned on host st_mass (selected) ===
+period known, a missing: 17; host st_mass available: 17
+   HD 158259 b              P=2.17800000000 st_mass=1.080000
+   HD 158259 c              P=3.43200000000 st_mass=1.080000
+   HD 158259 d              P=5.19808140000 st_mass=1.080000
+   HD 158259 e              P=7.95100000000 st_mass=1.080000
+   HD 158259 f              P=12.02800000000 st_mass=1.080000
+   HD 175607 b              P=29.01000000000 st_mass=0.710000
+   HIP 41378 g              P=63.19000000000 st_mass=1.220000
+   K2-268 d                 P=4.52859800000 st_mass=0.840000
+   K2-268 e                 P=6.13124300000 st_mass=0.840000
+   K2-268 f                 P=26.27057000000 st_mass=0.840000
+   K2-384 b                 P=2.23152700000 st_mass=0.330000
+   K2-384 c                 P=4.19476600000 st_mass=0.330000
+   K2-384 d                 P=6.67958200000 st_mass=0.330000
+   K2-384 e                 P=9.71504300000 st_mass=0.330000
+   K2-384 f                 P=13.62749000000 st_mass=0.330000
+   Kepler-451 c             P=1460.00000000000 st_mass=0.480000
+   Kepler-451 d             P=43.00000000000 st_mass=0.480000
+a known, period missing: 18; host st_mass available: 16
+   1RXS J160929.1-210524 b  a=330.0000000000 AU  st_mass=0.850000
+   2M0437 b                 a=118.0000000000 AU  st_mass=0.170000
+   2MASS J01033563-5515561 AB b a=84.0000000000 AU  st_mass=0.190000
+   2MASS J01225093-2439505 b a=52.0000000000 AU  st_mass=0.400000
+   2MASS J02192210-3925225 b a=156.0000000000 AU  st_mass=0.108000
+   2MASS J0249-0557 c       a=1950.0000000000 AU  st_mass=0.046000
+   2MASS J03590986+2009361 b a=572.0000000000 AU  st_mass=0.264996
+   2MASS J04414489+2301513 b a=15.0000000000 AU  st_mass=0.019000
+   2MASS J11011926-7732383 b a=266.0000000000 AU  st_mass=MISSING
+   2MASS J11550485-7919108 b a=587.0000000000 AU  st_mass=0.588460
+   2MASS J12073346-3932539 b a=46.0000000000 AU  st_mass=0.188001
+   2MASS J21252752-8138278 b a=7493.0000000000 AU  st_mass=0.643977
+   2MASS J22362452+4751425 b a=230.0000000000 AU  st_mass=0.600000
+   2MASS J22501512+2325342 b a=518.0000000000 AU  st_mass=0.433173
+   AB Aur b                 a=93.9000000000 AU  st_mass=2.400000
+   AB Pic b                 a=260.0000000000 AU  st_mass=0.900000
+   BD+60 1417 b             a=1662.0000000000 AU  st_mass=1.000000
+   KOINTREAU-4 b            a=182.0000000000 AU  st_mass=MISSING
+
+=== discovery methods among selected planets ===
+   Radial Velocity              107
+   Transit                      83
+   Imaging                      21
+   Eclipse Timing Variations    3
+   Microlensing                 1
+
+=== Kepler-1007 rows ===
+   hostname             = Kepler-1007
+   pl_name              = Kepler-1007 b
+   disc_year            = 2016
+   discoverymethod      = Transit
+   disc_facility        = Kepler
+   sy_snum              = 1
+   sy_pnum              = 1
+   ra                   = 295.9065297
+   dec                  = 45.8090893
+   sy_dist              = 365.00000000
+   sy_disterr1          = 17.69000000
+   sy_disterr2          = -18.88600000
+   sy_plx               = 2.1649228
+   sy_plxerr1           = 0.2884004
+   sy_plxerr2           = -0.2884004
+   st_teff              = 4587.00
+   st_tefferr1          = 88.05
+   st_tefferr2          = -98.48
+   st_mass              = 0.730000
+   st_masserr1          = 0.032000
+   st_masserr2          = -0.039000
+   st_rad               = 0.700000
+   st_raderr1           = 0.028000
+   st_raderr2           = -0.031000
+   st_lum               = -0.56838
+   st_lumerr1           = 0.10292
+   st_lumerr2           = -0.13515
+   st_met               = 0.0300
+   st_meterr1           = 0.1520
+   st_meterr2           = -0.1600
+   pl_orbper            = 5.18500207300
+   pl_orbpererr1        = 0.00000932500
+   pl_orbpererr2        = -0.00000932500
+   pl_orbsmax           = 0.0480000000
+   pl_orbeccen          = 0.000000
+   pl_orbincl           = 89.94000
+   pl_rade              = 1.44000000
+   pl_radeerr1          = 0.07000000
+   pl_radeerr2          = -0.07000000
+   pl_bmasse            = 2.67000000
+   pl_eqt               = 652.00
+   pl_controv_flag      = 0
+   ra_reflink           = <a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>
+   sy_dist_reflink      = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   sy_plx_reflink       = <a refstr=GAIA_COLLABORATION_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...616A...1G/abstract target=ref>Gaia DR2</a>
+   st_teff_reflink      = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   st_mass_reflink      = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   st_rad_reflink       = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   st_lum_reflink       = <a refstr=GAIA_COLLABORATION_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...616A...1G/abstract target=ref>Gaia DR2</a>
+   st_met_reflink       = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   pl_orbper_reflink    = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   pl_orbsmax_reflink   = <a refstr=Q1_Q17_DR25_KOI_TABLE href=https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html target=ref>Q1-Q17 DR25 KOI Table</a>
+   pl_orbeccen_reflink  = <a refstr=Q1_Q17_DR25_KOI_TABLE href=https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html target=ref>Q1-Q17 DR25 KOI Table</a>
+   pl_orbincl_reflink   = <a refstr=Q1_Q17_DR25_KOI_TABLE href=https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html target=ref>Q1-Q17 DR25 KOI Table</a>
+   pl_rade_reflink      = <a refstr=MORTON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016ApJ...822...86M/abstract target=ref>Morton et al. 2016</a>
+   pl_bmasse_reflink    = <a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>
+   pl_eqt_reflink       = <a refstr=Q1_Q17_DR25_KOI_TABLE href=https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html target=ref>Q1-Q17 DR25 KOI Table</a>
+
+=== planets missing eccentricity (selected) — sample ===
+   count=37; ['1RXS J160929.1-210524 b', '2M0437 b', '2MASS J01033563-5515561 AB b', '2MASS J01225093-2439505 b', '2MASS J02192210-3925225 b', '2MASS J0249-0557 c', '2MASS J03590986+2009361 b', '2MASS J04414489+2301513 b', '2MASS J11011926-7732383 b', '2MASS J11550485-7919108 b', '2MASS J12073346-3932539 b', '2MASS J21252752-8138278 b']
+
+=== planets missing inclination (selected) — count & sample ===
+   count=98; ['11 Com b', '11 UMi b', '14 And b', '16 Cyg B b', '17 Sco b', '18 Del b', '1RXS J160929.1-210524 b', '24 Boo b', '24 Sex b', '24 Sex c', '2M0437 b', '2MASS J01033563-5515561 AB b']
+
+=== planets missing radius (selected) ===
+   count=27; ['51 Eri b', 'BD+05 4868 A b', 'BD-06 1339 b', 'BEBOP-4 AB b', 'GJ 508.2 b', 'HD 10180 c', 'HD 10180 d', 'HD 10180 g', 'HD 125595 b', 'HD 160691 b', 'HD 160691 c', 'HD 160691 e', 'HD 175607 b', 'HD 176986 b', 'HD 176986 c', 'HD 179079 b', 'HD 181433 b', 'HD 181433 c', 'HD 202696 b', 'HD 202696 c', 'HD 215152 b', 'HD 215152 c', 'HD 215152 d', 'HD 215152 e', 'HD 40307 b', 'HD 40307 c', 'HD 40307 d']

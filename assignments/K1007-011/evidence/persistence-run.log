@@ -1,0 +1,54 @@
+== [stage=identity] target verification ==
+server=11.8.6-MariaDB-5ubuntu0.1 from Ubuntu user=kepler1007_app@127.0.0.1 db=kepler1007
+
+== [stage=pre-state] full state capture ==
+tables: 19
+
+== [stage=R037] preview: zero database access ==
+PASS R037a preview without any DB env                     rc=0; 'NO DATABASE ACCESSED'; batch identity reproduced
+  manifest_hash: ef2c9f63f59c81fd929d2156edbf88198ba9b2b54ed52eb570b87e55f210d3bf
+  batch_hash: bbf4fdda32c7f4dcf38e21c62f9db4be4d00a5201e3124c5d455f630234c9e4a
+PASS R037b preview with dead DB port (127.0.0.1:33999)    rc=0; no connection attempted
+
+== [stage=R038] apply gate (before any database access) ==
+PASS R038a --apply without --approved-batch               rc=6; matched 'APPLY REFUSED before any database access'
+PASS R038b --apply with wrong approved batch              rc=6; matched 'apply refused: approved batch identity does not match'
+
+== [stage=R042] drift refusal (truncated snapshot, tampered metadata) ==
+PASS R042a truncated snapshot                             rc=3; matched 'snapshot identity mismatch'
+PASS R042b tampered metadata constructed                  retrieved_utc replaced
+PASS R042c tampered catalog_version drifts batch identity preview batch 6433db663b424c53... != approved
+PASS R042d tampered metadata + approved batch refused     rc=6; matched 'apply refused: approved batch identity does not match'
+PASS R038/R042 refused ops left zero writes               batches/entries/solutions = 1/2040/213
+
+== [stage=R041] idempotent re-apply (committed batch) ==
+PASS R041a re-apply exits 0 + committed                   rc=0; matched 'batch committed'
+  kepler1007-orbit-apply: apply status: committed
+  ledger entries written: 0
+  targets skipped (idempotent): 2040
+PASS R041b status committed                               
+PASS R041c written=0                                      
+PASS R041d skipped=2040                                   
+PASS R041e re-apply left byte-identical state             all counts + digests unchanged
+
+== [stage=R043] conflict: manual row alteration locks the row ==
+target row: solution_id=1 subject=11 Com b
+PASS R043a re-apply after manual alteration refused       rc=6; matched 'conflicts: recorded canonical_hash=ffff'
+  solutions: 213 (P3_deferred: 0)
+  kepler1007-orbit-apply: apply status: conflict
+  conflict: solution '11 Com b' conflicts: recorded canonical_hash=ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, computed=5dfe8a342cb3ebf03677a3d6de40b2a508fbf2fcf6ba94ccbff277aead15c61d (lifecycle 'reviewed'); rows are never overwritten — owner review required
+PASS R043b row locked byte-identical (never overwritten)  apply left the manually altered row untouched
+PASS R043c refused apply wrote nothing                    entries/solutions/committed-batches = 2040/213/1
+PASS R043d golden row restored byte-identically           
+
+== [stage=R044/R045] protected tables and engine write-target audit ==
+PASS R044 orbits table untouched                          count=0
+PASS R044 celestial_bodies untouched                      count=316
+engine write targets: catalog_eligibility generation_runs orbit_apply_batches orbit_apply_entries orbit_element_provenance orbit_scientific_warnings orbit_solutions other 
+PASS R044 audit: no protected table in write targets      statement whitelist holds
+
+== [stage=post-state] final state comparison ==
+PASS R045 zero net state change (incl. catalog_observations) before/after byte-identical
+
+PERSISTENCE SUMMARY: 22 passed, 0 failed
+PERSISTENCE OK

@@ -107,6 +107,19 @@ framework::Status build_server_config_schema(
         if (auto status = add_field(schema, std::move(tick_rate)); !status) return status;
     }
     {
+        FieldSpec max_loaded;
+        max_loaded.key = "universe.max_loaded_systems";
+        max_loaded.type = ValueType::UInt64;
+        max_loaded.default_value = Value{std::uint64_t{256}};
+        max_loaded.numeric.unsigned_min = 1;
+        max_loaded.numeric.unsigned_max = 100000;
+        max_loaded.constraint_label =
+            "universe.max_loaded_systems must be between 1 and 100000";
+        if (auto status = add_field(schema, std::move(max_loaded)); !status) {
+            return status;
+        }
+    }
+    {
         FieldSpec bounded_ticks;
         bounded_ticks.key = "simulation.bounded_ticks";
         bounded_ticks.type = ValueType::UInt64;
@@ -184,6 +197,14 @@ bool extract_server_settings(
         return false;
     }
     settings.tick_rate_hz = static_cast<std::uint32_t>(tick_rate);
+
+    std::uint64_t max_loaded = 0;
+    if (!require_uint("universe.max_loaded_systems", max_loaded) ||
+        max_loaded < 1 || max_loaded > 100000) {
+        error_out = "configuration: universe.max_loaded_systems is out of range";
+        return false;
+    }
+    settings.max_loaded_systems = static_cast<std::uint32_t>(max_loaded);
 
     if (const auto* bounded = configuration.get_uint64("simulation.bounded_ticks");
         bounded != nullptr) {

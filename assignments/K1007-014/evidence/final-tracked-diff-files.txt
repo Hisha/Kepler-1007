@@ -1,0 +1,16 @@
+AGENTS.md
+CMakeLists.txt
+src/CMakeLists.txt
+src/catalog/importer.hpp
+src/catalog/sdk_connection.cpp
+src/server/example-server.conf
+src/server/server_application.cpp
+src/server/server_config.cpp
+src/server/server_config.hpp
+src/server/universe_loader.cpp
+src/server/universe_loader.hpp
+src/sim/universe.hpp
+tests/CMakeLists.txt
+tests/test_orbit_rules.cpp
+tests/test_schema_live.cpp
+tests/test_server_core.cpp

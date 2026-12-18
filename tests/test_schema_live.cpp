@@ -457,7 +457,7 @@ bool load_game_constant(IConnection& connection, const std::string& key,
 // ── Section: migrations (P1, P2, P11; N19/N20 covered deterministically) ────
 
 bool section_migrations(IConnection& connection) {
-    std::cout << "[migrations] applying V001–V003\n";
+    std::cout << "[migrations] applying V001–V012\n";
     LiveMigrationConnection adapter(connection);
     const std::string migrations_dir = KEPLER_MIGRATIONS_DIR;
 
@@ -466,23 +466,31 @@ bool section_migrations(IConnection& connection) {
               "P1: migrations apply cleanly: " + first.error);
     const std::size_t total = first.applied_versions.size() +
                               first.skipped_versions.size();
-    CHECK_MSG(total == 3, "P1: all three versions accounted for");
+    // K1007-014: the schema now spans V001–V012.
+    CHECK_MSG(total == 11, "P1: all eleven versions accounted for");
 
-    // History: exactly three rows with the expected names and checksums.
+    // History: exactly eleven rows with the expected names and checksums.
     std::vector<MigrationHistoryRow> history;
     std::string error;
     CHECK_MSG(adapter.load_history(history, error),
               "P1: history loads: " + error);
-    CHECK_MSG(history.size() == 3, "P1: schema_migrations has 3 rows, got " +
-                                       std::to_string(history.size()));
+    CHECK_MSG(history.size() == 12, "P1: schema_migrations has 12 rows, got " +
+                                        std::to_string(history.size()));
     const char* expected_names[] = {"foundation", "bodies_and_orbits_core",
-                                    "provenance_and_clock"};
-    for (std::size_t i = 0; i < history.size() && i < 3; ++i) {
+                                    "provenance_and_clock", "orbit_solutions",
+                                    "orbit_element_provenance",
+                                    "orbit_scientific_warnings",
+                                    "catalog_eligibility",
+                                    "orbit_apply_ledger",
+                                     "moon_population", "universe_expansion",
+                                     "synthetic_population"};
+    for (std::size_t i = 0; i < history.size() && i < 11; ++i) {
         std::string checksum;
         std::string hash_error;
         const std::filesystem::path path =
             std::filesystem::path(migrations_dir) /
-            ("V00" + std::to_string(i + 1) + "__" + expected_names[i] +
+             ((i + 1 < 10 ? "V00" : "V0") + std::to_string(i + 1) +
+             "__" + expected_names[i] +
              ".sql");
         const bool hashed = sha256_file_hex(path.string(), checksum, hash_error);
         CHECK_MSG(hashed && history[i].checksum_hex == checksum,
@@ -500,7 +508,7 @@ bool section_migrations(IConnection& connection) {
     const std::uint64_t body_types =
         query_count(connection, "SELECT COUNT(*) FROM body_types", {},
                     count_error);
-    CHECK_MSG(constants == 12, "P11: 12 game constants seeded, got " +
+    CHECK_MSG(constants == 14, "P11: 14 game constants seeded, got " +
                                    std::to_string(constants));
     CHECK_MSG(body_types == 5, "P11: 5 body types seeded, got " +
                                    std::to_string(body_types));
@@ -509,8 +517,8 @@ bool section_migrations(IConnection& connection) {
     const auto rerun = run_migrations(adapter, migrations_dir, "live-test");
     CHECK_MSG(rerun.status == MigrationRunStatus::Success &&
                   rerun.applied_versions.empty() &&
-                  rerun.skipped_versions.size() == 3,
-              "P2: re-run skips all three: applied=" +
+                   rerun.skipped_versions.size() == 12,
+              "P2: re-run skips all eleven: applied=" +
                   std::to_string(rerun.applied_versions.size()) +
                   " skipped=" + std::to_string(rerun.skipped_versions.size()));
     const std::uint64_t constants_after =
@@ -2594,9 +2602,11 @@ bool section_cleanup(IConnection& connection) {
         {"SELECT COUNT(*) FROM catalog_sources WHERE source_key LIKE "
          "'K1007-TEST-%'", 0},
         {"SELECT COUNT(*) FROM simulation_clock WHERE clock_id = 1", 0},
-        {"SELECT COUNT(*) FROM game_constants", 12},
+        {"SELECT COUNT(*) FROM game_constants", 14},
         {"SELECT COUNT(*) FROM body_types", 5},
-        {"SELECT COUNT(*) FROM schema_migrations", 3},
+        // K1007-013: V001–V009 (additive update; the
+        // migration history is global and the test never writes it).
+        {"SELECT COUNT(*) FROM schema_migrations", 12},
     };
     for (const auto& [sql, count] : expected) {
         const std::uint64_t actual = query_count(connection, sql, {}, error);

@@ -1,0 +1,43 @@
+run
+asteroid-field-populate	1.0.0	k1007-asteroid-fields-v1	5418164810345693523	1101	1101	completed
+outcomes
+observed	fields_generated	-	57
+observed	zero_fields	zero_fields	25
+observed	deferred	binary_orbit_missing	13
+observed	deferred	host_mass_unavailable	2
+observed	deferred	invalid_orbit_input	4
+synthetic	fields_generated	-	677
+synthetic	fields_generated	field_envelope_overlap	5
+synthetic	fields_generated	planet_or_stellar_clearance	20
+synthetic	fields_generated	unstable_zone_clearance	1
+synthetic	zero_fields	zero_fields	296
+synthetic	deferred	unstable_zone_empty	1
+host_modes
+single_star	1505
+binary_s_type	101
+binary_p_type	92
+resources
+silicate	2037	13768	317037.53267399286	31501440.762676563	99597442.63189869
+metallic_iron_nickel	1733	12173	321220.43001020176	31914415.150719192	98749275.56455319
+carbonaceous	1241	8774	283183.70613833185	31446451.311516635	98789165.68801011
+water_ice	1771	12078	276512.3782079412	32128377.793800667	99663852.47017986
+rare_metal_trace	589	4238	317249.09712014085	33061787.46458374	96074188.4414096
+batch_summary
+18	13	64	1101	1698	7371	51031
+table_storage
+asteroid_fields	2637824	458752
+asteroid_field_properties	16384	0
+asteroid_generation_batches	16384	16384
+asteroid_generation_runs	16384	32768
+asteroid_mineable_nodes	47792128	19005440
+asteroid_node_runtime_state	4734976	1589248
+asteroid_resource_pockets	8929280	655360
+asteroid_system_completions	2637824	294912
+EXPLAIN_node_lookup
+1	SIMPLE	asteroid_mineable_nodes	const	uq_asteroid_node_run_key	uq_asteroid_node_run_key	266	const,const	1	Using index
+EXPLAIN_host_lookup
+1	PRIMARY	celestial_bodies	const	PRIMARY	PRIMARY	8	const	1	Using where
+2	UNCACHEABLE SUBQUERY	asteroid_mineable_nodes	const	uq_asteroid_node_run_key	uq_asteroid_node_run_key	266	const,const	1	
+EXPLAIN_orbit_lookup
+1	PRIMARY	orbits	const	uq_orbits_body	uq_orbits_body	8	const	1	Using where
+2	UNCACHEABLE SUBQUERY	asteroid_mineable_nodes	const	uq_asteroid_node_run_key	uq_asteroid_node_run_key	266	const,const	1	

@@ -1,0 +1,4 @@
+wrong-seed CLI exit=5; refused before write
+kepler1007-asteroids: approved batch hash does not match the fresh preview
+wrong-policy CLI exit=5; refused before write
+kepler1007-asteroids: orphan asteroid generation_runs row is not adoptable

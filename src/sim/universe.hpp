@@ -38,6 +38,26 @@ struct SystemInfo final {
     std::optional<double> position_z_m;
 };
 
+// One ACTIVE orbit (`orbits`, V003), attached to the orbiting body by the
+// loader (K1007-012 Phase 3). Units are the schema storage units: angles in
+// degrees, distances in meters, mu in m^3/s^2, epoch in game-time
+// microseconds. parent_body_id names the orbital focus; the loader validates
+// the reference (loaded body), same-system membership, no self-orbit, and
+// chain acyclicity before attaching. An absent orbit means the body has no
+// active orbit row (zero/partial activation is a valid state — the loader
+// never activates anything itself).
+struct OrbitInfo final {
+    std::uint64_t parent_body_id{0};
+    double semi_major_axis_m{0.0};
+    double eccentricity{0.0};
+    double inclination_deg{0.0};
+    double lon_asc_node_deg{0.0};
+    double arg_periapsis_deg{0.0};
+    double mean_anomaly_at_epoch_deg{0.0};
+    std::int64_t epoch_game_us{0};
+    double mu_m3_s2{0.0};
+};
+
 struct BodyInfo final {
     std::uint64_t body_id{0};
     std::uint64_t system_id{0};
@@ -48,6 +68,7 @@ struct BodyInfo final {
     std::string mass_quality;
     std::optional<double> radius_m;
     std::string radius_quality;
+    std::optional<OrbitInfo> orbit; // active orbit, if one was loaded
 };
 
 struct UniverseCounts final {
@@ -55,6 +76,7 @@ struct UniverseCounts final {
     std::size_t bodies{0};
     std::size_t stars{0};
     std::size_t planets{0};
+    std::size_t orbits{0}; // bodies with an active orbit attached
 };
 
 // Read-only in-memory universe with stable lookups. All indices are built by
@@ -84,6 +106,19 @@ public:
         }
         body_index_.emplace(body.body_id, bodies_.size());
         bodies_.push_back(body);
+        return true;
+    }
+
+    // Attaches an active orbit to an already-loaded body (loader phase for
+    // the `orbits` table). Returns false when the body is unknown or the
+    // body already carries an orbit (defensive contract; the loader
+    // rejects both before calling). Does not build indices.
+    bool set_orbit(std::uint64_t body_id, const OrbitInfo& orbit) {
+        const auto it = body_index_.find(body_id);
+        if (it == body_index_.end() || bodies_[it->second].orbit.has_value()) {
+            return false;
+        }
+        bodies_[it->second].orbit = orbit;
         return true;
     }
 
@@ -161,6 +196,9 @@ public:
                 ++result.stars;
             } else if (body.type_key == "planet") {
                 ++result.planets;
+            }
+            if (body.orbit.has_value()) {
+                ++result.orbits;
             }
         }
         return result;

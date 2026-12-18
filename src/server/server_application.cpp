@@ -84,7 +84,9 @@ framework::Status KeplerServerModule::run_startup_pipeline() {
     }
 
     // 3. Load the read-only universe (SELECT-only; no writes, R-005-10).
-    const auto load = load_universe(source, universe_);
+    const auto load = load_universe(
+        source, universe_,
+        UniverseLoadOptions{static_cast<std::size_t>(settings_.max_loaded_systems)});
     if (!load.success) {
         return fail("startup: " + load.error);
     }
@@ -136,6 +138,8 @@ void KeplerServerModule::print_startup_summary() const {
     std::cout << "kepler1007-server: universe loaded (systems="
               << counts.systems << ", bodies=" << counts.bodies
               << ", stars=" << counts.stars << ", planets=" << counts.planets
+              << ", orbits=" << counts.orbits
+              << ", max_loaded_systems=" << settings_.max_loaded_systems
               << ", tick_rate_hz=" << settings_.tick_rate_hz
               << (settings_.bounded_ticks.has_value()
                       ? ", bounded_ticks=" + std::to_string(*settings_.bounded_ticks)

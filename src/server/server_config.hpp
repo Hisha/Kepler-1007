@@ -54,6 +54,7 @@ struct ServerSettings final {
     std::string credential_environment; // variable NAME only
     std::uint32_t tick_rate_hz{20};
     std::optional<std::uint64_t> bounded_ticks; // nullopt = unbounded
+    std::uint32_t max_loaded_systems{256};
 };
 
 // Extracts validated settings. Returns false with an actionable message

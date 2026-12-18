@@ -1,0 +1,3 @@
+command: build/release/src/kepler1007-asteroids --apply
+exit: 2
+stderr: --apply requires --approved-batch from a fresh preview

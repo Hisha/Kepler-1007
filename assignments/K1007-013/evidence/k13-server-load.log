@@ -1,0 +1,5 @@
+kepler1007-server: universe loaded (systems=101, bodies=933, stars=101, planets=215, orbits=828, tick_rate_hz=20, bounded_ticks=5)
+kepler1007-server: Kepler-1007 accessible (system_id=1)
+kepler1007-server: Kepler-1007 b accessible (body_id=2)
+kepler1007-server: startup complete
+kepler1007-server: final stats (ticks=5, simulated_time_ms=250, step_ms=50, skipped_ticks=0)

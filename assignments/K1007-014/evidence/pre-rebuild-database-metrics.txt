@@ -1,0 +1,90 @@
+outcomes_by_source
+observed	fields_generated	-	57
+observed	zero_fields	zero_fields	25
+observed	deferred	binary_orbit_missing	13
+observed	deferred	host_mass_unavailable	2
+observed	deferred	invalid_orbit_input	4
+synthetic	fields_generated	-	677
+synthetic	fields_generated	field_envelope_overlap	5
+synthetic	fields_generated	planet_or_stellar_clearance	20
+synthetic	fields_generated	unstable_zone_clearance	1
+synthetic	zero_fields	zero_fields	296
+synthetic	deferred	unstable_zone_empty	1
+field_host_modes
+single_star	1505
+binary_s_type	101
+binary_p_type	92
+field_count_per_system_distribution
+0	341
+1	316
+2	205
+3	116
+4	56
+5	35
+6	15
+7	9
+8	2
+9	4
+10	2
+nodes_per_field_distribution
+10	37
+11	39
+12	42
+13	35
+14	50
+15	58
+16	34
+17	44
+18	36
+19	30
+20	42
+21	41
+22	40
+23	40
+24	45
+25	38
+26	47
+27	46
+28	42
+29	38
+30	59
+31	42
+32	37
+33	39
+34	48
+35	31
+36	36
+37	49
+38	31
+39	37
+40	50
+41	39
+42	42
+43	36
+44	40
+45	52
+46	37
+47	33
+48	48
+49	38
+50	50
+pockets_per_field_distribution
+1	225
+2	227
+3	232
+4	228
+5	203
+6	206
+7	183
+8	194
+run_batches
+18	13	64	1101	1698	7371	51031
+asteroid_table_storage_bytes
+asteroid_fields	2637824	442368
+asteroid_field_properties	16384	0
+asteroid_generation_batches	16384	16384
+asteroid_generation_runs	16384	32768
+asteroid_mineable_nodes	43597824	19005440
+asteroid_node_runtime_state	4734976	1589248
+asteroid_resource_pockets	7880704	589824
+asteroid_system_completions	2637824	294912

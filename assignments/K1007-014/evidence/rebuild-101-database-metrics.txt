@@ -1,0 +1,12 @@
+clean_baseline_counts
+101	0	0	0	933	828	7679	101	108	482	3431	3431
+run
+101	101	completed
+batches
+2	37	64	101	108	482	3431
+observed_outcomes
+fields_generated	-	57
+zero_fields	zero_fields	25
+deferred	binary_orbit_missing	13
+deferred	host_mass_unavailable	2
+deferred	invalid_orbit_input	4

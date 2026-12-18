@@ -1,0 +1,6 @@
+compiler: c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+cmake: cmake version 4.2.3
+mariadb-client: mariadb from 11.8.6-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+HishaFramework: 0.2.1
+prefix: /home/smithkt/.local/hisha-sdk/0.2.1-mariadb
+MariaDB Connector/C: 3.4.11

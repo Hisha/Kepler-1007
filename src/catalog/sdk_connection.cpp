@@ -50,6 +50,9 @@ std::vector<Parameter> to_parameters(const std::vector<DbParam>& params) {
         case DbParam::Kind::Integer:
             out.push_back(param.integer);
             break;
+        case DbParam::Kind::UInt64:
+            out.push_back(param.uint64);
+            break;
         case DbParam::Kind::Double:
             out.push_back(param.number);
             break;

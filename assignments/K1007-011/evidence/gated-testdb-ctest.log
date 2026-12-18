@@ -1,0 +1,34 @@
+Test project /home/smithkt/git/Kepler-1007/build/test-db
+      Start  1: kepler_negative_host_failure
+ 1/13 Test  #1: kepler_negative_host_failure .............   Passed    0.00 sec
+      Start  2: kepler_positive_sdk_integration
+ 2/13 Test  #2: kepler_positive_sdk_integration ..........   Passed    0.00 sec
+      Start  3: kepler_negative_package_discovery
+ 3/13 Test  #3: kepler_negative_package_discovery ........   Passed    0.05 sec
+      Start  4: kepler_negative_database_configuration
+ 4/13 Test  #4: kepler_negative_database_configuration ...   Passed    0.00 sec
+      Start  5: kepler_validation_orbit_rules
+ 5/13 Test  #5: kepler_validation_orbit_rules ............   Passed    0.07 sec
+      Start  6: kepler_validation_persistence
+ 6/13 Test  #6: kepler_validation_persistence ............   Passed    0.05 sec
+      Start  7: kepler_validation_catalog
+ 7/13 Test  #7: kepler_validation_catalog ................   Passed    0.06 sec
+      Start  8: kepler_validation_server
+ 8/13 Test  #8: kepler_validation_server .................   Passed    0.00 sec
+      Start  9: kepler_server_negative_startup
+ 9/13 Test  #9: kepler_server_negative_startup ...........   Passed    0.02 sec
+      Start 10: kepler_validation_generation
+10/13 Test #10: kepler_validation_generation .............   Passed    0.01 sec
+      Start 11: kepler_snapshot_generation_acceptance
+11/13 Test #11: kepler_snapshot_generation_acceptance ....   Passed    1.73 sec
+      Start 12: kepler_orbit_preview_acceptance
+12/13 Test #12: kepler_orbit_preview_acceptance ..........   Passed   37.09 sec
+      Start 13: kepler_schema_live_integration
+13/13 Test #13: kepler_schema_live_integration ...........   Passed    2.21 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Label Time Summary:
+schema-live    =   2.21 sec*proc (1 test)
+
+Total Test time (real) =  41.30 sec

@@ -178,8 +178,10 @@ void test_discover_migration_files() {
     const std::string migrations_dir = KEPLER_MIGRATIONS_DIR;
     CHECK_MSG(kepler::db::discover_migration_files(migrations_dir, files, error),
               "discovery succeeds for the shipped migrations: " + error);
-    CHECK_MSG(files.size() == 3, "exactly three migration files found");
-    if (files.size() == 3) {
+    // K1007-013 added moon persistence and K1007-014A added universe
+    // expansion; K1007-014B adds the separate synthetic population schema.
+    CHECK_MSG(files.size() == 12, "exactly twelve migration files found");
+    if (files.size() == 11) {
         CHECK_MSG(files[0].version == 1 && files[0].name == "foundation",
                   "V001 parsed as foundation");
         CHECK_MSG(files[1].version == 2 &&
@@ -188,8 +190,43 @@ void test_discover_migration_files() {
         CHECK_MSG(files[2].version == 3 &&
                       files[2].name == "provenance_and_clock",
                   "V003 parsed as provenance_and_clock");
+        CHECK_MSG(files[3].version == 4 && files[3].name == "orbit_solutions",
+                  "V004 parsed as orbit_solutions");
+        CHECK_MSG(files[4].version == 5 &&
+                      files[4].name == "orbit_element_provenance",
+                  "V005 parsed as orbit_element_provenance");
+        CHECK_MSG(files[5].version == 6 &&
+                      files[5].name == "orbit_scientific_warnings",
+                  "V006 parsed as orbit_scientific_warnings");
+        CHECK_MSG(files[6].version == 7 &&
+                      files[6].name == "catalog_eligibility",
+                  "V007 parsed as catalog_eligibility");
+        CHECK_MSG(files[7].version == 8 &&
+                      files[7].name == "orbit_apply_ledger",
+                  "V008 parsed as orbit_apply_ledger");
+        CHECK_MSG(files[8].version == 9 &&
+                      files[8].name == "moon_population",
+                  "V009 parsed as moon_population");
+        CHECK_MSG(files[9].version == 10 &&
+                      files[9].name == "universe_expansion",
+                  "V010 parsed as universe_expansion");
+        CHECK_MSG(files[10].version == 11 &&
+                      files[10].name == "synthetic_population",
+                  "V011 parsed as synthetic_population");
+        CHECK_MSG(files.size() == 12 && files[11].version == 12 &&
+                      files[11].name == "asteroid_fields",
+                  "V012 parsed as asteroid_fields");
         CHECK_MSG(files[0].version < files[1].version &&
-                      files[1].version < files[2].version,
+                      files[1].version < files[2].version &&
+                      files[2].version < files[3].version &&
+                      files[3].version < files[4].version &&
+                      files[4].version < files[5].version &&
+                      files[5].version < files[6].version &&
+                      files[6].version < files[7].version &&
+                      files[7].version < files[8].version &&
+                       files[8].version < files[9].version &&
+                        files[9].version < files[10].version &&
+                        files[10].version < files[11].version,
                   "files returned in ascending version order");
     }
 
@@ -258,33 +295,44 @@ public:
 void test_run_migrations_fake() {
     const std::string migrations_dir = KEPLER_MIGRATIONS_DIR;
 
-    // Fresh apply: all three versions applied, history recorded with the
-    // real file checksums.
+    // Fresh apply records the real checksums for every shipped version.
     {
+        static const std::vector<std::pair<int, std::string>> kMigrationNames = {
+            {1, "foundation"},              {2, "bodies_and_orbits_core"},
+            {3, "provenance_and_clock"},    {4, "orbit_solutions"},
+            {5, "orbit_element_provenance"}, {6, "orbit_scientific_warnings"},
+            {7, "catalog_eligibility"},     {8, "orbit_apply_ledger"},
+            {9, "moon_population"},        {10, "universe_expansion"},
+            {11, "synthetic_population"},
+            {12, "asteroid_fields"},
+        };
         FakeConnection fake;
         const auto run_report =
             kepler::db::run_migrations(fake, migrations_dir, "test-tool");
         CHECK_MSG(run_report.status == MigrationRunStatus::Success,
                   "fresh run succeeds: " + run_report.error);
-        CHECK_MSG(run_report.applied_versions.size() == 3 &&
+        CHECK_MSG(run_report.applied_versions.size() == 12 &&
                       run_report.applied_versions[0] == 1 &&
                       run_report.applied_versions[1] == 2 &&
-                      run_report.applied_versions[2] == 3,
-                  "fresh run applies V001–V003");
+                      run_report.applied_versions[2] == 3 &&
+                      run_report.applied_versions[7] == 8 &&
+                      run_report.applied_versions[8] == 9 &&
+                      run_report.applied_versions[9] == 10 &&
+                      run_report.applied_versions[10] == 11 &&
+                      run_report.applied_versions[11] == 12,
+                  "fresh run applies V001–V012");
         CHECK_MSG(run_report.skipped_versions.empty(),
                   "fresh run skips nothing");
-        CHECK_MSG(fake.history.size() == 3, "three history rows recorded");
-        bool checksums_ok = fake.history.size() == 3;
+        CHECK_MSG(fake.history.size() == 12, "twelve history rows recorded");
+        bool checksums_ok = fake.history.size() == 12;
         for (std::size_t i = 0; checksums_ok && i < fake.history.size(); ++i) {
             std::string expected;
             std::string error;
             if (!kepler::db::sha256_file_hex(
                     std::filesystem::path(migrations_dir) /
-                        ("V00" + std::to_string(i + 1) + "__" +
-                         (i == 0 ? "foundation"
-                                 : (i == 1 ? "bodies_and_orbits_core"
-                                           : "provenance_and_clock")) +
-                         ".sql"),
+                        ((kMigrationNames[i].first < 10 ? "V00" : "V0") +
+                         std::to_string(kMigrationNames[i].first) +
+                         "__" + kMigrationNames[i].second + ".sql"),
                     expected, error)) {
                 checksums_ok = false;
                 break;
@@ -309,7 +357,7 @@ void test_run_migrations_fake() {
         CHECK_MSG(rerun.status == MigrationRunStatus::Success,
                   "re-run succeeds: " + rerun.error);
         CHECK_MSG(rerun.applied_versions.empty(), "re-run applies nothing");
-        CHECK_MSG(rerun.skipped_versions.size() == 3, "re-run skips all three");
+        CHECK_MSG(rerun.skipped_versions.size() == 12, "re-run skips all twelve");
         CHECK_MSG(second.executed.size() == 1,
                   "re-run executes only the bootstrap statement, got " +
                       std::to_string(second.executed.size()));
@@ -358,7 +406,7 @@ void test_run_migrations_fake() {
                       std::to_string(run_report.failure.statement_index));
         CHECK_MSG(run_report.applied_versions.size() == 1 &&
                       run_report.applied_versions[0] == 1,
-                  "V001 applied before the failure; V002/V003 not applied");
+                  "V001 applied before the failure; V002+ not applied");
     }
 }
 

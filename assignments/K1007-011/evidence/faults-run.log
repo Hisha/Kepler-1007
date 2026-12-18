@@ -1,0 +1,86 @@
+
+== [stage=identity] target verification ==
+server=11.8.6-MariaDB-5ubuntu0.1 from Ubuntu user=kepler1007_app@127.0.0.1 db=kepler1007
+
+== [stage=F1] R050: importer interrupted import → rollback → clean retry ==
+database reset + migrated (8 versions)
+faulted import exit code: 1
+  fault injection: abort after 1 write statement(s)
+  kepler1007-catalog import: import failed: fault injection: import aborted after 1 write statement(s)
+PASS R050a faulted import refused + aborted                   exit 1; 'aborted after 1 write statement(s)'
+PASS R050b rollback: catalog_sources=0                        0
+PASS R050b rollback: systems=0                                0
+PASS R050b rollback: celestial_bodies=0                       0
+PASS R050b rollback: body_provenance=0                        0
+PASS R050b rollback: system_catalog_ids=0                     0
+PASS R050b rollback: catalog_observations=0                   0
+  committed: yes dry_run: no
+PASS R050c retry: systems=101                                 101
+PASS R050c retry: bodies=316                                  316
+PASS R050c retry: observations=7679                           7679
+
+== [stage=F2] R048/R049: apply interrupted mid-transaction → rollback → clean re-apply ==
+lock held on orbit_element_provenance (session pid 478171)
+apply launched (pid 478173)
+blocked statement: INSERT INTO orbit_solutions (generation_run_id, system_id, source_id, subject_key, solution_key, coherence_status, selected_rung, semi_major_axis_m, e
+apply interrupted: blocked_detected=1 exit=6
+PASS R048a apply blocked mid-transaction + interrupted        MDL block confirmed via PROCESSLIST; client read_timeout self-termination; exit 6
+interrupted apply session 3386 cleaned up (row_count=0)
+PASS R048b rollback: generation_runs=0                        0
+PASS R048b rollback: orbit_apply_batches=0                    0
+PASS R048b rollback: orbit_apply_entries=0                    0
+PASS R048b rollback: orbit_solutions=0                        0
+PASS R048b rollback: orbit_element_provenance=0               0
+PASS R048b rollback: orbit_scientific_warnings=0              0
+PASS R048b rollback: catalog_eligibility=0                    0
+PASS R048b rollback: catalog intact (observations)            7679
+recovery apply exit code: 0
+  kepler1007-orbit-apply: apply status: committed
+  ledger entries written: 2040
+  targets skipped (idempotent): 0
+  batch committed to 'kepler1007'
+PASS R049a clean re-apply recovers to committed               exit 0
+PASS R049b recovery wrote the full set                        written=2040
+PASS golden: generation_runs=1                                1
+PASS golden: batches=1                                        1
+PASS golden: committed batches=1                              1
+PASS golden: ledger entries=2040                              2040
+PASS golden: solutions=213                                    213
+PASS golden: draft solutions=213                              213
+PASS golden: provenance=1704                                  1704
+PASS golden: warnings=22                                      22
+PASS golden: eligibility=101                                  101
+PASS golden: eligible=99                                      99
+PASS golden: excluded=2                                       2
+PASS golden: orbits=0                                         0
+PASS golden: systems=101                                      101
+PASS golden: bodies=316                                       316
+PASS golden: observations=7679                                7679
+
+== [stage=F3] R051: concurrent apply race (fresh database) ==
+two concurrent applies launched (pids 478236 478237)
+apply A exit=6, apply B exit=0
+PASS R051a race: one committed, one refused (unique-key race) exits 6/0
+  apply-a.out: kepler1007-orbit-apply: apply status: failed|ledger entries written: 0|
+  apply-b.out: kepler1007-orbit-apply: apply status: committed|ledger entries written: 2040|
+PASS R051b distinct batch_id in entries=1                     1
+PASS R051b generation_runs=1                                  1
+PASS golden: generation_runs=1                                1
+PASS golden: batches=1                                        1
+PASS golden: committed batches=1                              1
+PASS golden: ledger entries=2040                              2040
+PASS golden: solutions=213                                    213
+PASS golden: draft solutions=213                              213
+PASS golden: provenance=1704                                  1704
+PASS golden: warnings=22                                      22
+PASS golden: eligibility=101                                  101
+PASS golden: eligible=99                                      99
+PASS golden: excluded=2                                       2
+PASS golden: orbits=0                                         0
+PASS golden: systems=101                                      101
+PASS golden: bodies=316                                       316
+PASS golden: observations=7679                                7679
+
+== [stage=done] summary ==
+FAULTS SUMMARY: 54 passed, 0 failed
+FAULTS OK

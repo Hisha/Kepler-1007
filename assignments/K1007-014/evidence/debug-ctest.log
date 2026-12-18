@@ -1,0 +1,55 @@
+Test project /home/smithkt/git/Kepler-1007/build/debug
+      Start 13: kepler_validation_synthetic_population_scale
+      Start 17: kepler_validation_asteroid_scale
+ 1/25 Test #17: kepler_validation_asteroid_scale ...............   Passed   43.79 sec
+      Start 25: kepler_orbit_preview_acceptance
+ 2/25 Test #13: kepler_validation_synthetic_population_scale ...   Passed   85.08 sec
+      Start 11: kepler_validation_universe_scalability
+ 3/25 Test #25: kepler_orbit_preview_acceptance ................   Passed   41.31 sec
+      Start 24: kepler_snapshot_generation_acceptance
+ 4/25 Test #24: kepler_snapshot_generation_acceptance ..........   Passed    1.83 sec
+      Start 12: kepler_validation_synthetic_population
+ 5/25 Test #12: kepler_validation_synthetic_population .........   Passed    0.45 sec
+      Start 10: kepler_validation_moon_apply
+ 6/25 Test #10: kepler_validation_moon_apply ...................   Passed    0.20 sec
+      Start  9: kepler_validation_moons
+ 7/25 Test  #9: kepler_validation_moons ........................   Passed    0.11 sec
+      Start 16: kepler_validation_asteroid_generation
+ 8/25 Test #16: kepler_validation_asteroid_generation ..........   Passed    0.04 sec
+      Start  5: kepler_validation_orbit_rules
+ 9/25 Test  #5: kepler_validation_orbit_rules ..................   Passed    0.09 sec
+      Start 19: kepler_validation_catalog
+10/25 Test #19: kepler_validation_catalog ......................   Passed    0.06 sec
+      Start  3: kepler_negative_package_discovery
+11/25 Test  #3: kepler_negative_package_discovery ..............   Passed    0.05 sec
+      Start 15: kepler_synthetic_moon_cli_acceptance
+12/25 Test #15: kepler_synthetic_moon_cli_acceptance ...........   Passed    0.02 sec
+      Start  6: kepler_validation_persistence
+13/25 Test  #6: kepler_validation_persistence ..................   Passed    0.05 sec
+      Start 14: kepler_synthetic_population_cli_acceptance
+14/25 Test #14: kepler_synthetic_population_cli_acceptance .....   Passed    0.02 sec
+      Start  7: kepler_validation_activation
+15/25 Test  #7: kepler_validation_activation ...................   Passed    0.03 sec
+      Start 22: kepler_server_negative_startup
+16/25 Test #22: kepler_server_negative_startup .................   Passed    0.02 sec
+      Start 23: kepler_validation_generation
+17/25 Test #23: kepler_validation_generation ...................   Passed    0.01 sec
+      Start 18: kepler_validation_asteroid_mining_state
+18/25 Test #18: kepler_validation_asteroid_mining_state ........   Passed    0.00 sec
+      Start  4: kepler_negative_database_configuration
+19/25 Test  #4: kepler_negative_database_configuration .........   Passed    0.00 sec
+      Start 20: kepler_validation_server
+20/25 Test #20: kepler_validation_server .......................   Passed    0.00 sec
+      Start  8: kepler_validation_review
+21/25 Test  #8: kepler_validation_review .......................   Passed    0.00 sec
+      Start  1: kepler_negative_host_failure
+22/25 Test  #1: kepler_negative_host_failure ...................   Passed    0.00 sec
+      Start  2: kepler_positive_sdk_integration
+23/25 Test  #2: kepler_positive_sdk_integration ................   Passed    0.00 sec
+      Start 21: kepler_validation_server_orbits
+24/25 Test #21: kepler_validation_server_orbits ................   Passed    0.00 sec
+25/25 Test #11: kepler_validation_universe_scalability .........   Passed    4.06 sec
+
+100% tests passed, 0 tests failed out of 25
+
+Total Test time (real) =  89.15 sec

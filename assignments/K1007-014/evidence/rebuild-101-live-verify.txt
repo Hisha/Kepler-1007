@@ -1,0 +1,18 @@
+PASS local database identity: kepler1007@127.0.0.1
+PASS completed asteroid run: completed_through=101 requested_target=101 status=completed
+PASS persisted asteroid counts: systems=101 fields=108 pockets=482 nodes=3431 runtime=3431
+PASS field/node invariants: invalid_fields=0 invalid_runtime_rows=0
+PASS bounded node position projection: node=OBS-05793f8905a146b9a5d008ef07cba88acb5b0346772568cb38dd5edf778f17ae|FIELD|01|NODE|01|01 game_time_us=0
+position game_time_us=0 xyz_m=6.5849e+09,1.82688e+11,5.64542e+09
+PASS bounded node position projection: node=OBS-05793f8905a146b9a5d008ef07cba88acb5b0346772568cb38dd5edf778f17ae|FIELD|01|NODE|01|01 game_time_us=64326180000000
+position game_time_us=64326180000000 xyz_m=7.57064e+10,-1.65437e+11,-1.75212e+10
+PASS bounded node position projection: node=OBS-05793f8905a146b9a5d008ef07cba88acb5b0346772568cb38dd5edf778f17ae|FIELD|01|NODE|01|01 game_time_us=9223372036854775807
+position game_time_us=9223372036854775807 xyz_m=-1.17705e+11,-1.39365e+11,1.28142e+10
+PASS bounded node projection while runtime state is depleted: projection finite; transaction rolled back
+PASS depleted-node projection leaves runtime state unchanged
+PASS V012 duplicate natural key rejected: statement rejected and transaction rolled back
+PASS V012 missing host FK rejected: statement rejected and transaction rolled back
+PASS V012 invalid field zone CHECK rejected: statement rejected and transaction rolled back
+PASS V012 negative runtime quantity CHECK rejected: statement rejected and transaction rolled back
+PASS V012 rollback probe preservation: field host identity unchanged after all negative probes
+ASTEROID EXISTING-DATA ACCEPTANCE PASS

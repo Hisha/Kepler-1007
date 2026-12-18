@@ -1,0 +1,29 @@
+Test project /home/smithkt/git/Kepler-1007/build/release
+      Start  1: kepler_negative_host_failure
+ 1/12 Test  #1: kepler_negative_host_failure .............   Passed    0.00 sec
+      Start  2: kepler_positive_sdk_integration
+ 2/12 Test  #2: kepler_positive_sdk_integration ..........   Passed    0.00 sec
+      Start  3: kepler_negative_package_discovery
+ 3/12 Test  #3: kepler_negative_package_discovery ........   Passed    0.05 sec
+      Start  4: kepler_negative_database_configuration
+ 4/12 Test  #4: kepler_negative_database_configuration ...   Passed    0.00 sec
+      Start  5: kepler_validation_orbit_rules
+ 5/12 Test  #5: kepler_validation_orbit_rules ............   Passed    0.01 sec
+      Start  6: kepler_validation_persistence
+ 6/12 Test  #6: kepler_validation_persistence ............   Passed    0.01 sec
+      Start  7: kepler_validation_catalog
+ 7/12 Test  #7: kepler_validation_catalog ................   Passed    0.01 sec
+      Start  8: kepler_validation_server
+ 8/12 Test  #8: kepler_validation_server .................   Passed    0.00 sec
+      Start  9: kepler_server_negative_startup
+ 9/12 Test  #9: kepler_server_negative_startup ...........   Passed    0.02 sec
+      Start 10: kepler_validation_generation
+10/12 Test #10: kepler_validation_generation .............   Passed    0.00 sec
+      Start 11: kepler_snapshot_generation_acceptance
+11/12 Test #11: kepler_snapshot_generation_acceptance ....   Passed    0.30 sec
+      Start 12: kepler_orbit_preview_acceptance
+12/12 Test #12: kepler_orbit_preview_acceptance ..........   Passed    5.10 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =   5.51 sec
